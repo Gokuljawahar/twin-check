@@ -1,6 +1,6 @@
 """Reads and changes the memory of the processes in a machine, from inside it, with sh, dd, gzip and base64.
 
-A block is 16 aligned bytes. A block is a candidate for the state behind a repeated value when it is
+A block is 16 bytes, at any multiple of 8. A block is a candidate for the state behind a repeated value when it is
   - random-looking, and not found anywhere in the memory of a fresh boot of the same app, or
   - counter-like: a small number that went up a little while the app made values.
 Nothing here knows about any particular app or random number generator.
@@ -108,13 +108,20 @@ class Memory:
         _, lo, data, _, _ = self.region(pid, addr)
         return data[addr - lo:addr - lo + n]
 
-    def blocks(self):
+    def blocks(self, every=False):
+        """The random-looking blocks: side by side, or with every, also those that overlap."""
         for pid, lo, data, _, _ in self.regions:
             for p in range(0, len(data), PAGE):
                 page = data[p:p + PAGE]
                 if page != ZERO:
-                    for i in range(0, len(page) - BLOCK + 1, BLOCK):
-                        yield pid, lo + p + i, page[i:i + BLOCK]
+                    i = 0
+                    while i <= len(page) - BLOCK:
+                        b = page[i:i + BLOCK]
+                        if random_looking(b):
+                            yield pid, lo + p + i, b
+                            i += 8 if every else BLOCK
+                        else:
+                            i += 8
 
 
 def random_looking(b):
@@ -146,12 +153,16 @@ def counters(before, after):
 def candidates(paused, fresh, after):
     """Runs of neighbouring blocks [(pid, address, kind)], the likeliest first: runs that changed while the app
     made values, then the longest."""
-    known = {b for _, _, b in fresh.blocks()}
-    found = {(pid, a): "random" for pid, a, b in paused.blocks() if random_looking(b) and b not in known}
+    known = {b for _, _, b in fresh.blocks(every=True)}
+    found = {(pid, a): "random" for pid, a, b in paused.blocks() if b not in known}
     changed = {k for k in found if k[0] in after.procs and k in after and after.read(*k, BLOCK) != paused.read(*k, BLOCK)}
     for pid, a in counters(paused, after):
-        found.setdefault((pid, a & ~(BLOCK - 1)), a & (BLOCK - 1))
-        changed.add((pid, a & ~(BLOCK - 1)))
+        at = a & ~(BLOCK - 1)
+        cover = [(pid, x) for x in (at, at - 8, at + 8) if found.get((pid, x)) == "random" and x <= a < x + BLOCK]
+        if not cover:  # a block of its own; it may overlap a random-looking one, which write() allows
+            found.setdefault((pid, at), a - at)
+            cover = [(pid, at)]
+        changed.update(cover)
     runs = []
     for (pid, a), kind in sorted(found.items()):
         if runs and runs[-1][-1][0] == pid and a - runs[-1][-1][1] <= NEAR:
@@ -173,12 +184,14 @@ def flip(memory, block):
 
 
 def write(cluster, m, memory, changes):
-    """changes: {(pid, address): 16 bytes}. Whole pages are written, so the machine must still be paused."""
+    """changes: {(pid, address): 16 bytes}. Whole pages are written, so the machine must still be paused.
+    Only the bits that differ are changed, so blocks may overlap."""
     pages = {}
     for (pid, a), new in changes.items():
         page = a & ~(PAGE - 1)
         buf = pages.setdefault((pid, page), bytearray(memory.read(pid, page, PAGE)))
-        buf[a - page:a - page + BLOCK] = new
+        for i, (x, y) in enumerate(zip(memory.read(pid, a, BLOCK), new), a - page):
+            buf[i] ^= x ^ y
     runs, body = [], b""
     for n, ((pid, page), buf) in enumerate(sorted(pages.items())):
         body += buf
@@ -194,10 +207,15 @@ def write(cluster, m, memory, changes):
         raise CouldNotTest("could not write to the memory of the app in a fork")
 
 
-def fresh_bytes(old):
+def fresh_bytes(old, gentle=False):
     """New random bytes in place of old ones. 4-byte words that hold a small number are kept: they are positions
-    and lengths that live beside random state, and an app that finds nonsense there stops."""
+    and lengths that live beside random state, and an app that finds nonsense there stops. Gentle also keeps the first and last 4 bits of each 8-byte word, where
+    language runtimes mark what kind of value the word holds."""
     new = bytearray(os.urandom(BLOCK))
+    if gentle:
+        for i in (0, 8):
+            new[i] = new[i] & 0xF0 | old[i] & 0x0F
+            new[i + 7] = new[i + 7] & 0x0F | old[i + 7] & 0xF0
     for i in range(0, BLOCK, 4):
         if int.from_bytes(old[i:i + 4], "little") < 1 << 16:
             new[i:i + 4] = old[i:i + 4]

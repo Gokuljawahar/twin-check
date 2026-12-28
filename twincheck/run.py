@@ -164,20 +164,30 @@ class Run:
         _, _, _, label, base = self.memory.region(*block[:2])
         return f"{label} + {block[1] - base:#x} (pid {block[0]})"
 
+    def refresh(self, m, blocks, gentle):
+        scan.write(self.c, m, self.memory, {b[:2]: scan.fresh_bytes(self.memory.read(*b[:2], 16), gentle) for b in blocks})
+
     def fix(self):
         """A demonstration, not a production patch: new random bytes in the whole run around each found group, before the app runs again."""
         c, checks, lists, seeds = self.c, {}, [], [b for r in self.runs if any(g[0] in r for g in self.groups) for b in r if b[2] == "random"]
         if not seeds:
             self.out["fix"] = {"code": UNTESTED, "why": "the group has no random-looking block to refresh"}
             return UNTESTED
-        early = 0
+        early, gentle = 0, False
+        m = c.fork(self.paused)  # does the app survive entirely fresh bytes? If not, use gentle ones
+        self.refresh(m, seeds, gentle)
+        scan.resume(c, m)
+        if len(self.emit(m, TRIAL_VALUES, ok=False)) != TRIAL_VALUES:
+            gentle = True
+            self.step("entirely fresh bytes stop the app, so the first and last 4 bits of each word are kept")
+        c.remove(m)
         clones = self.forks(self.paused)
         for m in clones:
             if any(p["state"] not in "Tt" for p in scan.processes(c, m).values()):
                 raise CouldNotTest("the app was already running when its fork started")
             asked = c.sh(m, "timeout 2 sh -c '" + self.app["emit"].replace("{n}", "1").replace("'", "'\\''") + "'; true") or ""
             early += len(asked.split())
-            scan.write(c, m, self.memory, {b[:2]: scan.fresh_bytes(self.memory.read(*b[:2], 16)) for b in seeds})
+            self.refresh(m, seeds, gentle)
         for m in clones:
             scan.resume(c, m)
         lists = [self.emit(m, ok=False) for m in clones]
@@ -198,7 +208,7 @@ class Run:
         elif not all(checks.values()):
             code, why = FAIL, "the app does not work normally after the fix"
         self.out["fix"] = {"code": code, "verdict": WORDS[code], "why": why, "clones": lists, "values_before_the_write": early,
-                           "health": checks, "still_same": [w for w in (watched[0] if watched else []) if w in watched[1]]}
+                           "gentle": gentle, "health": checks, "still_same": [w for w in (watched[0] if watched else []) if w in watched[1]]}
         self.step(f"after the fix: {WORDS[code]} ({why})")
         for k, v in checks.items():
             self.step(f"  {k}: {'yes' if v else 'NO'}")
