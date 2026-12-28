@@ -157,3 +157,15 @@ each fork, and the app description, are frozen too:
 - It is a small program, so this is likely an easier test than CouchDB.
 - Before the tag it was only started and asked for 3 values (`twin-check start`). No clones were compared.
 - It is run once, and the result is reported whatever it is.
+
+### Second blind result, 28 Dec 2026, one run
+
+Report: [results/blind-2/sqlite](results/blind-2/sqlite). The five frozen files matched the tag after the run.
+
+- **Check: fail.** 20 of 20 IDs were the same in both clones, none between fresh boots.
+- **Bisect: worked.** 8 blocks within 136 bytes at `sqlite3 + 0x1139c8`, confirmed, in 22.8 s and 64 forks. 3,034 of 3,041
+  blocks settled (99.8%), 7 could not be tested, 0 not reached.
+- **Fix: 0 of 20 IDs shared.** Only the values were checked after it, not the health of the database.
+
+So over both blind tests the bisect worked on one app of three, partly worked on one, and had nothing to bisect on one. The
+first blind test keeps its result, and the version of the code it was run with.

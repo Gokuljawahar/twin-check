@@ -1,0 +1,553 @@
+[
+ {
+  "app": "sqlite",
+  "what": "SQLite hex(randomblob(16)), the documented way to make globally unique IDs (second blind test)",
+  "image": "docker.io/keinos/sqlite3:3.55.0",
+  "timings": {
+   "capture": 0.3880448341369629,
+   "two forks at once": 0.25890374183654785
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "F8C6E7FD97D9EC79216107A127F89886",
+     "0B05273B9A3BACB47EF65C90520B80FF",
+     "2D8417544BC58627E742863F46E67BFE",
+     "4DC4587B5731E82460DBB25993CBFCE1",
+     "8D8675C19EB5979FDC75C76649533C59",
+     "EB6C94D327A70374D4512DC8BAA5F7EA",
+     "443161061CD90911A3077E35171C9B43",
+     "32C0960AA06A6D526B7C41023D0ADE01",
+     "19F0DE939D1FB9732A8B6E372EB483BA",
+     "B9B163B259E7D7C71691513C7F5813D9",
+     "F2B3F37C85F8049923B57708E354C771",
+     "43F1052E3FEEBFD928AC7DBE20D073CC",
+     "209C397E03A7DA60759E9D177CFA00C7",
+     "834BD1B3EFC665D8889C6957202E4A61",
+     "D2535C172234EA1AF48C3901F61332FE",
+     "D170CF478960C4C755C454063C0AD991",
+     "232F3F65815D5EC4050DD72EAE28DE39",
+     "570B9D0CFE08A6E25EEFFACDDFE37408",
+     "FB30002879D25C0D8B19C8A45500CBC1",
+     "48AC6561E16DBFC684ECB650B3B2C622"
+    ],
+    [
+     "F8C6E7FD97D9EC79216107A127F89886",
+     "0B05273B9A3BACB47EF65C90520B80FF",
+     "2D8417544BC58627E742863F46E67BFE",
+     "4DC4587B5731E82460DBB25993CBFCE1",
+     "8D8675C19EB5979FDC75C76649533C59",
+     "EB6C94D327A70374D4512DC8BAA5F7EA",
+     "443161061CD90911A3077E35171C9B43",
+     "32C0960AA06A6D526B7C41023D0ADE01",
+     "19F0DE939D1FB9732A8B6E372EB483BA",
+     "B9B163B259E7D7C71691513C7F5813D9",
+     "F2B3F37C85F8049923B57708E354C771",
+     "43F1052E3FEEBFD928AC7DBE20D073CC",
+     "209C397E03A7DA60759E9D177CFA00C7",
+     "834BD1B3EFC665D8889C6957202E4A61",
+     "D2535C172234EA1AF48C3901F61332FE",
+     "D170CF478960C4C755C454063C0AD991",
+     "232F3F65815D5EC4050DD72EAE28DE39",
+     "570B9D0CFE08A6E25EEFFACDDFE37408",
+     "FB30002879D25C0D8B19C8A45500CBC1",
+     "48AC6561E16DBFC684ECB650B3B2C622"
+    ]
+   ],
+   "fresh": [
+    [
+     "22AE81C29DDB9C408CB196D9FE6E4DB7",
+     "3D17BC85FA0ADFF687AB61795BD7E010",
+     "97B4C252AA55D9A14108CA564C4B9D94",
+     "41A1C0DF6CCCC18C5B8D8B93FD2D58C8",
+     "A59F7B54566875C9288CB68045DCD5E4",
+     "5531BDDBB2248E9FDB7DD810258DD923",
+     "8374145FC2595148B3FC427088292CD3",
+     "862A390F81DED80989C159F76FF265F9",
+     "00DB92A459AC3B56EC90B3CB4CC82BE5",
+     "8CA31F44CB74A3B892E01995B354421C",
+     "3E24A11FA6F42ABF6F02B7D01E9E3B6A",
+     "56319A047EA93A58821745E124ACA24B",
+     "FE2836D13F9388F6389B0E47CC0AF2DF",
+     "C182CFD097CD520D2B2CFCFC0DF994B6",
+     "982A8C321279708C3AB552F3D47640A0",
+     "6B6E64DFDDF40CD609597D4D882A659B",
+     "F0F3B68D3E27D4D17B498D3C13AEAEF3",
+     "0D5A49D54F107DA663BECABE78CCBEB2",
+     "D7D9BBBEBC8B018355BDE70B20E28E50",
+     "BB499DBF53A2624B0C1A1B2B2B9B7A14"
+    ],
+    [
+     "9B496D73135964814880A9DA7782FD67",
+     "8F5A517F769D68834B162A0B7684C554",
+     "F29D06E2F368ED4967EF830A6327C2C5",
+     "912EFACF6324A521FAA4BD45654E0BCF",
+     "6AE8E58B973DFA65847177B1B3A4A86E",
+     "EC77EE309FAAFEE46F7203EE6515F3D5",
+     "A68A2A80F1CFD0596B2E37599DB14562",
+     "5AA00B3262457EED81BC278C28B061C0",
+     "FF8CDD8B7778E0A6B401AE944820676E",
+     "2DB13D7F61728ABA2EC953D8F08D3666",
+     "22284C50156D11B2CE4F997D308EEF67",
+     "F4E6276865F112788DBC71F82807204A",
+     "B6EC6198FC8E729A3B98ECD362E31F3A",
+     "F31075E0E55D6A8E7E3DE4B680D6A7C6",
+     "C0D1AF2DB23D6C33F96180954C1634D3",
+     "C738C22A8CB6798F2E7C23F874F0F79A",
+     "8366EB9B681962F723184EC9F023B174",
+     "F51A9AC2A44189D4E99F04767D059172",
+     "68C37F59DA690E7016A5E3143923E85C",
+     "A56B6DBDC5E885745B64BDE6F7D48190"
+    ]
+   ]
+  },
+  "trials": [
+   [
+    0,
+    "same",
+    0.45
+   ],
+   [
+    0,
+    "same",
+    0.47
+   ],
+   [
+    8,
+    "diverged",
+    0.55
+   ],
+   [
+    15,
+    "same",
+    0.6
+   ],
+   [
+    4,
+    "diverged",
+    0.43
+   ],
+   [
+    2,
+    "diverged",
+    0.48
+   ],
+   [
+    1,
+    "diverged",
+    0.45
+   ],
+   [
+    4,
+    "diverged",
+    0.52
+   ],
+   [
+    2,
+    "diverged",
+    0.47
+   ],
+   [
+    1,
+    "diverged",
+    0.45
+   ],
+   [
+    3,
+    "broke",
+    1.11
+   ],
+   [
+    2,
+    "same",
+    1.2
+   ],
+   [
+    1,
+    "broke",
+    0.51
+   ],
+   [
+    2,
+    "same",
+    0.57
+   ],
+   [
+    9,
+    "same",
+    0.58
+   ],
+   [
+    13,
+    "same",
+    0.61
+   ],
+   [
+    15,
+    "same",
+    0.62
+   ],
+   [
+    16,
+    "same",
+    0.62
+   ],
+   [
+    42,
+    "same",
+    0.61
+   ],
+   [
+    37,
+    "same",
+    0.65
+   ],
+   [
+    51,
+    "same",
+    0.53
+   ],
+   [
+    86,
+    "same",
+    0.55
+   ],
+   [
+    220,
+    "same",
+    0.56
+   ],
+   [
+    196,
+    "same",
+    0.58
+   ],
+   [
+    361,
+    "same",
+    0.61
+   ],
+   [
+    324,
+    "same",
+    0.63
+   ],
+   [
+    624,
+    "same",
+    0.54
+   ],
+   [
+    549,
+    "same",
+    0.6
+   ],
+   [
+    470,
+    "broke",
+    0.5
+   ],
+   [
+    303,
+    "broke",
+    0.5
+   ],
+   [
+    167,
+    "same",
+    0.62
+   ],
+   [
+    195,
+    "broke",
+    0.55
+   ],
+   [
+    108,
+    "same",
+    0.58
+   ],
+   [
+    55,
+    "broke",
+    0.52
+   ],
+   [
+    140,
+    "same",
+    0.63
+   ],
+   [
+    32,
+    "broke",
+    0.49
+   ],
+   [
+    23,
+    "broke",
+    0.57
+   ],
+   [
+    8,
+    "broke",
+    0.54
+   ],
+   [
+    15,
+    "broke",
+    0.58
+   ],
+   [
+    4,
+    "broke",
+    0.54
+   ],
+   [
+    11,
+    "same",
+    0.63
+   ],
+   [
+    2,
+    "broke",
+    0.5
+   ],
+   [
+    2,
+    "broke",
+    0.54
+   ],
+   [
+    1,
+    "broke",
+    0.52
+   ],
+   [
+    1,
+    "same",
+    0.6
+   ],
+   [
+    1,
+    "broke",
+    0.56
+   ],
+   [
+    1,
+    "same",
+    0.6
+   ],
+   [
+    3,
+    "broke",
+    0.52
+   ],
+   [
+    5,
+    "broke",
+    0.53
+   ],
+   [
+    2,
+    "broke",
+    0.55
+   ],
+   [
+    3,
+    "same",
+    0.56
+   ],
+   [
+    1,
+    "broke",
+    0.5
+   ],
+   [
+    1,
+    "broke",
+    0.51
+   ],
+   [
+    1,
+    "broke",
+    0.52
+   ],
+   [
+    2,
+    "same",
+    0.6
+   ],
+   [
+    17,
+    "broke",
+    0.48
+   ],
+   [
+    15,
+    "same",
+    0.58
+   ],
+   [
+    11,
+    "same",
+    0.5
+   ],
+   [
+    6,
+    "broke",
+    0.52
+   ],
+   [
+    2,
+    "broke",
+    0.49
+   ],
+   [
+    4,
+    "same",
+    0.64
+   ],
+   [
+    1,
+    "broke",
+    0.56
+   ],
+   [
+    1,
+    "same",
+    0.63
+   ],
+   [
+    8,
+    "diverged",
+    0.53
+   ]
+  ],
+  "progress": {
+   "app": "sqlite",
+   "candidates": 3041,
+   "settled": 3034,
+   "could_not_test": 7,
+   "trials": 64,
+   "seconds": 39.2,
+   "groups": [
+    [
+     "/usr/bin/sqlite3 + 0x1139c8 (pid 3)",
+     "/usr/bin/sqlite3 + 0x1139d8 (pid 3)",
+     "/usr/bin/sqlite3 + 0x1139e8 (pid 3)",
+     "/usr/bin/sqlite3 + 0x1139f8 (pid 3)",
+     "/usr/bin/sqlite3 + 0x113a08 (pid 3)",
+     "/usr/bin/sqlite3 + 0x113a18 (pid 3)",
+     "/usr/bin/sqlite3 + 0x113a28 (pid 3)",
+     "/usr/bin/sqlite3 + 0x113a40 (pid 3)"
+    ]
+   ]
+  },
+  "bisect": {
+   "memory_read": 253952,
+   "memory_skipped": 0,
+   "candidates": 3041,
+   "processes": {
+    "3": "sqlite3 /tmp/app.db"
+   },
+   "found": true,
+   "groups": [
+    {
+     "run_bytes": 136,
+     "pid": 3,
+     "process": "sqlite3 /tmp/app.db",
+     "where": "/usr/bin/sqlite3",
+     "offset": "0x1139c8",
+     "blocks": 8,
+     "bytes": 136,
+     "kinds": [
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "counter-like"
+     ]
+    }
+   ],
+   "forks": 64,
+   "left_out": 7,
+   "could_not_test": [
+    "/usr/bin/sqlite3 + 0x113f90 (pid 3)",
+    "anonymous + 0x27ab0 (pid 3)",
+    "anonymous + 0x278b0 (pid 3)",
+    "anonymous + 0x273b0 (pid 3)",
+    "anonymous + 0x27430 (pid 3)",
+    "anonymous + 0x26d30 (pid 3)",
+    "anonymous + 0x1c840 (pid 3)"
+   ],
+   "checked": 3034,
+   "unchecked": 0,
+   "seconds": 22.777883768081665,
+   "result": "worked"
+  },
+  "fix": {
+   "code": 0,
+   "verdict": "PASS: no repeats found in the values tested",
+   "why": "0 of 20 values shared between clones",
+   "clones": [
+    [
+     "E31B6E527177B6F2DE88F5A9D9AA5479",
+     "A0D5B3EAAD98A42A1C796D8E12FEC7E2",
+     "2DC93FBB74C717F9F488EFEEF94A8A2F",
+     "F7ED1C5F902AD1E10DD073B190974E1E",
+     "4A372A241C88E236B341CBB2CFDDF84B",
+     "F267A44A5BB3DBD7F461357C544A1BD3",
+     "BC53038AF6934AAC7DFC4A90C4AC66BA",
+     "7FE5A928ED99095F454899DA55EBD574",
+     "A50D25F11160A4D4A15AD2484DBED78B",
+     "720784958631C348C12CF99D4484A88E",
+     "3D7FC20A24968F7A03E2A869457F9031",
+     "EF6877EDCAD337C4B4287789FCC5BF0F",
+     "9294C56D75B52118778306CEBE07DAB7",
+     "FD98EC2D74F84358FA0BBC1BF5AEBD27",
+     "B8A8C63C3F4A1F45914B591DDB21E28F",
+     "5DF7D19FD6913338705DEBC8001FFDE5",
+     "25DA3D11B17DA6417722E58D69BD9E15",
+     "8FE4104A803DA8FA7F3A879E58B30C0B",
+     "AACD923FE9DC72170C92AE0EFB36678F",
+     "3C48C4A2BFEB1B465722DC4C7E81930B"
+    ],
+    [
+     "66D13828737BBB319EA0248567E5FA77",
+     "6545CDA178B35655BFB7728BBB74EDEC",
+     "96A9DD874342E613AE9E485237E9902D",
+     "543388699E6AD5EDBB04961B49805717",
+     "25801D2AFBA6C210F2FFF9350357A2CF",
+     "AE75A3883D8F2B047AC304FB53D78EA8",
+     "386E2550C3D9D86E22A60E8FAC16F68C",
+     "FF59E501CBD9194BB8DF3AF33D69CCEC",
+     "1E45512BA63F77B40B77BFA9C11BE5B1",
+     "7DC9F54F009D1C4ADA489B2EB0CFF8BD",
+     "866812185F6EAE4F53BAD9811B49E7A9",
+     "BB93EE92B5FBE7655A330EBE38E897A1",
+     "7C7D96CAB05936AC805F98DB63A4B1B3",
+     "41BC8B60FC9FEEEB04E3F0851CBF8A3F",
+     "9FCEFB4811F2C088D14E88E1C24DFD6D",
+     "5B3CD8D14FDE09C5DF51D8880BEBF6EA",
+     "8AB6737C580733FAA4128009897748A6",
+     "C090FC08D738BA93E0AE14F67630B268",
+     "989C26E0C3629E2B866890537152BDC4",
+     "76F9691E70736E3C0B3E970701E1A32F"
+    ]
+   ],
+   "values_before_the_write": 0,
+   "gentle": false,
+   "health": {},
+   "still_same": []
+  },
+  "code": 1,
+  "seconds": 45.0399112701416,
+  "lowest_free_gb": 2.872
+ }
+]

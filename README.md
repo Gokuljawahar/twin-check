@@ -4,22 +4,27 @@ Copy a running machine and both copies may hand out the same "random" password. 
 across clones of a [virtax](https://github.com/boxd-sh/virtax) point. Then it finds the memory behind them **by
 experiment**: it changes parts of the app's memory in throwaway forks until the values change.
 
-It was built for the virtax holiday hackathon. It is a **Redis demonstration**, not a general tool, because the blind
-test below did not fully work on either app.
+It was built for the virtax holiday hackathon. It is a **Redis demonstration**, not a proven general tool: across two
+blind tests, the search fully worked on one app of three.
 
 ## Results
 
-All from 28 Dec 2026, on virtax 0.1.25. The sample report is from a clean clone, following only this README. The bisect is the search for the memory.
+All from 28 Dec 2026, on virtax 0.1.25. The bisect is the search for the memory.
 
 | App | Do clones repeat values? | Did the bisect find the memory? | After the demonstration fix |
 |---|---|---|---|
-| **Redis 7.2.5** `ACL GENPASS`, 5 full runs | **Yes**, 20 of 20 passwords, in all 5 runs | **Worked in 5 of 5 runs**, median 32.8 s | 0 of 20 shared, in all 5 runs |
-| **HAProxy 3.2** `uuid()`, blind | No repeats found in the values tested | Nothing to bisect | Not tried |
-| **CouchDB 3.5.4** `/_uuids`, blind | **Yes**, 20 of 20 IDs | **Partly worked:** one block confirmed, 31% of blocks settled | **Failed:** CouchDB stopped giving values |
+| **Redis 7.2.5** `ACL GENPASS`, 5 full runs | **Yes**, 20 of 20 passwords, in all 5 runs | **Worked in 5 of 5 runs**, median 34.2 s | 0 of 20 shared, in all 5 runs |
+| **HAProxy 3.2** `uuid()`, blind test 1 | No repeats found in the values tested | Nothing to bisect | Not tried |
+| **CouchDB 3.5.4** `/_uuids`, blind test 1 | **Yes**, 20 of 20 IDs | **Partly worked:** one block confirmed, 31% of blocks settled | **Failed:** CouchDB stopped giving values |
+| **SQLite 3.55.0** `randomblob(16)`, blind test 2 | **Yes**, 20 of 20 IDs | **Worked**, in 22.8 s | 0 of 20 shared |
 
-*Blind* means the apps were named, and the scan, bisect and verdict rule frozen and pushed (tag `blind-test-freeze`),
-before either app's clones were compared. Rules and full record: [NOTES.md](NOTES.md). Raw reports:
-[blind tests](results/blind), [five Redis runs](results/redis-five-runs), [sample report](results/sample/report.md).
+*Blind* means the app was named, and the code that searches and judges was frozen and pushed, before its clones were
+compared. After test 1 the search was improved, using CouchDB with its source open. Then it was frozen again for test 2. On
+CouchDB, **not blind**, the improved search settles 99.8% of blocks, but the fix **still fails**: 1 of 20 IDs is shared.
+
+Rules and full record: [NOTES.md](NOTES.md). Raw reports: [Redis](results/redis-five-runs-final),
+[blind test 1](results/blind), [blind test 2](results/blind-2), [CouchDB again](results/couchdb-not-blind),
+[sample report](results/sample/report.md). Tags: `blind-test-freeze`, `blind-test-2-freeze`.
 
 ## Limits
 
@@ -27,8 +32,10 @@ before either app's clones were compared. Rules and full record: [NOTES.md](NOTE
   generates next, not what it has already generated.
 - **The fix is a demonstration, not a production patch.** It writes fresh bytes into a paused process. If you can, start
   the app after cloning, or make the app reseed itself.
+- **The memory found may not be the only source.** In CouchDB it decides only the last part of each ID. The start is
+  stored elsewhere, and stays the same in every clone.
 - **A pass means "no repeats found in the values tested".** It never means "safe".
-- **Some memory cannot be tested.** In each Redis run, 3 to 5 of about 540 blocks stopped Redis when changed. They are
+- **Some memory cannot be tested.** In each Redis run, 3 to 4 of about 680 blocks stopped Redis when changed. They are
   listed as "could not test", not ruled out. Memory regions that are too large are skipped, and the report says how much.
 - **Known miss:** a token that mixes repeated random state with the time looks different in every clone, so it passes.
 - **This is not a claim of a vulnerability.** These apps are unsafe *when a running machine is cloned*, which they do not
@@ -76,20 +83,21 @@ a file in [apps](apps): it needs an image, a start command, and a command that p
    fork wakes in exactly the same state.
 2. **Compare.** Ask 2 clones and 2 fresh boots for 20 values each, one at a time. It is a fail only if clones share
    values that differ on one machine and across fresh boots. Constants and short values never count.
-3. **Scan.** Read the writable memory of every process of the app. Keep 16-byte blocks that look random and are not in a
+3. **Scan.** Read the writable memory of every process of the app. Keep 16-byte blocks, at every 8th byte, that look random and are not in a
    fresh boot, and small counters that rose while the app made values.
 4. **Bisect.** Each trial is a new fork: change some blocks, wake the app, compare its values with an untouched fork.
    *Same* rules all those blocks out. *Different* narrows the search. If the app *stops*, the batch is split until the
    blocks that stop it stand alone.
 5. **Confirm.** Change only the blocks found. The values must change.
-6. **Fix and check again.** Write fresh bytes there in each clone before the app wakes, and compare once more.
+6. **Fix and check again.** Write fresh bytes there in each clone before the app wakes, and compare once more. If entirely
+   fresh bytes stop the app, keep the first and last 4 bits of each word, where language runtimes mark types.
 
 In all 5 Redis runs it found the same 5 blocks, at `redis-server + 0x3a1f40`. That fits Redis's source, where
 [`getRandomBytes`](https://github.com/redis/redis/blob/7.2.5/src/util.c#L855) reads a 64-byte seed from `/dev/urandom`
 once, then only counts up. Both the seed and the counter are copied into every clone.
 
 virtax makes this practical: a trial is a whole running machine, forked from a point and thrown away. Each Redis bisect
-used 59 to 67 of them.
+used 66 to 68 of them.
 
 ## What is new, and what is not
 
