@@ -1,0 +1,8 @@
+{
+  "name": "haproxy",
+  "what": "HAProxy uuid(), the documented way to make request IDs (blind test)",
+  "image": "docker.io/library/haproxy:3.2-alpine",
+  "command": "printf 'defaults\\n  mode http\\n  timeout client 5s\\n  timeout server 5s\\n  timeout connect 5s\\nfrontend f\\n  bind :3000\\n  http-request return status 200 content-type text/plain lf-string \"%%[uuid()]\"\\n' > /tmp/h.cfg; haproxy -f /tmp/h.cfg",
+  "ready": "wget -qO- http://127.0.0.1:3000/",
+  "emit": "i=0; while [ $i -lt {n} ]; do wget -qO- http://127.0.0.1:3000/; echo; i=$((i+1)); done"
+}

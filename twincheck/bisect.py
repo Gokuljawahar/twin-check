@@ -2,11 +2,14 @@
 whether the app still gives the same values. No virtax here: `trial` does the work and is passed in.
 
 trial(blocks) -> "same" | "diverged" | "broke"
+
+Blocks are tuples that start with (pid, address). They come as runs: lists of neighbouring blocks, the likeliest first.
+Batches of runs are tried together, and split only when something happens:
+  same      none of them matters, and all of them are checked off
+  diverged  split until one run is left, then both of its ends are trimmed: that is a group
+  broke     split until the block that stops the app is alone, and leave that one out
+So the same trials that find the group also check that everything outside it does not matter.
 """
-SPAN = 4096      # blocks closer together than this are reported as one group
-NEAR = 16
-MOST_GROUPS = 6
-MOST_BREAKERS = 15
 
 
 class NotFound(Exception):
@@ -14,74 +17,66 @@ class NotFound(Exception):
 
 
 class Search:
-    def __init__(self, trial, blocks, most_trials=220):
-        self.run, self.blocks, self.left = trial, list(blocks), most_trials
-        self.breakers, self.trials = [], 0
+    def __init__(self, trial, runs, most_trials=160, most_once_found=90):
+        self.run, self.runs, self.most, self.enough = trial, [list(r) for r in runs], most_trials, most_once_found
+        self.trials, self.checked, self.left_out, self.groups = 0, 0, [], []
+
+    @property
+    def total(self):
+        return sum(len(r) for r in self.runs)
 
     def once(self, blocks):
-        if self.left <= 0:
-            raise NotFound("gave up: too many trials")
-        self.left -= 1
         self.trials += 1
-        return self.run(blocks)
+        return self.run(sorted(blocks, key=lambda b: b[:2]))
 
-    def diverges(self, blocks):
-        """Whether these blocks change the values, after leaving out any that only break the app."""
-        blocks = [b for b in blocks if b not in self.breakers]
-        while blocks:
-            got = self.once(blocks)
-            if got != "broke":
-                return got == "diverged"
-            if len(self.breakers) >= MOST_BREAKERS:
-                raise NotFound("gave up: too many blocks break the app when changed")
-            lo, hi = 0, len(blocks)  # blocks[:hi] breaks it, blocks[:lo] does not
+    def trim(self, run):
+        """run changes the values. Cut both ends back to the first and the last block that matter."""
+        def first(blocks):  # the shortest start that changes the values ends with the first block that matters
+            lo, hi = 0, len(blocks)
             while hi - lo > 1:
                 mid = (lo + hi) // 2
-                lo, hi = (lo, mid) if self.once(blocks[:mid]) == "broke" else (mid, hi)
-            self.breakers.append(blocks[hi - 1])
-            blocks = blocks[:hi - 1] + blocks[hi:]
-        return False
+                lo, hi = (mid, hi) if self.once(blocks[:mid]) == "same" else (lo, mid)
+            return hi - 1
+        run = run[first(run):]
+        return run[:len(run) - first(run[::-1])]
 
-    def first(self, blocks):
-        """Index of the first block that matters: the end of the shortest start that diverges."""
-        lo, hi = 0, len(blocks)
-        while hi - lo > 1:
-            mid = (lo + hi) // 2
-            lo, hi = (lo, mid) if self.diverges(blocks[:mid]) else (mid, hi)
-        return hi - 1
-
-    def last(self, blocks):
-        return len(blocks) - 1 - self.first(blocks[::-1])
-
-    def groups(self, blocks, depth=0):
-        """blocks is known to diverge. Trim both ends, then split at the widest gap until each group is small."""
-        blocks = [b for b in blocks if b not in self.breakers]
-        i = self.first(blocks)
-        blocks = blocks[i:]
-        if len(blocks) > 2 * NEAR and not self.diverges(blocks[NEAR:]):  # usually the group ends close by
-            blocks = blocks[:NEAR]
-        blocks = blocks[:self.last(blocks) + 1] if len(blocks) > 1 else blocks
-        if blocks[0][0] == blocks[-1][0] and blocks[-1][1] - blocks[0][1] <= SPAN:
-            return [blocks]
-        if depth >= MOST_GROUPS:
-            raise NotFound("gave up: the blocks that matter are in too many places")
-        gap = max(range(1, len(blocks)), key=lambda k: (blocks[k][0] != blocks[k - 1][0], blocks[k][1] - blocks[k - 1][1]))
-        out = []
-        for part in (blocks[:gap], blocks[gap:]):
-            if self.diverges(part):
-                out += self.groups(part, depth + 1)
-        return out
+    def solve(self, runs):
+        """False once out of trials."""
+        if not runs:
+            return True
+        if self.trials >= (self.enough if self.groups else self.most):
+            return False
+        flat = [b for r in runs for b in r]
+        got = self.once(flat)
+        if got == "same":
+            self.checked += len(flat)
+            return True
+        if len(runs) > 1:
+            half = len(runs) // 2
+            parts = runs[:half], runs[half:]
+        elif got == "diverged":
+            group = self.trim(flat)
+            self.groups.append(group)
+            self.checked += len(flat)
+            return True
+        elif len(flat) == 1:
+            self.left_out += flat
+            return True
+        else:
+            half = len(flat) // 2
+            parts = [flat[:half]], [flat[half:]]
+        return all([self.solve(p) for p in parts])
 
     def find(self):
         if any(self.once([]) != "same" for _ in range(2)):
             raise NotFound("two untouched forks gave different values, so there is nothing to compare with")
-        if not self.diverges(self.blocks):
-            raise NotFound("changing every candidate block left the values the same")
-        groups = self.groups(self.blocks)
-        inside = {b for g in groups for b in g}
-        outside = [b for b in self.blocks if b not in inside and b not in self.breakers]
-        if not self.diverges(sorted(inside, key=lambda b: b[:2])):
-            raise NotFound("not confirmed: changing the group alone left the values the same")
-        if outside and self.diverges(outside):
-            raise NotFound("not confirmed: changing everything outside the group changed the values too")
-        return groups
+        i, size = 0, 1
+        while i < len(self.runs) and self.solve(self.runs[i:i + size]):
+            i, size = i + size, size * 2
+        if not self.groups:
+            raise NotFound("no change to the candidate blocks changed the values" if self.checked + len(self.left_out) >= self.total
+                           else "gave up: too many trials")
+        inside = {b for g in self.groups for b in g}
+        if self.once(inside) != "diverged":
+            raise NotFound("not confirmed: changing the group alone did not give new values")
+        return self.groups

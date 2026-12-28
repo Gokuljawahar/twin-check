@@ -1,0 +1,9 @@
+{
+  "name": "couchdb",
+  "what": "CouchDB GET /_uuids, the documented source of document IDs (blind test)",
+  "image": "docker.io/library/couchdb:3.5.4",
+  "memory": "512M",
+  "command": "COUCHDB_USER=admin COUCHDB_PASSWORD=test-only /docker-entrypoint.sh /opt/couchdb/bin/couchdb",
+  "ready": "curl -sf http://127.0.0.1:5984/_uuids",
+  "emit": "i=0; while [ $i -lt {n} ]; do curl -s http://127.0.0.1:5984/_uuids | grep -oE '[0-9a-f]{32}'; i=$((i+1)); done"
+}

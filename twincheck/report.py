@@ -22,11 +22,12 @@ def markdown(kind, results):
             for g in b.get("groups", []):
                 kinds = ", ".join(f"{g['kinds'].count(k)} {k}" for k in dict.fromkeys(g["kinds"]))
                 o += [f"- Process `{g['process']}` (pid {g['pid']}), `{g['where']}` + `{g['offset']}`: "
-                      f"{g['blocks']} blocks within {g['bytes']} bytes ({kinds})"]
-            o += ["", "Confirmed: changing only these blocks changes the values, and changing every other candidate does not."
-                  if b["found"] else f"Not found: {b['why']}."]
-            if b["left_out"]:
-                o += [f"{b['left_out']} blocks were left out because changing them stops the app."]
+                      f"{g['blocks']} blocks within {g['bytes']} bytes ({kinds}), part of a run of {g['run_bytes']} bytes"]
+            o += ["", "Changing only these blocks changes the values." if b["found"] else f"Not found: {b['why']}.",
+                  f"Of {b['candidates']} candidates, {b['checked']} were settled by experiment, {b['left_out']} stop the app when changed"
+                  f" and so say nothing, and {b['unchecked']} were not reached."]
+            if b["found"]:
+                o += ["Outside the group, no settled block changes the values."]
             o += [""]
         if "fix" in r:
             f = r["fix"]
@@ -36,7 +37,7 @@ def markdown(kind, results):
                 o += [f"- {k}: {'yes' if v else 'no'}" for k, v in f["health"].items()]
                 if f["still_same"]:
                     o += ["- Still the same in both clones: " + ", ".join(f"`{x}`" for x in f["still_same"])]
-                o += [f"- First value, clone {i}: `{l[0]}`" for i, l in enumerate(f["clones"], 1)]
+                o += [f"- First value, clone {i}: `{l[0]}`" for i, l in enumerate(f["clones"], 1) if l]
             o += ["", "This is a demonstration, not a production patch.", ""]
         o += [f"Took {r['seconds']:.0f} s.", ""]
     return "\n".join(o)

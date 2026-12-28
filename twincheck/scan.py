@@ -3,6 +3,7 @@
 A block is 16 aligned bytes. A block is a candidate for the state behind a repeated value when it is
   - random-looking, and not found anywhere in the memory of a fresh boot of the same app, or
   - counter-like: a small number that went up a little while the app made values.
+Nothing here knows about any particular app or random number generator.
 """
 import base64
 import bisect as bs
@@ -14,6 +15,7 @@ from .cluster import CouldNotTest
 
 BLOCK, PAGE = 16, 4096
 MOST_PER_REGION = 32 << 20
+NEAR = 32  # blocks this close are one run
 ZERO = bytes(PAGE)
 
 # The app's processes: everything that descends from process 1, except process 1 (our shell).
@@ -64,6 +66,7 @@ class Memory:
                     self.skipped += hi - lo
                     continue
                 wanted.append((lo, hi, label, base))
+            wanted = self.true_labels(cluster, m, pid, wanted)
             script = "".join(f"dd if=/proc/{pid}/mem bs=4096 skip={lo // PAGE} count={(hi - lo) // PAGE} 2>/dev/null"
                              " | gzip -1 | base64 | tr -d '\\n'; echo\n" for lo, hi, _, _ in wanted)
             lines = cluster.sh(m, script, timeout=90).splitlines() if wanted else []
@@ -73,12 +76,33 @@ class Memory:
         self.regions.sort(key=lambda r: r[:2])
         self.keys = [r[:2] for r in self.regions]
 
+    @staticmethod
+    def true_labels(cluster, m, pid, wanted):
+        """Memory right after a program's data is the rest of its data only as far as its ELF header says."""
+        bases = sorted({base for lo, _, label, base in wanted if label[0] == "/"})
+        script = "".join(f"dd if=/proc/{pid}/mem bs=4096 skip={b // PAGE} count=1 2>/dev/null | base64 | tr -d '\\n'; echo\n" for b in bases)
+        ends = {}
+        for b, line in zip(bases, cluster.sh(m, script).splitlines() if bases else []):
+            page = base64.b64decode(line)
+            if page[:5] != b"\x7fELF\x02":
+                continue
+            at, size, n = struct.unpack_from("<Q", page, 32)[0], *struct.unpack_from("<HH", page, 54)
+            heads = [struct.unpack_from("<IIQQQQQQ", page, at + i * size) for i in range(n) if at + (i + 1) * size <= PAGE]
+            shift = 0 if any(h[0] == 1 and h[3] >= b for h in heads) else b
+            ends[b] = max((shift + h[3] + h[6] for h in heads if h[0] == 1), default=b)
+        return [(lo, hi, label, base) if label[0] != "/" or lo < ends.get(base, lo + 1) else (lo, hi, "anonymous memory", lo)
+                for lo, hi, label, base in wanted]
+
     @property
     def size(self):
         return sum(len(r[2]) for r in self.regions)
 
     def region(self, pid, addr):
         return self.regions[bs.bisect_right(self.keys, (pid, addr)) - 1]
+
+    def __contains__(self, key):
+        i = bs.bisect_right(self.keys, key) - 1
+        return i >= 0 and self.regions[i][0] == key[0] and key[1] - self.regions[i][1] <= len(self.regions[i][2]) - BLOCK
 
     def read(self, pid, addr, n):
         _, lo, data, _, _ = self.region(pid, addr)
@@ -120,12 +144,21 @@ def counters(before, after):
 
 
 def candidates(paused, fresh, after):
-    """[(pid, address of the block, kind)], in order of address."""
+    """Runs of neighbouring blocks [(pid, address, kind)], the likeliest first: runs that changed while the app
+    made values, then the longest."""
     known = {b for _, _, b in fresh.blocks()}
     found = {(pid, a): "random" for pid, a, b in paused.blocks() if random_looking(b) and b not in known}
+    changed = {k for k in found if k[0] in after.procs and k in after and after.read(*k, BLOCK) != paused.read(*k, BLOCK)}
     for pid, a in counters(paused, after):
         found.setdefault((pid, a & ~(BLOCK - 1)), a & (BLOCK - 1))
-    return [(pid, a, kind) for (pid, a), kind in sorted(found.items())]
+        changed.add((pid, a & ~(BLOCK - 1)))
+    runs = []
+    for (pid, a), kind in sorted(found.items()):
+        if runs and runs[-1][-1][0] == pid and a - runs[-1][-1][1] <= NEAR:
+            runs[-1].append((pid, a, kind))
+        else:
+            runs.append([(pid, a, kind)])
+    return sorted(runs, key=lambda r: (any(b[:2] in changed for b in r), sum(b[2] == "random" for b in r)), reverse=True)
 
 
 def flip(memory, block):
@@ -161,5 +194,11 @@ def write(cluster, m, memory, changes):
         raise CouldNotTest("could not write to the memory of the app in a fork")
 
 
-def fresh_bytes():
-    return os.urandom(BLOCK)
+def fresh_bytes(old):
+    """New random bytes in place of old ones. 4-byte words that hold a small number are kept: they are positions
+    and lengths that live beside random state, and an app that finds nonsense there stops."""
+    new = bytearray(os.urandom(BLOCK))
+    for i in range(0, BLOCK, 4):
+        if int.from_bytes(old[i:i + 4], "little") < 1 << 16:
+            new[i:i + 4] = old[i:i + 4]
+    return bytes(new)

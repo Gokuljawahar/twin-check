@@ -121,33 +121,35 @@ class Run:
         self.emit(m, 3)
         after = scan.Memory(c, m, scan.pause(c, m))
         c.remove(m)
-        blocks = scan.candidates(self.memory, self.fresh_memory, after)
+        self.runs = scan.candidates(self.memory, self.fresh_memory, after)
         self.step(f"read {self.memory.size / 1e6:.1f} MB of writable memory in {len(self.procs)} process(es): "
-                  f"{len(blocks)} candidate blocks")
+                  f"{sum(map(len, self.runs))} candidate blocks in {len(self.runs)} runs")
         self.reference = self.usual = None
-        s = Search(self.traced, blocks)
-        res = {"memory_read": self.memory.size, "memory_skipped": self.memory.skipped, "candidates": len(blocks),
+        s = Search(self.traced, self.runs)
+        res = {"memory_read": self.memory.size, "memory_skipped": self.memory.skipped, "candidates": s.total,
                "processes": {str(p): v["command"] for p, v in self.procs.items()}}
         try:
             self.groups, res["found"], res["groups"] = s.find(), True, []
             for g in self.groups:
                 pid, lo, _ = g[0]
                 _, start, _, label, base = self.memory.region(pid, lo)
-                res["groups"].append({"pid": pid, "process": self.procs[pid]["command"], "where": label,
+                run = next(r for r in self.runs if g[0] in r)
+                res["groups"].append({"run_bytes": run[-1][1] + 16 - run[0][1], "pid": pid, "process": self.procs[pid]["command"], "where": label,
                                       "offset": hex(lo - base), "blocks": len(g), "bytes": g[-1][1] + 16 - lo,
                                       "kinds": ["random-looking" if b[2] == "random" else "counter-like" for b in g]})
         except NotFound as e:
             self.groups, res["found"], res["why"] = [], False, str(e)
-        res.update(forks=s.trials, left_out=len(s.breakers), seconds=time.time() - t)
+        res.update(forks=s.trials, left_out=len(s.left_out), checked=s.checked, unchecked=s.total - s.checked - len(s.left_out), seconds=time.time() - t)
         self.out["bisect"] = res
         self.step(f"bisect: {'found' if res['found'] else 'NOT found, ' + res['why']} after {s.trials} throwaway forks, {res['seconds']:.1f} s")
         for g in res.get("groups", []):
-            self.step(f"  process '{g['process']}' (pid {g['pid']}), {g['where']} + {g['offset']}: {g['blocks']} blocks in {g['bytes']} bytes")
+            self.step(f"  process '{g['process']}' (pid {g['pid']}), {g['where']} + {g['offset']}: {g['blocks']} blocks in {g['bytes']} bytes, part of a run of {g['run_bytes']}")
+        self.step(f"  checked {res['checked']} of {res['candidates']} blocks; {res['left_out']} stop the app when changed; {res['unchecked']} not reached")
         return res["found"]
 
     def fix(self):
-        """A demonstration, not a production patch: new random bytes in the found blocks, before the app runs again."""
-        c, checks, lists, seeds = self.c, {}, [], [b for g in self.groups for b in g if b[2] == "random"]
+        """A demonstration, not a production patch: new random bytes in the whole run around each found group, before the app runs again."""
+        c, checks, lists, seeds = self.c, {}, [], [b for r in self.runs if any(g[0] in r for g in self.groups) for b in r if b[2] == "random"]
         if not seeds:
             self.out["fix"] = {"code": UNTESTED, "why": "the group has no random-looking block to refresh"}
             return UNTESTED
@@ -158,10 +160,15 @@ class Run:
                 raise CouldNotTest("the app was already running when its fork started")
             asked = c.sh(m, "timeout 2 sh -c '" + self.app["emit"].replace("{n}", "1").replace("'", "'\\''") + "'; true") or ""
             early += len(asked.split())
-            scan.write(c, m, self.memory, {b[:2]: scan.fresh_bytes() for b in seeds})
+            scan.write(c, m, self.memory, {b[:2]: scan.fresh_bytes(self.memory.read(*b[:2], 16)) for b in seeds})
         for m in clones:
             scan.resume(c, m)
-        lists = self.ask(clones)
+        lists = [self.emit(m, ok=False) for m in clones]
+        if any(len(l) != VALUES for l in lists):
+            self.out["fix"] = {"code": FAIL, "verdict": WORDS[FAIL], "why": "the app stopped giving values after the fix",
+                               "clones": lists, "values_before_the_write": early, "health": {}, "still_same": []}
+            self.step("the fix failed: the app stopped giving values")
+            return FAIL
         for h in self.app.get("health", []):
             want = h.get("expect") or self.healthy[h["name"]]
             checks[h["name"]] = all(c.sh(m, h.get("run") or h["same_as_source"]).strip() == want for m in clones)
@@ -189,6 +196,7 @@ class Run:
             self.step(f"{WORDS[code]} ({self.out['before']['why']})")
             if code == FAIL and bisect and self.locate() and fix:
                 self.fix()
+                self.step(f"values given before the fix was written: {self.out['fix'].get('values_before_the_write')}")
         except CouldNotTest as e:
             code, self.out["error"] = UNTESTED, str(e)
             self.step(f"{WORDS[UNTESTED]}: {e}")
