@@ -1,10 +1,122 @@
 # Twin Check
 
-Finds values that repeat across clones of a [virtax](https://virtax.dev) point, and the memory behind them.
+Copy a running machine and both copies may hand out the same "random" password. Twin Check finds values that repeat
+across clones of a [virtax](https://github.com/boxd-sh/virtax) point. Then it finds the memory behind them **by
+experiment**: it changes parts of the app's memory in throwaway forks until the values change.
 
-**What the fix does not cover:** Redis makes its `run_id` when it starts, before the capture. It is still the same in
-every clone after the demonstration fix. The fix changes what Redis generates next, not what it has already generated.
+It was built for the virtax holiday hackathon. It is a **Redis demonstration**, not a general tool, because the blind
+test below did not fully work on either app.
 
-A pass means "no repeats found in the values tested". It never means "safe".
+## Results
 
-Work in progress for the virtax holiday hackathon. The rules for the results are in [NOTES.md](NOTES.md).
+All from 28 Dec 2026, on virtax 0.1.25. The bisect is the search for the memory.
+
+| App | Do clones repeat values? | Did the bisect find the memory? | After the demonstration fix |
+|---|---|---|---|
+| **Redis 7.2.5** `ACL GENPASS`, 5 full runs | **Yes**, 20 of 20 passwords, in all 5 runs | **Worked in 5 of 5 runs**, median 32.8 s | 0 of 20 shared, in all 5 runs |
+| **HAProxy 3.2** `uuid()`, blind | No repeats found in the values tested | Nothing to bisect | Not tried |
+| **CouchDB 3.5.4** `/_uuids`, blind | **Yes**, 20 of 20 IDs | **Partly worked:** one block confirmed, 31% of blocks settled | **Failed:** CouchDB stopped giving values |
+
+*Blind* means the apps were named, and the scan, bisect and verdict rule frozen and pushed (tag `blind-test-freeze`),
+before either app's clones were compared. Rules and full record: [NOTES.md](NOTES.md). Raw reports:
+[blind tests](results/blind), [five Redis runs](results/redis-five-runs), [sample report](results/sample/report.md).
+
+## Limits
+
+- **`run_id` still repeats after the fix.** Redis makes it at startup, before the capture. The fix changes what Redis
+  generates next, not what it has already generated.
+- **The fix is a demonstration, not a production patch.** It writes fresh bytes into a paused process. If you can, start
+  the app after cloning, or make the app reseed itself.
+- **A pass means "no repeats found in the values tested".** It never means "safe".
+- **Some memory cannot be tested.** In each Redis run, 3 or 4 of about 540 blocks stopped Redis when changed. They are
+  listed as "could not test", not ruled out. Memory regions that are too large are skipped, and the report says how much.
+- **Known miss:** a token that mixes repeated random state with the time looks different in every clone, so it passes.
+- **This is not a claim of a vulnerability.** These apps are unsafe *when a running machine is cloned*, which they do not
+  promise to support.
+
+## Run it
+
+You need:
+
+- a [virtax cluster](https://docs.virtax.dev/setup/install); one server is enough. This was tested on one x86-64 machine
+  only.
+- `vx`, signed in, on a Linux machine with Python 3.10 or later. There is nothing else to install.
+- about 3 GB of free memory, and internet access the first time, to fetch the app images.
+
+```sh
+git clone https://github.com/Gokuljawahar/twin-check.git
+cd twin-check
+./twin-check demo
+```
+
+If `vx` is not on your `PATH`, set `VX` to its full path. If you use an API key instead of `vx login`, set `VIRTAX_API`
+and `VIRTAX_API_KEY`.
+
+The demo takes 2 to 3 minutes once the images are there. It checks an app that should pass (Python `secrets`) and one
+that should fail (Python `random`). Then it checks Redis, finds the memory, applies the fix and checks again. Last, it
+checks Node's `crypto.randomUUID()`, detection only. It ends with `demo: every step went as expected`, and writes a
+report like [this one](results/sample/report.md) to `runs/`.
+
+```sh
+./twin-check check redis --fix         # one app; leave out --fix to only compare
+./twin-check repeat redis --runs 5     # the whole check, each time from a fresh boot and capture
+./twin-check clean                     # remove what a killed run left behind
+python3 -m unittest discover -s tests -t .
+```
+
+Exit codes: **0** pass, **1** fail, **2** could not test. `check redis --fix` exits 1 even when the fix works, because
+the machine you would clone still fails. `demo` exits 0 when every step went as expected.
+
+It stops with "could not test" if the host has less than 1.05 GB of free memory (`--min-free`). To check another app, copy
+a file in [apps](apps): it needs an image, a start command, and a command that prints new values.
+
+## How it works
+
+1. **Capture.** Boot the app, let it settle, capture a point. Capture again with the app's processes paused, so every
+   fork wakes in exactly the same state.
+2. **Compare.** Ask 2 clones and 2 fresh boots for 20 values each, one at a time. It is a fail only if clones share
+   values that differ on one machine and across fresh boots. Constants and short values never count.
+3. **Scan.** Read the writable memory of every process of the app. Keep 16-byte blocks that look random and are not in a
+   fresh boot, and small counters that rose while the app made values.
+4. **Bisect.** Each trial is a new fork: change some blocks, wake the app, compare its values with an untouched fork.
+   *Same* rules all those blocks out. *Different* narrows the search. If the app *stops*, the batch is split until the
+   blocks that stop it stand alone.
+5. **Confirm.** Change only the blocks found. The values must change.
+6. **Fix and check again.** Write fresh bytes there in each clone before the app wakes, and compare once more.
+
+In all 5 Redis runs it found the same 5 blocks, at `redis-server + 0x3a1f40`. That fits Redis's source, where
+[`getRandomBytes`](https://github.com/redis/redis/blob/7.2.5/src/util.c#L855) reads a 64-byte seed from `/dev/urandom`
+once, then only counts up. Both the seed and the counter are copied into every clone.
+
+virtax makes this practical: a trial is a whole running machine, forked from a point and thrown away. Each Redis bisect
+used 59 to 67 of them.
+
+## What is new, and what is not
+
+**Not new:** the problem, and comparing clones to find it.
+
+- The kernel's own generator is already handled. Linux reseeds it when a machine is cloned, through
+  [VMGENID](https://github.com/torvalds/linux/blob/master/drivers/virt/vmgenid.c). That does not reach random state kept
+  inside an app.
+- Firecracker's docs [say so](https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/random-for-clones.md):
+  some applications keep their own entropy pools, and there is no generic solution.
+- [Restoring Uniqueness in MicroVM Snapshots](https://arxiv.org/abs/2102.12892) (2021) studies the problem and proposes
+  two new interfaces for it.
+- [PandaStack](https://www.pandastack.ai/blog/snapshot-clone-randomness-problem-explained/) describes forking a snapshot
+  many times and checking that every value is different.
+- AWS has a [scanner](https://github.com/aws/aws-lambda-snapstart-java-rules) for Java code that may break when restored
+  from a snapshot.
+- Node's behaviour was already known: `randomUUID()`
+  [caches random data](https://nodejs.org/api/crypto.html#cryptorandomuuidoptions) for up to 128 UUIDs, and
+  [google/adk-js#1144](https://github.com/google/adk-js/issues/1144) reports repeats across restored machines.
+
+**New here, as far as I found:** locating the responsible memory in an unmodified app by experiment, using throwaway
+forks, without its source or debug symbols; and checking the clones against fresh boots, so a constant is not mistaken
+for a repeat. I also found no earlier report about Redis `ACL GENPASS` in Redis's issue tracker. That search was a few
+terms, not exhaustive.
+
+Everything in this repository was made during the hackathon, with the help of an AI assistant (Claude).
+
+## License
+
+[MIT](LICENSE)
