@@ -1,0 +1,241 @@
+[
+ {
+  "app": "rust-small",
+  "what": "Rust SmallRng (rand 0.8), in a tiny server of ours",
+  "image": "docker.io/library/alpine:3.22",
+  "timings": {
+   "capture": 0.34766268730163574,
+   "two forks at once": 0.23108887672424316
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "695a6c06951011c3e2613100ef63d0a7",
+     "0863f5f4df99f5121ebf256f199e71f1",
+     "9a5ed5631f0e40dda3c07d54d182710b",
+     "8ee4b2fe92fdd8ccf09536413414da33",
+     "82bc3fa93a0c42350379c0a3f7299d7c",
+     "e68e55f818203b95ed8f362641241b53",
+     "9cc470ba99c3656818dccdd6193b5e5d",
+     "8567d5f1763f2b378ee6c10fdc8ebb46",
+     "a605bbded9ef1bd733f085cf4baad103",
+     "93686e455b1bfa991163e3c369eb32d9",
+     "b3e4b170d091474856bb74e13823612d",
+     "5be3c150a647ce1394db88b8bec7edfc",
+     "2d9f7be3846c029dce5be35cc309f320",
+     "de1cbe112f420e61c2ea3fa189a02968",
+     "c9559241fcca82083ac6b8c8c96290a5",
+     "43d8c868d997f7f63aabb667e4e3e7cf",
+     "816266510f48daaf2f6e2f346dd8effb",
+     "16ee5d95823102dd594733a9ccfab237",
+     "940118f757b4379d49b023199e3c8333",
+     "aa98c48618d5eb866357eed41f59a59e"
+    ],
+    [
+     "695a6c06951011c3e2613100ef63d0a7",
+     "0863f5f4df99f5121ebf256f199e71f1",
+     "9a5ed5631f0e40dda3c07d54d182710b",
+     "8ee4b2fe92fdd8ccf09536413414da33",
+     "82bc3fa93a0c42350379c0a3f7299d7c",
+     "e68e55f818203b95ed8f362641241b53",
+     "9cc470ba99c3656818dccdd6193b5e5d",
+     "8567d5f1763f2b378ee6c10fdc8ebb46",
+     "a605bbded9ef1bd733f085cf4baad103",
+     "93686e455b1bfa991163e3c369eb32d9",
+     "b3e4b170d091474856bb74e13823612d",
+     "5be3c150a647ce1394db88b8bec7edfc",
+     "2d9f7be3846c029dce5be35cc309f320",
+     "de1cbe112f420e61c2ea3fa189a02968",
+     "c9559241fcca82083ac6b8c8c96290a5",
+     "43d8c868d997f7f63aabb667e4e3e7cf",
+     "816266510f48daaf2f6e2f346dd8effb",
+     "16ee5d95823102dd594733a9ccfab237",
+     "940118f757b4379d49b023199e3c8333",
+     "aa98c48618d5eb866357eed41f59a59e"
+    ]
+   ],
+   "fresh": [
+    [
+     "92c5b7805d9d0e03b2898d8a4f7e4dfc",
+     "dcdbcd49040bbece65a58220d750636b",
+     "d4d99be9164397fa9a8013620c1547aa",
+     "a4996922ad3e4d675cad37ddcd50c2f8",
+     "c9d412483dfdc1d5502e0b154c9f9e5a",
+     "d1a3636aeeaa6630f7f3ee6d7e2a2723",
+     "a59e3789aad32bdc7b079d62ebbbd461",
+     "162620ee0971779aa85090d6b4f40bb1",
+     "16468dfe5e253fc99807cf1ab295d497",
+     "9d7e6c4c6e889bad704039119c6a608b",
+     "12172adfa3fb07c47bb990eaa85263d1",
+     "95914eb4e1cb15835ab78c239bbef1a4",
+     "c6bb64bd59d71a8235a8e5472c2977bd",
+     "91d70f175d4618bf416e78a2cb045139",
+     "ed5056157c8e59dce10e259b509d6ac2",
+     "95da38df466fdd83957f269c38d53778",
+     "76dec2fb40af8ed387bb65603584fc1c",
+     "bc537bf59922ce8d46c8fffeda3df022",
+     "f63513a2a9e67a025e2dfd6d8cd1f350",
+     "38fcb15827270887fd5470616d33a675"
+    ],
+    [
+     "0324ca8fa8d292a58a337644025aebc4",
+     "54e8506d5f7a5cb9439bfc3b4da141e2",
+     "57054b9337b1e58bc1d684baaf1566fa",
+     "5d984acb69d969870b87c8d0ee5fae5b",
+     "4fb05074c427dd7dfc084f98d2833565",
+     "acfc7b9ab02a7575fcd1b23f3c071c12",
+     "d49fcbb81ddddc3750d24ed05c11eacd",
+     "96ffa796bbf3c22a3dc35b6bb9e22230",
+     "1944b103f78a26b6cf8563cd5c9bf32e",
+     "c717d95c3c2b394c403d7c77e59d0d5b",
+     "7248f02db5bd596f81c15d6452c0283c",
+     "83dd0575909f9e15b21009d39d64f95e",
+     "19bb3887e737cbc1bab415bc47367760",
+     "f4f8b5371b396e7fe9f426de388fe532",
+     "6e6118345568e4aa3c4c3c66bbd2c010",
+     "c749f3e1a58a9c7ffcb364739a34a641",
+     "110d54108287d8ae62d5af46fa654741",
+     "ee2caf7ce9a9e296a397448d8a6a51cb",
+     "bef65aa49eaead58ec848d01e2217d7d",
+     "296ae33a94fe3bc92d8d9b37f0dd630f"
+    ]
+   ]
+  },
+  "trials": [
+   [
+    0,
+    "same",
+    0.44
+   ],
+   [
+    0,
+    "same",
+    0.39
+   ],
+   [
+    1,
+    "same",
+    0.46
+   ],
+   [
+    2,
+    "broke",
+    2.15
+   ],
+   [
+    1,
+    "diverged",
+    0.61
+   ],
+   [
+    1,
+    "broke",
+    2.29
+   ],
+   [
+    3,
+    "same",
+    0.61
+   ],
+   [
+    2,
+    "broke",
+    0.67
+   ],
+   [
+    1,
+    "same",
+    0.53
+   ],
+   [
+    1,
+    "broke",
+    0.55
+   ],
+   [
+    2,
+    "same",
+    0.5
+   ],
+   [
+    2,
+    "same",
+    0.5
+   ],
+   [
+    3,
+    "same",
+    0.46
+   ],
+   [
+    1,
+    "diverged",
+    0.42
+   ]
+  ],
+  "progress": {
+   "app": "rust-small",
+   "candidates": 15,
+   "settled": 13,
+   "could_not_test": 2,
+   "trials": 14,
+   "seconds": 23.2,
+   "groups": [
+    [
+     "anonymous + 0xc640 (pid 2)"
+    ]
+   ]
+  },
+  "bisect": {
+   "memory_read": 122880,
+   "memory_skipped": 0,
+   "candidates": 15,
+   "processes": {
+    "2": "/srv/server"
+   },
+   "found": true,
+   "groups": [
+    {
+     "run_bytes": 32,
+     "pid": 2,
+     "process": "/srv/server",
+     "where": "anonymous",
+     "offset": "0xc640",
+     "blocks": 1,
+     "bytes": 16,
+     "kinds": [
+      "random-looking"
+     ]
+    }
+   ],
+   "forks": 14,
+   "left_out": 2,
+   "could_not_test": [
+    "anonymous + 0xc630 (pid 2)",
+    "[heap] + 0x8b0 (pid 2)"
+   ],
+   "checked": 13,
+   "unchecked": 0,
+   "seconds": 9.296056747436523,
+   "result": "partly worked"
+  },
+  "fix": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "the app stopped giving values after the fix",
+   "clones": [
+    [],
+    []
+   ],
+   "values_before_the_write": 0,
+   "health": {},
+   "still_same": []
+  },
+  "code": 1,
+  "seconds": 28.937317848205566,
+  "lowest_free_gb": 4.893
+ }
+]

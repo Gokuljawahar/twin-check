@@ -1,0 +1,22 @@
+{
+  "name": "cpp-mt",
+  "what": "C++ std::mt19937_64, in a tiny server of ours",
+  "image": "docker.io/library/alpine:3.22",
+  "files": {
+    "/srv/server": "bin/cpp-mt"
+  },
+  "command": "/srv/server",
+  "ready": "wget -qO- http://127.0.0.1:3000/sum",
+  "emit": "i=0; while [ $i -lt {n} ]; do wget -qO- http://127.0.0.1:3000/; i=$((i+1)); done",
+  "health": [
+    {
+      "name": "data unchanged",
+      "same_as_source": "wget -qO- http://127.0.0.1:3000/sum"
+    },
+    {
+      "name": "takes new data",
+      "expect": "2001",
+      "run": "wget -qO- http://127.0.0.1:3000/add"
+    }
+  ]
+}

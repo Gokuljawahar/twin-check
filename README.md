@@ -1,15 +1,40 @@
 # Twin Check
 
+**Finds and repairs repeated randomness by experiment, without knowing the generator.**
+
 Copy a running machine and both copies may hand out the same "random" password. Twin Check finds values that repeat
 across clones of a [virtax](https://github.com/boxd-sh/virtax) point. Then it finds the memory behind them **by
 experiment**: it changes parts of the app's memory in throwaway forks until the values change.
 
-It was built for the virtax holiday hackathon. It is a **Redis demonstration**, not a proven general tool: across two
-blind tests, the search fully worked on one app of three.
+It was built for the virtax holiday hackathon. It is a demonstration, not a proven general tool: it does not work on every
+app, and the failures are listed here too.
 
-## Results
+## Four generators: it repaired 2 of 4
 
-All from 28 Dec 2026, on virtax 0.1.25. The bisect is the search for the memory.
+The last test, on 28 Dec 2026, used four tiny servers of ours, each with a random generator that
+[forkaudit](https://github.com/agadape/virtax-hackathon) says it does not repair. The rules were fixed before the first
+run: at least 3 of 4 had to succeed. **Only 2 did, so the test failed.**
+
+| Generator | Values shared by two clones | Memory found? | Shared after the repair | App still works? |
+|---|---|---|---|---|
+| **C++** `std::mt19937_64` | 20 of 20 | **Yes**, in 9.4 s | **0 of 20** | Yes |
+| **Ruby** `Random` | 20 of 20 | **Yes**, in 18.5 s | **0 of 20** | Yes |
+| **Go** `math/rand` | 8 of 20 | **No** | Not tried | Not tried |
+| **Rust** `SmallRng` | 20 of 20 | Partly: found, but 3 of 15 blocks could not be tested | Not known | **No**, the repair stopped it |
+
+- **Go, likely cause (not proven):** Go keeps a separate random state for each thread, and a clone may answer from any of
+  them. What is certain: two untouched clones gave different values, so the search had nothing to compare with.
+- **Rust, likely cause (not proven):** the repair rewrites the whole stretch of memory around what it found. Here that
+  included a block that had stopped the app when the search changed it.
+
+A second run of Go and Rust with the same code failed in the same way. These servers are ours, so this was not a blind
+test. See the [rules and record](NOTES.md#gate-test-declared-before-the-first-run) and the [reports](results/gate).
+
+To see the C++ repair from start to finish, run `./demo-cpp.sh` ([what it needs](#run-it)).
+
+## Results on real apps
+
+Across two blind tests, the search fully worked on one app of three. All from 28 Dec 2026, on virtax 0.1.25. The bisect is the search for the memory.
 
 | App | Do clones repeat values? | Did the bisect find the memory? | After the demonstration fix |
 |---|---|---|---|
@@ -24,7 +49,7 @@ CouchDB, **not blind**, the improved search settles 99.8% of blocks, but the fix
 
 Rules and full record: [NOTES.md](NOTES.md). Raw reports: [Redis](results/redis-five-runs-final),
 [blind test 1](results/blind), [blind test 2](results/blind-2), [CouchDB again](results/couchdb-not-blind),
-[sample report](results/sample/report.md). Tags: `blind-test-freeze`, `blind-test-2-freeze`.
+[sample report](results/sample/report.md). Tags: `blind-test-freeze`, `blind-test-2-freeze`, `gate-freeze`.
 
 ## Limits
 
@@ -64,6 +89,15 @@ that should fail (Python `random`). Then it checks Redis, finds the memory, appl
 checks Node's `crypto.randomUUID()`, detection only. It ends with `demo: every step went as expected`, and writes a
 report like [this one](results/sample/report.md) to `runs/`.
 
+**The C++ repair alone** takes about a minute, and also needs `g++`:
+
+```sh
+./demo-cpp.sh
+```
+
+It compiles the server, compares two clones, finds the memory, repairs it and compares again. It ends with
+`C++ repair: success`.
+
 ```sh
 ./twin-check check redis --fix         # one app; leave out --fix to only compare
 ./twin-check repeat redis --runs 5     # the whole check, each time from a fresh boot and capture
@@ -76,6 +110,7 @@ the machine you would clone still fails. `demo` exits 0 when every step went as 
 
 It stops with "could not test" if the host has less than 1.05 GB of free memory (`--min-free`). To check another app, copy
 a file in [apps](apps): it needs an image, a start command, and a command that prints new values.
+The four servers are built with `python3 apps/build.py cpp-mt` (or `go-rand`, `rust-small`); Ruby needs no build.
 
 ## How it works
 
