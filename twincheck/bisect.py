@@ -10,7 +10,8 @@ Batches of runs are tried together, and split only when something happens:
   broke     split until the block that stops the app is alone: that one could not be tested
 So the same trials that find the group also check that everything outside it does not matter.
 Batches grow while nothing happens and shrink when the app stops, because where many blocks stop the app a large
-batch almost always holds one of them and says nothing. A few batches are tried at once, each in its own fork.
+batch almost always holds one of them and says nothing. Once a group is found, or half the trials are used, the other
+runs are taken in address order: blocks that stop the app sit close together, so the memory between goes quickly. A few batches are tried at once, each in its own fork.
 """
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
@@ -51,15 +52,17 @@ class Search:
 
     def settle(self):
         """Goes through every run, in order, until all are settled or the trials run out."""
-        todo, at, size = deque(), 0, 1
+        todo, at, size, rest, near = deque(), 0, 1, self.runs, False
         with ThreadPoolExecutor(self.at_once) as pool:
             while self.trials < self.most:
+                if not near and (self.groups or self.trials > self.most / 2):
+                    rest, at, near = sorted(rest[at:], key=lambda r: r[0][:2]), 0, True
                 batch = []
-                while len(batch) < self.at_once and (todo or at < len(self.runs)):
+                while len(batch) < self.at_once and (todo or at < len(rest)):
                     if todo:
                         batch.append(todo.popleft())
                     else:
-                        batch.append(self.runs[at:at + size])
+                        batch.append(rest[at:at + size])
                         at += size
                 if not batch:
                     return
@@ -67,7 +70,7 @@ class Search:
                     n = sum(map(len, runs))
                     if got == "same":
                         self.checked += n
-                        size = min(size * 2, 256) if len(runs) >= size else size
+                        size = min(size * 2, 4096) if len(runs) >= size else size
                     elif got == "diverged" and len(runs) == 1:
                         self.groups.append(self.trim(runs[0]))
                         self.checked += n

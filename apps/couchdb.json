@@ -1,6 +1,6 @@
 {
   "name": "couchdb",
-  "what": "CouchDB GET /_uuids, the documented source of document IDs (blind test)",
+  "what": "CouchDB GET /_uuids, the documented source of document IDs (first blind test; later runs are not blind)",
   "image": "docker.io/library/couchdb:3.5.4",
   "memory": "512M",
   "command": "COUCHDB_USER=admin COUCHDB_PASSWORD=test-only /docker-entrypoint.sh /opt/couchdb/bin/couchdb",
