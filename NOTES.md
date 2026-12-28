@@ -210,3 +210,23 @@ The search code (`scan.py`, `bisect.py`, `compare.py`, `run.py`) is unchanged si
 - `apps/bin/cpp-mt` `f380c6e010cafaf84c2121a51fa6d54da5ab14317244ceae6647c1774b3253b1`
 - `apps/bin/go-rand` `b7dbce0fd35ff73108c33fa84f6fbda8d44e72ce885c1a9664f7ff38f54dc4aa`
 - `apps/bin/rust-small` `6368e62d71b97f9a11410c964b8d88d7915b4a8741310aba662deb4b92768f01`
+
+### Gate result, 28 Dec 2026: 2 of 4, so no go
+
+Reports: [results/gate](results/gate). The frozen files matched the tag after the run. All four repeated values across clones.
+
+| Server | Shared before | Memory found | Shared after the fix | App after the fix | Result |
+|---|---|---|---|---|---|
+| C++ `mt19937_64` | 20 of 20 | yes, 21 forks, 9.4 s | 0 of 20 | works | success |
+| Ruby `Random` | 20 of 20 | yes, 37 forks, 18.5 s | 0 of 20 | works | success |
+| Go `math/rand` | 8 of 20 | no | not tried | not tried | fail |
+| Rust `SmallRng` | 20 of 20 | partly worked, 14 forks, 9.6 s | not known | stopped | fail |
+
+- **Go:** two untouched forks already gave different values, so the bisect had nothing to compare with and stopped. The
+  shared values came in a different order in each clone, which fits Go keeping one state per thread.
+- **Rust:** the bisect found the right place, but only 12 of 15 blocks settled. The fix then rewrote the whole 32-byte run
+  around it. That run includes a block (`+ 0xc630`) which the bisect had just seen stop the app when changed.
+- **A second run** of Go and Rust, asked for after the result was known, with the same frozen files
+  ([reports](results/gate-second-run)): both failed again in the same way (Go shared 10 of 20). It does not replace the
+  first result.
+- Lowest free host memory over all six runs: 4.05 GB.

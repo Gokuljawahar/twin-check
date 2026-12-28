@@ -1,0 +1,149 @@
+[
+ {
+  "app": "go-rand",
+  "what": "Go math/rand, the top-level functions, in a tiny server of ours",
+  "image": "docker.io/library/alpine:3.22",
+  "timings": {
+   "capture": 0.27304792404174805,
+   "two forks at once": 0.23283982276916504
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 10 of 20 values shared between clones, not all in the same place; none between fresh boots",
+   "clones": [
+    [
+     "f21eae89d2bcb3112b8c590785002c89",
+     "f8e0ea889621e62041c62eb0b7c3fbc4",
+     "c3fe82aabda127ed4456da5fe60cc38e",
+     "d825451d4512daf2e20c60bc1773d16d",
+     "6a47cf98bd7711613c75edb30a627ba2",
+     "a8fd64987b73de3ee7c6b3a7e356b250",
+     "2b054a0f8d60ba145b0eaf525a8862da",
+     "b59b73fa04db90a3754dcb4467071558",
+     "83f8d506e5aa80b75100f5579936380e",
+     "2ea0eaae35811519635ce3b2ca79bc55",
+     "ab03bf9e9bb932e6fafc9f7dec5410aa",
+     "1d36a17082d237e64d1dcd8e7025163d",
+     "eb26ae6939e6ad75e9200c2593039aaa",
+     "7f6ec94fcb15e4766d014a2eadfa72d2",
+     "0ff5f9bf5337a7397f478693ae79cd49",
+     "9f79b936fe92031567e588f976e2acf0",
+     "1748ead25f3a54808d20693c436c0e11",
+     "63582611aa56934d4e7fb2002c35b1f6",
+     "30041f732bbb88c9ab0f4e7b4d1125bc",
+     "3713945abadd017cd05bfafb5a7d8166"
+    ],
+    [
+     "6a47cf98bd7711613c75edb30a627ba2",
+     "a8fd64987b73de3ee7c6b3a7e356b250",
+     "2ea0eaae35811519635ce3b2ca79bc55",
+     "ab03bf9e9bb932e6fafc9f7dec5410aa",
+     "1d36a17082d237e64d1dcd8e7025163d",
+     "eb26ae6939e6ad75e9200c2593039aaa",
+     "6197e6041c68751a149134475cd0806e",
+     "0feaca60d0e2f27d207116a73eb7044c",
+     "1b0e86bbe80992af234ca5663f55594e",
+     "f21eae89d2bcb3112b8c590785002c89",
+     "f8e0ea889621e62041c62eb0b7c3fbc4",
+     "c3fe82aabda127ed4456da5fe60cc38e",
+     "d825451d4512daf2e20c60bc1773d16d",
+     "5ab9c059ad67d55f2d0fb3ca31557ad9",
+     "3b61e20c7d44c78c0baf69d18eb91ba4",
+     "b1e19d9036a91a9438b41a3c1c7016a3",
+     "126c69d4cf331809b860e54e9bac439d",
+     "7a43d401e5f701781b17a3593dfdb507",
+     "455ae2b8c4b5485a0e041fe22b17dca8",
+     "555894ad5e06a84cc9473156b73d7175"
+    ]
+   ],
+   "fresh": [
+    [
+     "4d826fe4c2f6135cddd4b2b3b37e61b3",
+     "1b7d2256d0a5d6ab38ace72c1985ef52",
+     "56a39217d985a9ef796238670e3e6db7",
+     "c33b614d4f2e8929117917f8313e535a",
+     "10a819b0683a46ac50c3c917a696306b",
+     "123d57f2d085bd0fa63d1ac4b487158a",
+     "f65bd4e4064438d4d73eee0d4a3a5993",
+     "9316871b7605f353c8018d917111aefd",
+     "a6cd609b79b774758c02d68bc0316da8",
+     "3c0f046956d4d3140af86a89538b479b",
+     "28489098437d402e49366e89eff3a666",
+     "24b270d6bab1c007102f106e0f72878f",
+     "8da99f7ee0f31872e55680d3f6a16dc2",
+     "57153e04e4c5757ea1f3b55d16968313",
+     "b52c81c508ce56b843ca3f974947f6a7",
+     "88ab9268592e2fa8c755a32df550860d",
+     "36d2123ffd49c1034e1579832ab02ff9",
+     "55daca7ecc6ba2b9d94d9ccf807e44de",
+     "693ab11088f14fb110988c81ca6e632e",
+     "276415a9a0bc47e09925e39a4f53be52"
+    ],
+    [
+     "00fedc327de28551e8645a127d5c3c92",
+     "183b9c6d6611d08a906c38313cf843b9",
+     "45bf7f617b46333dfa4b0474e6b1ff4a",
+     "76af3a66c6fb31620d2e970fb609e04f",
+     "9c5b2771637ff8f679c4978dc1dab41c",
+     "d2da0b3ea5ab54d68548ca4b938cdc81",
+     "2e9ef5d77894e9272941cd90bd874c3c",
+     "4529549558f4e23bbb6c0bb7b051ba10",
+     "953872628eff8192d9c4af6875ea1ec2",
+     "56dcc3596d4df5e9d0abd629543e9c6c",
+     "6c6fa77a7cbaa07d20637c4c0933603f",
+     "d8c07b98e0837364a601b0af95106b25",
+     "8cbd2185e1998920b6c2f258eea812e3",
+     "a612093e68784b6f49b40c8e42a307f3",
+     "bfe8c925c0c0e50824bc99e2ab4d003d",
+     "f67226e0a5c99511acfe6db68276fb21",
+     "bdf5aefeddcaad5fb8856927566ac2da",
+     "74be728c1d7967d3b28d67b49e6661a5",
+     "567b8312db48e362f8a71d85260c174b",
+     "0c53aea7ad9326a3bafe3b7c620e9afd"
+    ]
+   ]
+  },
+  "trials": [
+   [
+    0,
+    "same",
+    0.45
+   ],
+   [
+    0,
+    "diverged",
+    0.44
+   ]
+  ],
+  "progress": {
+   "app": "go-rand",
+   "candidates": 345,
+   "settled": 0,
+   "could_not_test": 0,
+   "trials": 2,
+   "seconds": 17.2,
+   "groups": []
+  },
+  "bisect": {
+   "memory_read": 5181440,
+   "memory_skipped": 36511744,
+   "candidates": 345,
+   "processes": {
+    "2": "/srv/server"
+   },
+   "found": false,
+   "why": "two untouched forks gave different values, so there is nothing to compare with",
+   "forks": 2,
+   "left_out": 0,
+   "could_not_test": [],
+   "checked": 0,
+   "unchecked": 345,
+   "seconds": 2.7692666053771973,
+   "result": "failed"
+  },
+  "code": 1,
+  "seconds": 17.250072717666626,
+  "lowest_free_gb": 4.094
+ }
+]
