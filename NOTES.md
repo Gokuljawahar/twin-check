@@ -44,13 +44,20 @@ If the bisect works on neither app, the project is called a Redis demonstration.
 
 ## Blind test, declared before the first run
 
-The scan and the bisect are frozen here. `cat twincheck/scan.py twincheck/bisect.py | sha256sum` starts with `64faab553ee13235`.
-If they change later, the first results stay and any rerun is labelled not blind.
+The scan, the bisect and the verdict rule are frozen at the tag `blind-test-freeze` (sha256):
+
+- `twincheck/scan.py` `705d506789413a8c9ee577f0fa8606ad71b4846a5e94945ec67aae4d86b7d405`
+- `twincheck/bisect.py` `e66af68eba2710d5f604f9a7081e1df0563021e51eea46dd713642127a57e7ab`
+- `twincheck/compare.py` `fd1021cf41b077fe4dae2f1b705382678c68c0af851349040a635cb6290299e8`
+
+If they change later, the first results stay and any rerun is labelled not blind. `twincheck/run.py`, which makes the
+changes in each fork, is not meant to change either between the tag and the results.
 
 1. **HAProxy** 3.2, `uuid()`. From its configuration manual only.
 2. **CouchDB** 3.5.4, `GET /_uuids`, published image, unmodified. From its user documentation only.
 
-Neither app has been run with this tool, and neither's source has been read for it. The code was written with an AI
+Before the tag, each app was only started once and asked for 3 values (`twin-check start`), in 256 MB and 512 MB.
+No clones were made or compared, and no setup had to be changed. Neither app's source has been read. The code was written with an AI
 assistant, whose general knowledge may include either app. nginx and Postgres were ruled out because some of their
 source had been read.
 
