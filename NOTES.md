@@ -80,3 +80,13 @@ The reports are in [results/blind](results/blind). The three frozen files matche
 - It is not known what that block is. CouchDB's documentation says an ID is a random beginning plus random steps. The
   run did not record which of those the block changes, so it may not be the source of the whole ID.
 - HAProxy passing means no repeats were found in the values tested.
+
+## Five full Redis runs, 28 Dec 2026
+
+Each from a fresh boot and a new capture, with the frozen files and two forks at once. Reports are in
+[results/redis-five-runs](results/redis-five-runs).
+
+- The same 5-block group, `redis-server + 0x3a1f40`, was found and confirmed in **5 of 5** runs.
+- The bisect took 31.6 to 36.7 s, median **32.8 s**, with 59 to 67 throwaway forks.
+- Three or four blocks per run stop Redis when changed. They could not be tested, and are not ruled out.
+- After the demonstration fix, 0 of 20 `ACL GENPASS` values were shared in all five. `run_id` still repeats.

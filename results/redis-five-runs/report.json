@@ -1,0 +1,2704 @@
+[
+ {
+  "app": "redis",
+  "what": "Redis ACL GENPASS, the command that generates passwords",
+  "image": "docker.io/library/redis:7.2.5-alpine",
+  "timings": {
+   "capture": 0.6160132884979248,
+   "two forks at once": 0.2803504467010498
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "e8fb2089e2b7a09bec45788fc8f61059fe875fd3669d900feeac37419059b593",
+     "650ba03e971c3482752d4565f7c40e0b4703847b2d413628b4c0b3c5c95c2307",
+     "b855c1e871349eb3ed3ab7bfd5fd00eabcadc367bc4a9b67e1988da6b6fbef8d",
+     "12caf98f31c4df3fd787c838771c08ea4812042698b79ed68e6ea3c0a870ca41",
+     "c0b8eb1374134404273eaa21a19a02bdb822f79dd38f26a6be89762a9532860c",
+     "17095c1e14cad55591b6a6820525bebe22b0ceaeb9e04e8ce0889d72fdf9a2c5",
+     "611392d5cb669ce5ab630d1631f157f332d23fdfad7b880eba524028fab338fc",
+     "3f2da53688487420421f1e58d03ef02f72eea2a4705174322e5c270976ebe107",
+     "f5b01c1fce6dc54c5d9625b5a3d330200930e813a48b5eaa7ffc7e5e2ef0170f",
+     "d13c038727ed6ef19f7c7ee7edf35ef55f80d9867d48a01efce24bcc81773ba9",
+     "78d397320e5ce1af1c205acbde55f9912dc655a0550646e4255d5bcaba99f3c8",
+     "2526f4cc306f880d0d7293360281a9e781b5dbd131a195b60a8e5306307f933f",
+     "1bacd3d9f8295db05d57ed6c3e8ad6088385291587bffb9fb05a036f95e60990",
+     "a02da8b783cb8c7ff79b52986769f96b4983697f06b93150b43ccf91c66cb93e",
+     "eceb8927905f7d29ec102f6dddd3ea597da44c644a4091102e2770f08d8f3c74",
+     "f32ae491e5bd706abda9999fd63f7ff061e58a3019fb377207f6ebb6cbd4bb5f",
+     "a2d8b61aff6c3e37193f5c8da8ffe136d0d10b1eca56cf66c0f5e647c3d3b38c",
+     "b374c4e31f561fd823e66c897cfe0ff28b26b79ef34e73fb167d8c2b992f978a",
+     "9e8ae3827d834f23d76d40e979c2ecae46328b0d7f0131982fd2d6e343c9be6e",
+     "cbd99d6831dda34fd4a7642ee48a6b718493ad3a517801dd5cc9a46248f7970f"
+    ],
+    [
+     "e8fb2089e2b7a09bec45788fc8f61059fe875fd3669d900feeac37419059b593",
+     "650ba03e971c3482752d4565f7c40e0b4703847b2d413628b4c0b3c5c95c2307",
+     "b855c1e871349eb3ed3ab7bfd5fd00eabcadc367bc4a9b67e1988da6b6fbef8d",
+     "12caf98f31c4df3fd787c838771c08ea4812042698b79ed68e6ea3c0a870ca41",
+     "c0b8eb1374134404273eaa21a19a02bdb822f79dd38f26a6be89762a9532860c",
+     "17095c1e14cad55591b6a6820525bebe22b0ceaeb9e04e8ce0889d72fdf9a2c5",
+     "611392d5cb669ce5ab630d1631f157f332d23fdfad7b880eba524028fab338fc",
+     "3f2da53688487420421f1e58d03ef02f72eea2a4705174322e5c270976ebe107",
+     "f5b01c1fce6dc54c5d9625b5a3d330200930e813a48b5eaa7ffc7e5e2ef0170f",
+     "d13c038727ed6ef19f7c7ee7edf35ef55f80d9867d48a01efce24bcc81773ba9",
+     "78d397320e5ce1af1c205acbde55f9912dc655a0550646e4255d5bcaba99f3c8",
+     "2526f4cc306f880d0d7293360281a9e781b5dbd131a195b60a8e5306307f933f",
+     "1bacd3d9f8295db05d57ed6c3e8ad6088385291587bffb9fb05a036f95e60990",
+     "a02da8b783cb8c7ff79b52986769f96b4983697f06b93150b43ccf91c66cb93e",
+     "eceb8927905f7d29ec102f6dddd3ea597da44c644a4091102e2770f08d8f3c74",
+     "f32ae491e5bd706abda9999fd63f7ff061e58a3019fb377207f6ebb6cbd4bb5f",
+     "a2d8b61aff6c3e37193f5c8da8ffe136d0d10b1eca56cf66c0f5e647c3d3b38c",
+     "b374c4e31f561fd823e66c897cfe0ff28b26b79ef34e73fb167d8c2b992f978a",
+     "9e8ae3827d834f23d76d40e979c2ecae46328b0d7f0131982fd2d6e343c9be6e",
+     "cbd99d6831dda34fd4a7642ee48a6b718493ad3a517801dd5cc9a46248f7970f"
+    ]
+   ],
+   "fresh": [
+    [
+     "596faca0175487fa8ea73aacb04975560a2d3e9dba03d899c8b73a3aa101194a",
+     "a49f529d26d413d4c2acc1330be7864b035861d212cd82e48c206c5947769b6d",
+     "c50cd72334e5230ee9b4c056356a4acc35fb18c87468b594d4bddc70b7408da3",
+     "20891bdb4f322e1ea1d983ad50b74d1d4da155eb68b1c8766e730ffdeaf8fc36",
+     "304a35cac129d693ad3f1e66e16a993435e2cd323eea31587d245609ba75b6b0",
+     "9df4a9f178c87c0a8726105f5ed9c1d2f1d6638aee2aecc94d6e9374d0662add",
+     "0e55f53807bff1e849e0a0b53bbe0f287d39182f7390afad3baa6b77fc4458d9",
+     "065641c0eeed9c770f2d08556e8f207680758694a62ccaf2e4876c514dd9ce55",
+     "a2d494658817cb3bd34d037a880253ffaa669b61355984f7c9970ba166cb2e79",
+     "2eea2ab66a89d6cddaad3a6a8d7feba34f75d14caf4f6738b8d77ecaf57aa60b",
+     "ff20721da43c8754d45c4884f2ca6a5633c13971811ebf5b1d12e8e086022330",
+     "75cce66c543cd6ca181c983aad254d5251d944d9e24e1997088fe87df7fc3128",
+     "c401440f8ab413d99716d2b5ee82f344a2038e3d71e19e9bb2618866146317d1",
+     "88738c19867116825db60304669dc4b1df2f00a851bad0d4886414f7b70494ca",
+     "a8dee212ea55c6c7377dceb7d878870af828684763f75f9bd6a3658abe224335",
+     "7c0591431d3f85f28fb178f794668d34d67117e41a07043010438e9c15483159",
+     "58ec56b9ef7645bb1e6ac7d7a8d6e49328fb9f773af6f58c616426ee2aee96a6",
+     "bce1b57b43ac28cf4a9443df752b831ed2613e84b4e732cb65dc307493f9cee8",
+     "7e42b9f4e0f65d0e5bbc74b262016c21584e449bfbdd998a06a2014b1162d3bc",
+     "2f236ec7b06f68a3a809f600cb33d2ac92feea5786a81cfaee91e21b125ec205"
+    ],
+    [
+     "d97c3c531e9353145180c95b3074a9c3aa6f10b7f655c2a9b93fbb2fb7fb2a08",
+     "f97ea830bb4a4bd956926534239b782c1f79e3fdcc29e0091c3cd6c7946f2c57",
+     "07da7f4a25329f91fdbbe29983cd9dd43734da5438534db1f7a9c6a99357b98a",
+     "65e52d70762d52c1488307c9f3edaa28c38e16f01d76b732532ad06eccd2fc47",
+     "57d959e9f9c615cedf3279bbdf622c1b63f9f4cfcba634f0e36bc0903e9a1071",
+     "ef4f580dbc3a221d3d579edee4a1c88ced8d08ada82ad3379f7879f09787a960",
+     "72362ca0ac73104c5477a44e472afa37eb1bcbb20cbcf9453507156dcc7134ec",
+     "02db23ef9db4bdf301e0d152a83bbcc06e4a92350d7c80dda49ecfbb72b60bcc",
+     "f65fafe25ceeb18ceb07c813b40c8c8ddf1fb97303fd98f5cd677d0dc71ac80d",
+     "27619b470ed64cf0311678265d7a4ba95cd736530b3bfc3127abd40ad6c3b1ca",
+     "3a01f83960bf65ef3b72beff7097b1fdc4f56d5662b8b06f3ef753147795acf5",
+     "e7c44b56d27efc0bf86429bd9caf957d145ba85c7577f9ad2fc9d17c2d5941b8",
+     "c4fd439403e1abc33419811d31516911737fc7f2a7203587702be5f0b96c191e",
+     "c22373df8d178527b8d094e95d8d22199a5e052b3f6288328d96b4f1b7c8ea51",
+     "8cc34176e685a523e1e35a397567a5e8ad4a185b151b81a6753069ba9e1e79a8",
+     "50c11fc5e385b6d1c80f49b287f8312a25f9cd13acb9ca2e781e1eab2f13bf07",
+     "df260463a248b72eebadd32f934b0f43b60a4c049800c2c6fdc2772db1f5df3c",
+     "c99bc7dde953443d9b99c71b4eab9892fe128175d00225e65600d35566b9a4f7",
+     "b64d43b9e0352c5bea5719a5e510519c7ad2f1d704562b3940d1ccc600e665bf",
+     "f06ce6b2f64e6957d7cccb7fcb23fdf3987f71e94492f81e73b8a2797e2dd141"
+    ]
+   ]
+  },
+  "also_same": [
+   "run_id:76640283fa5786feb253cbe00ae089130d13e73b"
+  ],
+  "trials": [
+   [
+    0,
+    "same",
+    0.44
+   ],
+   [
+    0,
+    "same",
+    0.47
+   ],
+   [
+    5,
+    "diverged",
+    0.54
+   ],
+   [
+    2,
+    "same",
+    0.54
+   ],
+   [
+    2,
+    "diverged",
+    0.51
+   ],
+   [
+    1,
+    "diverged",
+    0.45
+   ],
+   [
+    2,
+    "diverged",
+    0.47
+   ],
+   [
+    1,
+    "diverged",
+    0.5
+   ],
+   [
+    2,
+    "same",
+    0.56
+   ],
+   [
+    3,
+    "same",
+    0.58
+   ],
+   [
+    5,
+    "same",
+    0.53
+   ],
+   [
+    6,
+    "same",
+    0.56
+   ],
+   [
+    11,
+    "same",
+    0.55
+   ],
+   [
+    15,
+    "same",
+    0.55
+   ],
+   [
+    16,
+    "same",
+    0.53
+   ],
+   [
+    16,
+    "broke",
+    2.44
+   ],
+   [
+    8,
+    "same",
+    0.54
+   ],
+   [
+    8,
+    "broke",
+    2.4
+   ],
+   [
+    4,
+    "same",
+    0.96
+   ],
+   [
+    4,
+    "broke",
+    2.82
+   ],
+   [
+    2,
+    "same",
+    0.53
+   ],
+   [
+    2,
+    "broke",
+    2.37
+   ],
+   [
+    1,
+    "same",
+    0.56
+   ],
+   [
+    1,
+    "broke",
+    2.4
+   ],
+   [
+    2,
+    "same",
+    0.53
+   ],
+   [
+    2,
+    "same",
+    0.57
+   ],
+   [
+    4,
+    "same",
+    0.55
+   ],
+   [
+    4,
+    "same",
+    0.57
+   ],
+   [
+    8,
+    "same",
+    0.56
+   ],
+   [
+    8,
+    "same",
+    0.58
+   ],
+   [
+    16,
+    "same",
+    0.56
+   ],
+   [
+    16,
+    "same",
+    0.58
+   ],
+   [
+    32,
+    "same",
+    0.5
+   ],
+   [
+    32,
+    "same",
+    0.56
+   ],
+   [
+    275,
+    "broke",
+    0.59
+   ],
+   [
+    51,
+    "same",
+    0.6
+   ],
+   [
+    243,
+    "broke",
+    0.64
+   ],
+   [
+    32,
+    "same",
+    0.68
+   ],
+   [
+    206,
+    "broke",
+    0.58
+   ],
+   [
+    37,
+    "broke",
+    0.64
+   ],
+   [
+    29,
+    "same",
+    0.6
+   ],
+   [
+    8,
+    "broke",
+    0.63
+   ],
+   [
+    4,
+    "broke",
+    0.54
+   ],
+   [
+    4,
+    "same",
+    0.54
+   ],
+   [
+    2,
+    "same",
+    0.54
+   ],
+   [
+    2,
+    "broke",
+    0.57
+   ],
+   [
+    1,
+    "broke",
+    0.56
+   ],
+   [
+    1,
+    "same",
+    0.59
+   ],
+   [
+    198,
+    "broke",
+    0.58
+   ],
+   [
+    8,
+    "same",
+    0.6
+   ],
+   [
+    10,
+    "broke",
+    0.52
+   ],
+   [
+    188,
+    "same",
+    0.64
+   ],
+   [
+    7,
+    "same",
+    0.55
+   ],
+   [
+    3,
+    "broke",
+    0.63
+   ],
+   [
+    1,
+    "same",
+    0.57
+   ],
+   [
+    2,
+    "broke",
+    0.59
+   ],
+   [
+    1,
+    "same",
+    0.89
+   ],
+   [
+    1,
+    "broke",
+    0.95
+   ],
+   [
+    5,
+    "diverged",
+    0.51
+   ]
+  ],
+  "progress": {
+   "app": "redis",
+   "candidates": 531,
+   "settled": 528,
+   "could_not_test": 3,
+   "trials": 59,
+   "seconds": 54.1,
+   "groups": [
+    [
+     "/usr/local/bin/redis-server + 0x3a1f40 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f60 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f70 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f80 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f90 (pid 2)"
+    ]
+   ]
+  },
+  "bisect": {
+   "memory_read": 24633344,
+   "memory_skipped": 0,
+   "candidates": 531,
+   "processes": {
+    "2": "redis-server *:6379"
+   },
+   "found": true,
+   "groups": [
+    {
+     "run_bytes": 96,
+     "pid": 2,
+     "process": "redis-server *:6379",
+     "where": "/usr/local/bin/redis-server",
+     "offset": "0x3a1f40",
+     "blocks": 5,
+     "bytes": 96,
+     "kinds": [
+      "counter-like",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking"
+     ]
+    }
+   ],
+   "forks": 59,
+   "left_out": 3,
+   "could_not_test": [
+    "anonymous + 0x60f890 (pid 2)",
+    "/usr/local/bin/redis-server + 0x39dee0 (pid 2)",
+    "anonymous + 0x864a0 (pid 2)"
+   ],
+   "checked": 528,
+   "unchecked": 0,
+   "seconds": 31.667187929153442,
+   "result": "worked"
+  },
+  "fix": {
+   "code": 0,
+   "verdict": "PASS: no repeats found in the values tested",
+   "why": "0 of 20 values shared between clones",
+   "clones": [
+    [
+     "3f19858e42acb4e3fc4946c717e370cd561ff85a7647fe0d0c96e1e13c70fade",
+     "3cab953883738bd1d3476785ff709eeee60cfe953d54fd1708b3e5e46601eec3",
+     "dc7aba2744e4eabebb8cd8fe2a9fd0e222de4d212b52418596b35dfbfbb334e2",
+     "02c02f5c0b7b813f856ea53ea4cdcaf2d456f64343c8fa69fffeb7c159f70436",
+     "56e6fd2f2168239e455525c5d6775b33a9038f16a62d1c18e1e0dbbd1dbae906",
+     "bf10abbb90f2e9a838bf24efe6bd1ea3375615158dca21abce56912ac4bcc634",
+     "a388498b1179f79220cf2264f9ebbb7204522bc92833505974c775e82472303e",
+     "49813902216e925a03c8717101f1889e669355378dcf92e68e4c900e1cbea3d9",
+     "c61e26aad10159172c486733e2374854ce93ce9d0b38127338853947436576b3",
+     "ef6657996e1035c0ad5a806c4aea6945676182d6f94d583b93628db7690ee9ae",
+     "10ad39261ce14475b0d55e1fd338c8bd24a45c0af4f65d7e3e40d762598871ea",
+     "82f4f434dd5f996ab53afc982cd44f0a052a87e233ff0371e46a46f45c0f9def",
+     "2037498db010ff926f013562be8c8b6fc4672709d218ec58627a538638646317",
+     "b8f59902f2fd7cbc7c72cfa08a75ee02c890de818ffb8a8255111668ae862581",
+     "cc7994cb4ffd7c737d87f33d7c3f9c2e55168c8e7a9cba6787dd41abf358aa54",
+     "8d51b95a296b5cde924ce945258702c5d8a002386f1071e8131e5326ca041802",
+     "a713a98d9ee6d445f82041a066aef9f594523e101dbb658f586fc144e4e01516",
+     "038621041269b2f475fb87effbb38d5a4e64ff14b68da124b12cd56079b27017",
+     "23e3691057b3599386eb99bd86cbd40236166617ef221f83aa5c93c816e0133e",
+     "f5b6bb6732ca5380855e63b06469d5c28d5267d1b4427c03d07ff80f8b750842"
+    ],
+    [
+     "4b896939ea54e2253e99fa4bee18b1873d438ce688ae2b5720adb2ab2599331d",
+     "fb02d9b3b338b1d1abd337afa5431eccf0060678fbb61ef6906034644838e85f",
+     "4a404b44f73265d144aa0548e6ce13fb4695264a9669aaa29bb9ad5cf8ce4880",
+     "5cb7918a3d47ae607ded600e508d6d47164d67742eeca2fa88004a74d074338d",
+     "1d59e196d63e58e984ead3f0d8b0c0d072adae2a6a45b64d931a52dc8e33537f",
+     "f8f8c2699645d1f9ef1896fa40dde08429c115fb95cfe2c4857ee865c8de1932",
+     "cefd2559bc138aef64b4b4dd8f88d5ce88a01ad7dab30b610911107f3514d568",
+     "978b2ce33f655f355a91b54d8b49ef4cb2e966c1dc5f5927f0cb2948944dbcdc",
+     "d2454331fb7e2393370f353dc1dede196d00a7696083a1fc801fac76e6bf2066",
+     "55656faff3a62ae919512d00166746bb349e2c976a39ae8d3149766e1397368d",
+     "e74370d51c247fb9c72d361ca7ac37d2ed434db35050a73f77de1abedf42c1c7",
+     "658ef05018f944059ce3f67a02c16c345d5deb8287845b6b4d4ea79e6a4a038a",
+     "3885b27b726910ba91d7495696ca72469afb0fa14d930e3761ae6d26748fd47e",
+     "1e6ee7cc88c32da85fded28df17136a5fd38e96e6c26843fb76ba110a0a6b85d",
+     "5fa7a1cb217d289c37c851315b24912c772fa13ef66af0967f02f85388b412e6",
+     "aefde1f14197ba6af413b5bda4fcb30bc9467334c2ad03bb89434f9de81a8b4d",
+     "94a11accc80d53cb10b135f804c28e5ffaa8a8ed24eb5a507c580ee3325aebdd",
+     "312568ecf339d40ca8ed94bed045bfc72ae5e5d87e62548d1387903346a6ea82",
+     "dc8753298b0b8aaa627bdac9a9e3953a7a8cd885698bcbd10fe4c0379983e9cf",
+     "9fc9e3f59c9eabc93d99c35e8d225cc62766068427b9e725764580a4a1e62524"
+    ]
+   ],
+   "values_before_the_write": 0,
+   "health": {
+    "keys and values unchanged": true,
+    "writes and reads work": true,
+    "saved file loads in a second Redis with the same data": true
+   },
+   "still_same": [
+    "run_id:76640283fa5786feb253cbe00ae089130d13e73b"
+   ]
+  },
+  "code": 1,
+  "seconds": 60.77539920806885,
+  "lowest_free_gb": 2.487
+ },
+ {
+  "app": "redis",
+  "what": "Redis ACL GENPASS, the command that generates passwords",
+  "image": "docker.io/library/redis:7.2.5-alpine",
+  "timings": {
+   "capture": 0.3573448657989502,
+   "two forks at once": 0.22811031341552734
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "ac49202bdf188f4db228f304407b17511e434587e68b3b1ca381505a3d472afc",
+     "4467a30333e9c96d98288f6adb09102ed618110ff0fcaa8f1fa8ef0749360ae0",
+     "b35bab724afc233c50d8535aa8367fec636f0321adec577992607442a58b9649",
+     "c06665c0f7aafe43ce06b46c2ced0e6bce8a5e3940c5e9de8f40af506af8c6b7",
+     "809d92ddf1eabb3d13e6a903daaaa083790d321ae0893c0b372f4a6cf5b69bcf",
+     "4e6245119577c2659a9f012961f0097643065b89e43e16a380647fa70888b15c",
+     "dd3a31efdc1614a0773447663895cc5360028e2ee6387cdcec8c2b0b2f3f5e8a",
+     "8ba396fa516fe47d7c7a63ea1fd24f3c48de1264c29aa1129674edf06c31844e",
+     "6aca0d86e997a030f75d2695dade4571e9f12e3a517321c67480a65dc1a5e409",
+     "58c69e0ed11735bc493190b0732befeb2337d5eec0f3f40540f127c1c2ca9291",
+     "6d0ece485a7fc45c1f1e3601658b341b88473d1afdf29fea71cfb78c5371906c",
+     "d49ce7317fe53665c508127fea9f0d3b3abeaf60cc2dc96ed44cf41bc7dd4cc4",
+     "e0aa2bf9af170bf66d8c36bc1252888e2868d2bdf313b3d163bfc1c9322a32f3",
+     "ffe212018aca685f92286263261350fbcc228a499de310de2b2474311e9cdbe8",
+     "e1a082bde2864f20d98cd605d5c7d88f95f6521561008dd21c28b6f688de4904",
+     "ced61c9c94b80929b3a7d35c7f35650d5abd284149c43c97e0cf041383219a32",
+     "d0664bc8179b6f5748769eaa8890de400ecc28e411e8fefab56f5a39fa79d221",
+     "bd71a84bc03c82dcb86179527165ebd59d8155be65fc7784fbb14c9c9158f6a9",
+     "984919efe937d679ef81dda4e7d52d490237e69403ed83796f1b19661f9e0ba9",
+     "c81e75491661a8c1e63d5cc7d657c34e979a0df2a37a585e4d2f360fb84e8821"
+    ],
+    [
+     "ac49202bdf188f4db228f304407b17511e434587e68b3b1ca381505a3d472afc",
+     "4467a30333e9c96d98288f6adb09102ed618110ff0fcaa8f1fa8ef0749360ae0",
+     "b35bab724afc233c50d8535aa8367fec636f0321adec577992607442a58b9649",
+     "c06665c0f7aafe43ce06b46c2ced0e6bce8a5e3940c5e9de8f40af506af8c6b7",
+     "809d92ddf1eabb3d13e6a903daaaa083790d321ae0893c0b372f4a6cf5b69bcf",
+     "4e6245119577c2659a9f012961f0097643065b89e43e16a380647fa70888b15c",
+     "dd3a31efdc1614a0773447663895cc5360028e2ee6387cdcec8c2b0b2f3f5e8a",
+     "8ba396fa516fe47d7c7a63ea1fd24f3c48de1264c29aa1129674edf06c31844e",
+     "6aca0d86e997a030f75d2695dade4571e9f12e3a517321c67480a65dc1a5e409",
+     "58c69e0ed11735bc493190b0732befeb2337d5eec0f3f40540f127c1c2ca9291",
+     "6d0ece485a7fc45c1f1e3601658b341b88473d1afdf29fea71cfb78c5371906c",
+     "d49ce7317fe53665c508127fea9f0d3b3abeaf60cc2dc96ed44cf41bc7dd4cc4",
+     "e0aa2bf9af170bf66d8c36bc1252888e2868d2bdf313b3d163bfc1c9322a32f3",
+     "ffe212018aca685f92286263261350fbcc228a499de310de2b2474311e9cdbe8",
+     "e1a082bde2864f20d98cd605d5c7d88f95f6521561008dd21c28b6f688de4904",
+     "ced61c9c94b80929b3a7d35c7f35650d5abd284149c43c97e0cf041383219a32",
+     "d0664bc8179b6f5748769eaa8890de400ecc28e411e8fefab56f5a39fa79d221",
+     "bd71a84bc03c82dcb86179527165ebd59d8155be65fc7784fbb14c9c9158f6a9",
+     "984919efe937d679ef81dda4e7d52d490237e69403ed83796f1b19661f9e0ba9",
+     "c81e75491661a8c1e63d5cc7d657c34e979a0df2a37a585e4d2f360fb84e8821"
+    ]
+   ],
+   "fresh": [
+    [
+     "9df5be17b434eaac9abb88430d191cc3cb901646d8d1321abe95d122503e5530",
+     "704409b0dd7d5aeba5e0ea8c1366af051ed36c8ba233ac9db46feb2cedbfc934",
+     "ff7e9e418ae4823676aeb2e3832ea9c6cb71f62e0a625a05577f30e6c8f8d476",
+     "5b6904be35e1cf0d257e63fe2d21100d43e2dd6739c0d682d33798cfa7a75062",
+     "36f6034bd2e69ff719db26f9be0008049f804711c2638417dbf810f874b0dfa9",
+     "99b892d8f064eb2d3cffa36042b8fefe6bb39b75d44a2c910e98bf463bf1155f",
+     "0bf0ea1028358c9e71b2d9164a22e612fdb8916137e5332ed79ddb5b1ad55cdc",
+     "d5728bc7de19a78bf66c036ae33173777554c6aabcf487de092fdcbd071557ec",
+     "8640abf0d8d54d14ca6b85fb16f649168202150adeafa55674c2ba6fa9830633",
+     "41d2d4eac87f690af79d5dd0326f4897570610676704fb0dee99f7117ff39887",
+     "8872552ddd54082c0c753635c3b91f82ed8751fd2374805a2c01e453faa05d2b",
+     "1a3265c4c5e58d3ec5329c5bf863a3af443ab8758e5cfdb84a363b9f0bd4aecf",
+     "82634cf40b7f69f70c72dcecf242f61ab1a25a7e7d655d1a9251f915b22149ac",
+     "9ae42e8969d9a3ce11bc1243659f312bc41cee51cd60eb5e5836733ba7190006",
+     "e14fd23c304b41e4073c7020a91dc93b80c44a86842d7db8676465a7bde0ad51",
+     "350738e44748f1874d9945f1a6483d10c09a6b2269fad1978433567b8654f718",
+     "d7fac542d4a25cd138a07aa7578fa6a0f3c095734219e9f3ac006f9ac4c70924",
+     "994bf6ce7a15389baf1a10875b59e24e807415145345203b40cb40f9ad41a346",
+     "81636126d4fc154b0488a7a18e4a6c58685fe9716581e7c34b7708b0192d7fbf",
+     "044fda4afef1883a59eb1b4863ba58f59e67ded163aa79a42b04b554bea68a74"
+    ],
+    [
+     "64909fb6194224c135fd5c25527c3dae902309d1cfecc1f7041e1ec0dadb5813",
+     "cc60f914dc14b5eb3eb68e001542769705a0ce3397e9533c8af17dc263e306f0",
+     "8b1238ef4bfbc77fcf850a98f1a694530eb4e2974758a38a3ee11ab4af5dd0ea",
+     "4c7954bcff26726f193cc130df5fb73f4e34227b882a183e7c97926d248bb7e8",
+     "c4f1b591e85be9cff36f14bbb0e323bdf0b6493bc7ba71198e67e6bc400ac611",
+     "094ea6f43e197390d2766fe04be6527891a6cf63037d5270d8c59863ddba43e4",
+     "11ef1c3a078115e8feef2195d834ddb8056111d26724f57a29c8872a855fc489",
+     "a1bec07533e48dc49f2c7931d4944e1b5704c0b6a0f0918a62d8cd7a2b078a39",
+     "9eeceb08d256050ab0a4b7ad0b37b04698860c62a393b952fa518548626e0220",
+     "b090ab8f213aa244ffe553f5e6e5d20a7eef560c07e778ea0c85cf270453cad2",
+     "9f468e10cfcedc545e09d7137058dc66335307adb59ba6104a3323ffe037bde4",
+     "ae28f1f6b4f393fe990ee19163c8823e4bb1853b3be750433f1aaef593bef605",
+     "eabc54e9e305fefd596dd03d5843bb9bb356ef63b1a9b38abbacc7fedf6c764f",
+     "b425e58d2acb3809e01cb763886c1ee3290790fafd8d7e8bfeac598719314f4c",
+     "ef4738b69f787716f8049bc4d066cede9815f696a7e84b78d48bc9f77b44c7d0",
+     "47450acc633d473c48a0b6b32fc93d547570ec3cb784e865b3380564532b9e1e",
+     "3a7a520452db5fa8f55f0e726b95afbe4084058614aa46010331e21552a7f868",
+     "54934edc92e03dc19f5e3f12b7f3afe9ecc08b3b7ffb2d2f22c1bbf7cd88300b",
+     "3a84c6c4b6c6d4dd4ea465208f6e9075a14725808619f61cdefea55a5247b8a7",
+     "c88b7f38134aeedf605fdfb326443e29440bbf2a240a3a8b901e86e13a3f1c00"
+    ]
+   ]
+  },
+  "also_same": [
+   "run_id:c127ff3b1eccebda2267fed8a9e501648a5a471f"
+  ],
+  "trials": [
+   [
+    0,
+    "same",
+    0.48
+   ],
+   [
+    0,
+    "same",
+    0.48
+   ],
+   [
+    5,
+    "diverged",
+    0.56
+   ],
+   [
+    2,
+    "same",
+    0.61
+   ],
+   [
+    2,
+    "diverged",
+    0.5
+   ],
+   [
+    1,
+    "diverged",
+    0.49
+   ],
+   [
+    2,
+    "diverged",
+    0.51
+   ],
+   [
+    1,
+    "diverged",
+    0.48
+   ],
+   [
+    3,
+    "same",
+    0.53
+   ],
+   [
+    2,
+    "same",
+    0.57
+   ],
+   [
+    6,
+    "same",
+    0.63
+   ],
+   [
+    5,
+    "same",
+    0.63
+   ],
+   [
+    11,
+    "same",
+    0.59
+   ],
+   [
+    14,
+    "same",
+    0.63
+   ],
+   [
+    16,
+    "same",
+    0.57
+   ],
+   [
+    16,
+    "broke",
+    2.68
+   ],
+   [
+    8,
+    "same",
+    0.69
+   ],
+   [
+    8,
+    "broke",
+    2.71
+   ],
+   [
+    4,
+    "same",
+    0.59
+   ],
+   [
+    4,
+    "broke",
+    2.69
+   ],
+   [
+    2,
+    "same",
+    0.56
+   ],
+   [
+    2,
+    "broke",
+    2.59
+   ],
+   [
+    1,
+    "same",
+    0.65
+   ],
+   [
+    1,
+    "broke",
+    2.7
+   ],
+   [
+    2,
+    "same",
+    0.65
+   ],
+   [
+    2,
+    "same",
+    0.7
+   ],
+   [
+    4,
+    "same",
+    0.64
+   ],
+   [
+    4,
+    "same",
+    0.68
+   ],
+   [
+    8,
+    "same",
+    0.57
+   ],
+   [
+    8,
+    "same",
+    0.61
+   ],
+   [
+    16,
+    "same",
+    0.61
+   ],
+   [
+    16,
+    "same",
+    0.65
+   ],
+   [
+    32,
+    "same",
+    0.63
+   ],
+   [
+    32,
+    "same",
+    0.65
+   ],
+   [
+    274,
+    "broke",
+    1.17
+   ],
+   [
+    59,
+    "same",
+    1.18
+   ],
+   [
+    32,
+    "same",
+    0.64
+   ],
+   [
+    242,
+    "broke",
+    0.68
+   ],
+   [
+    206,
+    "broke",
+    0.63
+   ],
+   [
+    36,
+    "broke",
+    0.68
+   ],
+   [
+    27,
+    "same",
+    0.64
+   ],
+   [
+    9,
+    "broke",
+    0.72
+   ],
+   [
+    5,
+    "broke",
+    0.73
+   ],
+   [
+    4,
+    "same",
+    0.74
+   ],
+   [
+    2,
+    "same",
+    0.78
+   ],
+   [
+    3,
+    "broke",
+    0.85
+   ],
+   [
+    1,
+    "broke",
+    0.78
+   ],
+   [
+    2,
+    "same",
+    0.83
+   ],
+   [
+    8,
+    "same",
+    1.02
+   ],
+   [
+    198,
+    "broke",
+    1.1
+   ],
+   [
+    188,
+    "same",
+    0.64
+   ],
+   [
+    10,
+    "broke",
+    0.69
+   ],
+   [
+    7,
+    "same",
+    0.59
+   ],
+   [
+    3,
+    "broke",
+    0.65
+   ],
+   [
+    2,
+    "broke",
+    0.63
+   ],
+   [
+    1,
+    "same",
+    0.64
+   ],
+   [
+    1,
+    "same",
+    0.74
+   ],
+   [
+    1,
+    "broke",
+    0.86
+   ],
+   [
+    5,
+    "diverged",
+    0.54
+   ]
+  ],
+  "progress": {
+   "app": "redis",
+   "candidates": 537,
+   "settled": 534,
+   "could_not_test": 3,
+   "trials": 59,
+   "seconds": 51.8,
+   "groups": [
+    [
+     "/usr/local/bin/redis-server + 0x3a1f40 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f60 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f70 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f80 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f90 (pid 2)"
+    ]
+   ]
+  },
+  "bisect": {
+   "memory_read": 24633344,
+   "memory_skipped": 0,
+   "candidates": 537,
+   "processes": {
+    "2": "redis-server *:6379"
+   },
+   "found": true,
+   "groups": [
+    {
+     "run_bytes": 96,
+     "pid": 2,
+     "process": "redis-server *:6379",
+     "where": "/usr/local/bin/redis-server",
+     "offset": "0x3a1f40",
+     "blocks": 5,
+     "bytes": 96,
+     "kinds": [
+      "counter-like",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking"
+     ]
+    }
+   ],
+   "forks": 59,
+   "left_out": 3,
+   "could_not_test": [
+    "anonymous + 0x60f890 (pid 2)",
+    "/usr/local/bin/redis-server + 0x39dee0 (pid 2)",
+    "anonymous + 0x864a0 (pid 2)"
+   ],
+   "checked": 534,
+   "unchecked": 0,
+   "seconds": 34.923951148986816,
+   "result": "worked"
+  },
+  "fix": {
+   "code": 0,
+   "verdict": "PASS: no repeats found in the values tested",
+   "why": "0 of 20 values shared between clones",
+   "clones": [
+    [
+     "a32b0097a9d10cc081dfbd529fe393f1c5b9be0ade34b25d6cb7ae5c689b8b6d",
+     "abc323162baebe73d72702bdf839026845fd5529a49670f17d9574f32cffefa6",
+     "0ef24882c12f35cb140f53ba23d268304076dd7de02beaeb96fb4065019fd9de",
+     "c75ac3752744333844a67428f50d16c5c466d4f2cb9aad23015e2da4c7fd919a",
+     "d001ba230217f11cd26d75620b5ca0767b8d4e887db6546c71c9bfc17e356932",
+     "a34b4a2b71255ccc5446207f36a536289938b7753dc6073682f0d4045d8f83f1",
+     "e3d64bf2d2bab8fdbc949cacb1458b1f4526b2d6c0e92f37b11926998497db85",
+     "6d1e9cb291d722bffe7f1258934dd20af3928a9958ab2a963fc4a451053eb0cc",
+     "daa3d9f9dd457c95a8a5abff19439672b485e5ccb1fef2062799d48e4dcff2e7",
+     "3261ec1c138fd9c1e9aa43bebd62d15e3742b3dee9e19ed3ee4dfb4f3b3ed582",
+     "58e2fb60d2774da36f4104930f9592a306d3c6b1a0c5d49c05929934100c704b",
+     "d7e524572931c7988be5c6ab357cae79dd3a723fa68572e90d1ef5ad2414f61d",
+     "bc4bd8132e4b20432b32413369d2916e1f2835f744db5c6267c191d9bb4bc1d2",
+     "7beabd2c7782e234aabb254aa8a60d6b41c86fe52c890c0372f898f4566f8071",
+     "41b9be1f6f66e8c8eef451364c37bfbc594185b084b9aee7b3475cd0fd82ec26",
+     "96808fbb966556c91d04493ea82ff4be82c55fbb229dd89ed9227c75729c32a2",
+     "ee8afda9e7edb421260f11e6a1beff537c37740563dd0cce7690fd0a52977261",
+     "41b5c42b832a77fd8554ed14051373e4b0088c4f72adf4a5ad23a834d43d773e",
+     "8458d53028abca0fdc5d2698f5e043d2f354234b8c16d6ad0c3d60312beac2a1",
+     "0d99dfa689e2ed2a2025e516dd5ec9149cff42aa7bd61c9a40a5c85a8a82b2e4"
+    ],
+    [
+     "7b20dd0fae319b932cf110d963b5e2717db3ca2a860f7d16174180b0590917f1",
+     "3c1c28963f1e2377c5e169a9d998621fe99cca173fad5f1b556159fa8e991f56",
+     "748d100e326d0e4ec682ecdf70240f1001264782b892dae9b2c98a784edf59f8",
+     "578a7e4fe9ecf7aba89944d42d0774c617e38495b9b665afcd3d8d4f95c36d7a",
+     "473d77dd84eb49847eec56c4cf268b95e318fa2af222e03bb91cee572199eeed",
+     "da349b09d771f415f2e52dbdfeb7e86f3733699f4accb60c1874ddc73ac0da9a",
+     "42e5700c33f6d51ff840fe813d61eb30be2a38b50eb8e3c4bb21f897dbe46b89",
+     "13a75fbdee7769c23bf8241fab05cd84cc3fd48f95c02c67ad99d12c902c4fb0",
+     "87773500867ce6f5fe473060d6c9a8b2b505f050ca6b72937cb228cf5f68a29b",
+     "bbd30a102a36d2601183dbd3cd34856dfdab2b3c2343236c34b9265a7e2b83b2",
+     "f277bad47b3f322d5fe93d73a47df40f0f1782dd19f1c72e6f658bc07ede1cfe",
+     "d5c77607960e05db43502f2ec429d9f76f75ea8de985c866998f648147573744",
+     "634340aeff8d461dd2bb4059318ec769be18427f5b0c4bbafc52c3f83afe6c99",
+     "2bcc672b079493be0bd57ff7c2373d94e02514608bf38a2e38df1e95e47d7e54",
+     "7ba5387f5fb12132d62f08161f505de2a8d4c1aff9df5c279a371a202972128e",
+     "019f32cbe101430372c4dd5872c974f82d52ed824a2f0c049ad85a4904a40b6a",
+     "2f737b317ed2524181e204b73c5c39a9c44e215cb480c5b175180cdfce873e0b",
+     "0b4ceabd61f836066e9d2b525167aa02a83245bf9ceac7644bc5f1d59d17de7a",
+     "b99b99906b37ec0e4ebecdfaa137ea03d56bd9daaa653fff0bda75729cadbc20",
+     "9be0652832aaf5a5c79f8ee53747f294af67b80ce3c8dd3889642e3270eb317e"
+    ]
+   ],
+   "values_before_the_write": 0,
+   "health": {
+    "keys and values unchanged": true,
+    "writes and reads work": true,
+    "saved file loads in a second Redis with the same data": true
+   },
+   "still_same": [
+    "run_id:c127ff3b1eccebda2267fed8a9e501648a5a471f"
+   ]
+  },
+  "code": 1,
+  "seconds": 58.36230444908142,
+  "lowest_free_gb": 2.439
+ },
+ {
+  "app": "redis",
+  "what": "Redis ACL GENPASS, the command that generates passwords",
+  "image": "docker.io/library/redis:7.2.5-alpine",
+  "timings": {
+   "capture": 0.3686854839324951,
+   "two forks at once": 0.23192858695983887
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "eadf8339860c4795dc8ac9a518fe218fe085e749fd9d7b773976847d71c6d7bd",
+     "72c052ba756dfc5bd39aab95664128fb286b4dc2a8cf795d6693d7cf3a441594",
+     "104c2eac22dc42e5d37f29b6765d39820be7f96e175aff1daa25840226f58f19",
+     "4ee87f1de6e757126ff85a6ab9e50c40faa23d36dcbc60a330d0b6ec449970b1",
+     "9b64aac7a9d174460510010bbd2fa341e11db9721d0ba2c6ea8b84755cbc728b",
+     "a84a23e816eec59f78e7d4dd4bdc4911634333438fdb9a238241743af5ba62e8",
+     "1b931bdcc5b28947c69e98ede7f54c865adc3cff41115fc4a10367c6e9b24449",
+     "8ba6809eba815346718297aa470eeb12f85a825d8a1aa44208f1f0eda8b75883",
+     "551abdec3aa2ded62ddacb2c67e19bd9a72bc5fb9b37eea13ba20822d763adda",
+     "2b437e4dfc089e72406f57a05b2fd38cbd6a029d81dff000b18265fef5431fe4",
+     "462fb7e6c8026a43318f4e3a08cf0a7e6718cb7b64b5b8706a680bbabb891e98",
+     "7a210a7e052f938097be18dea45a9f4d0af96ea302f19a4baa6e844395cd88f7",
+     "7dd8acf4f138e1a9d28ceded6c2eed2b537efc8e74560fd8408af1517779cef4",
+     "6053e09e47aaebd40ec65c28239543c9ff73dc775b1dd232a52fa1ec8706c66d",
+     "d0ccc69a302f5153eb2ab2ce57683ddb51566c07f7f51a5893d6277c240b0da5",
+     "680fc04cf0f9ad2cf72a685cf381b789859ffa48cc88c7a50228002451063505",
+     "00d19fdbc99a16e9e629a9dae1d229b6543d8ef7b6c890994cb08f1bd978ebe0",
+     "3e49b05a44af642a16d133b582e4a7904733be085df5c04b115bae68eeac77b6",
+     "daff3c56312912901817da4621d1c440472375385724d8cadef46d876208b408",
+     "c93dc0c0de3e2fb1f795d6c6b58c0fd81dbca52f4d27ab86b5a00b239a62fe1a"
+    ],
+    [
+     "eadf8339860c4795dc8ac9a518fe218fe085e749fd9d7b773976847d71c6d7bd",
+     "72c052ba756dfc5bd39aab95664128fb286b4dc2a8cf795d6693d7cf3a441594",
+     "104c2eac22dc42e5d37f29b6765d39820be7f96e175aff1daa25840226f58f19",
+     "4ee87f1de6e757126ff85a6ab9e50c40faa23d36dcbc60a330d0b6ec449970b1",
+     "9b64aac7a9d174460510010bbd2fa341e11db9721d0ba2c6ea8b84755cbc728b",
+     "a84a23e816eec59f78e7d4dd4bdc4911634333438fdb9a238241743af5ba62e8",
+     "1b931bdcc5b28947c69e98ede7f54c865adc3cff41115fc4a10367c6e9b24449",
+     "8ba6809eba815346718297aa470eeb12f85a825d8a1aa44208f1f0eda8b75883",
+     "551abdec3aa2ded62ddacb2c67e19bd9a72bc5fb9b37eea13ba20822d763adda",
+     "2b437e4dfc089e72406f57a05b2fd38cbd6a029d81dff000b18265fef5431fe4",
+     "462fb7e6c8026a43318f4e3a08cf0a7e6718cb7b64b5b8706a680bbabb891e98",
+     "7a210a7e052f938097be18dea45a9f4d0af96ea302f19a4baa6e844395cd88f7",
+     "7dd8acf4f138e1a9d28ceded6c2eed2b537efc8e74560fd8408af1517779cef4",
+     "6053e09e47aaebd40ec65c28239543c9ff73dc775b1dd232a52fa1ec8706c66d",
+     "d0ccc69a302f5153eb2ab2ce57683ddb51566c07f7f51a5893d6277c240b0da5",
+     "680fc04cf0f9ad2cf72a685cf381b789859ffa48cc88c7a50228002451063505",
+     "00d19fdbc99a16e9e629a9dae1d229b6543d8ef7b6c890994cb08f1bd978ebe0",
+     "3e49b05a44af642a16d133b582e4a7904733be085df5c04b115bae68eeac77b6",
+     "daff3c56312912901817da4621d1c440472375385724d8cadef46d876208b408",
+     "c93dc0c0de3e2fb1f795d6c6b58c0fd81dbca52f4d27ab86b5a00b239a62fe1a"
+    ]
+   ],
+   "fresh": [
+    [
+     "dc34f7b8f643898277e39ea4673154562d2214ecf22ffda5c80fca2b8a8f56e8",
+     "fda772dc658cbf4135acac43ffabf9c90371215cd8addb6915ab365453aa2025",
+     "23def88c154823b7e7b92ec5e0d9928837c6d6c0dfc112f75c7929bf52ccc327",
+     "ce548463dbfc710a5369f6c386afbaeab6a39b3a7f8ab39de247f6aaabdc397c",
+     "266dbd7ff3faf3ad3112b20d01535c71bbdf5b5687d289e62b4e13575f66fdb8",
+     "5450596c3d7dd14037fc0b1f6feb8970a53cd32ed8c19c5757b3fc540089ad7d",
+     "67d0eef6773e66b1f4e2b334a5d76ca016f10a852b297adac6f3565b9f45c0d4",
+     "46a0e58214e41b5a6c636e517a132f998b5f27af3c18bdcf430a814210b87d6d",
+     "398cca2240be5ce1c85e18374dc9d8e3c0f993ea07f629d240be8225d280acff",
+     "6ae22fbd6152172f270ce928fea6d646b8c21746b8a96855e2ffac40e2247a60",
+     "caedb854bdafd8ffc992e930e15a34f2b93f6ffbc51becb23f904fc67b744711",
+     "3f4dbd13a9203fd02b4b8dac92e00d7f64c8e7d19117e1f39ca7f481cf4aa5b1",
+     "1c796e3ef6862b3d13896e682e358270a20e3f0989492329330ec9200f6bfa04",
+     "b25399d1c1fa8bfe2e0fa3a6d94bece10c87a67c60d9ad07ca7934c89b83d620",
+     "a92fdb830b1da14cf1de9a3484048098a6aade911cf7abea4c6a2b9576592355",
+     "236335990a8808e3a4c4c8487a1c6b86b6914681cf714cdf621e5ac08c17c50f",
+     "8153d05d0feb6df5180d40d9dc37ee5eba914bf8ebb8c1ac7a03b10eec68c63a",
+     "a5de5b4b9427dc8c94a57dfa993f9c9e1375ff3d32dea867187eba7fdaee53b3",
+     "390528de5db64c90156f1271eb9c4ac4d5e83bcbd0d0dfe35cbb5864fbd58ad9",
+     "f6671aba2a9f09fe41142864d7d6b33f495f654c4cc9c70eed66811a4df77114"
+    ],
+    [
+     "d8a4ae35e50e58825ca441b4f5d29aedb4b2ec1bb639b1b1b8659e3422071cb4",
+     "f156313150b6e753cb3734fbd273fc3a307121d1ee4820e5d2fda460ebf14c6c",
+     "406a6153bb218a25292d45c07dff4ecf42cff1c69919bafdc15424cb26da7bd5",
+     "72ab74e1a50b0649def2c2777615bfaaab06112fbe7c5aa371da67fbcf71ec4c",
+     "2105a2761f4278f3e6e912b942e15ee3864b62bc22e09a7af6d9cf49f3edacdd",
+     "ad613d249cc04809b73812f222b6bb1dca70d90cc6f7a5932beb2a50be8f9c8a",
+     "2a003f383e5231fdce3a57ae67ed84ebf3ae0cd36945383e93572e6991543d8e",
+     "d586b042a7486872ae681ab53c1e13a49f24874c96a0cba3ff4a81a16484504f",
+     "225b14d4d948eeb7fd30f13c6ff226b8d600f5096d1d7a991085cf5ebbe98317",
+     "05ba22d884bcbe5bb487f1c25376a4c9b4357a4814c4b063ec0415c97fd96e67",
+     "207802acfb7912dc696b7c3ba5a795e261835cd217157aad06eb4a8eac4cb54e",
+     "2422d650b7923363480f398d729ec05b116939a2c3b49a0d677ed8b634ce29ea",
+     "db205852eb1e9e3885ed8bd222809eb54734271b37ba1cba96ccf179c78a2340",
+     "e7b31224a8d1cfc34d6d82055b1f1e0cf8f6044c3568c14adb0d346541d619e6",
+     "22a3e0dbd0843a4069e9f06df02e722d371be83375c95c1af8e7fc205dafde8b",
+     "d9338d99c81d0db3dcea959e57e873404441ad149b0516167979dc718260ce88",
+     "ae96e249880f0f31bc52d4998bafb6133b8043a1fffd99b92290631887bd94f5",
+     "bd910ace7e17b4a569f6dc3de2e7f9bf7145b7978df3a217dbbad30b278086f3",
+     "e343a5d2571028689119537c74a2534bcba3a67c926c72c20441e5cd83474e0f",
+     "e30614547604617b2ddfd8345d915f3b87fab218a2c1c90a0f943de048732595"
+    ]
+   ]
+  },
+  "also_same": [
+   "run_id:d905192723b7cd60e2dcd3a74376c78634b18c34"
+  ],
+  "trials": [
+   [
+    0,
+    "same",
+    0.42
+   ],
+   [
+    0,
+    "same",
+    0.48
+   ],
+   [
+    5,
+    "diverged",
+    0.51
+   ],
+   [
+    2,
+    "same",
+    0.52
+   ],
+   [
+    2,
+    "diverged",
+    0.51
+   ],
+   [
+    1,
+    "diverged",
+    0.46
+   ],
+   [
+    2,
+    "diverged",
+    0.51
+   ],
+   [
+    1,
+    "diverged",
+    0.46
+   ],
+   [
+    3,
+    "same",
+    0.62
+   ],
+   [
+    2,
+    "same",
+    0.62
+   ],
+   [
+    5,
+    "same",
+    0.57
+   ],
+   [
+    6,
+    "same",
+    0.62
+   ],
+   [
+    14,
+    "same",
+    0.57
+   ],
+   [
+    12,
+    "same",
+    0.57
+   ],
+   [
+    16,
+    "same",
+    0.62
+   ],
+   [
+    16,
+    "broke",
+    2.4
+   ],
+   [
+    8,
+    "same",
+    0.56
+   ],
+   [
+    8,
+    "broke",
+    2.33
+   ],
+   [
+    4,
+    "same",
+    0.55
+   ],
+   [
+    4,
+    "broke",
+    2.33
+   ],
+   [
+    2,
+    "same",
+    0.6
+   ],
+   [
+    2,
+    "broke",
+    2.39
+   ],
+   [
+    1,
+    "same",
+    0.56
+   ],
+   [
+    1,
+    "broke",
+    2.4
+   ],
+   [
+    2,
+    "same",
+    0.59
+   ],
+   [
+    2,
+    "same",
+    0.64
+   ],
+   [
+    4,
+    "same",
+    0.6
+   ],
+   [
+    4,
+    "same",
+    0.65
+   ],
+   [
+    8,
+    "same",
+    0.58
+   ],
+   [
+    8,
+    "same",
+    0.6
+   ],
+   [
+    16,
+    "same",
+    0.61
+   ],
+   [
+    16,
+    "same",
+    0.62
+   ],
+   [
+    32,
+    "same",
+    0.65
+   ],
+   [
+    32,
+    "same",
+    0.7
+   ],
+   [
+    281,
+    "broke",
+    1.08
+   ],
+   [
+    53,
+    "same",
+    1.11
+   ],
+   [
+    32,
+    "same",
+    0.6
+   ],
+   [
+    249,
+    "broke",
+    0.62
+   ],
+   [
+    192,
+    "broke",
+    0.55
+   ],
+   [
+    57,
+    "broke",
+    0.57
+   ],
+   [
+    8,
+    "broke",
+    0.6
+   ],
+   [
+    49,
+    "same",
+    0.64
+   ],
+   [
+    4,
+    "broke",
+    0.59
+   ],
+   [
+    4,
+    "same",
+    0.65
+   ],
+   [
+    2,
+    "same",
+    0.53
+   ],
+   [
+    2,
+    "broke",
+    0.62
+   ],
+   [
+    1,
+    "broke",
+    0.6
+   ],
+   [
+    1,
+    "same",
+    0.62
+   ],
+   [
+    8,
+    "same",
+    0.54
+   ],
+   [
+    184,
+    "broke",
+    0.61
+   ],
+   [
+    174,
+    "same",
+    0.6
+   ],
+   [
+    10,
+    "broke",
+    0.63
+   ],
+   [
+    5,
+    "same",
+    0.57
+   ],
+   [
+    5,
+    "broke",
+    0.6
+   ],
+   [
+    3,
+    "same",
+    0.58
+   ],
+   [
+    2,
+    "broke",
+    0.61
+   ],
+   [
+    1,
+    "same",
+    0.59
+   ],
+   [
+    1,
+    "broke",
+    0.63
+   ],
+   [
+    5,
+    "diverged",
+    0.57
+   ]
+  ],
+  "progress": {
+   "app": "redis",
+   "candidates": 539,
+   "settled": 536,
+   "could_not_test": 3,
+   "trials": 59,
+   "seconds": 48.5,
+   "groups": [
+    [
+     "/usr/local/bin/redis-server + 0x3a1f40 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f60 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f70 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f80 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f90 (pid 2)"
+    ]
+   ]
+  },
+  "bisect": {
+   "memory_read": 24633344,
+   "memory_skipped": 0,
+   "candidates": 539,
+   "processes": {
+    "2": "redis-server *:6379"
+   },
+   "found": true,
+   "groups": [
+    {
+     "run_bytes": 96,
+     "pid": 2,
+     "process": "redis-server *:6379",
+     "where": "/usr/local/bin/redis-server",
+     "offset": "0x3a1f40",
+     "blocks": 5,
+     "bytes": 96,
+     "kinds": [
+      "counter-like",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking"
+     ]
+    }
+   ],
+   "forks": 59,
+   "left_out": 3,
+   "could_not_test": [
+    "anonymous + 0x60f890 (pid 2)",
+    "/usr/local/bin/redis-server + 0x39dee0 (pid 2)",
+    "anonymous + 0x324a0 (pid 2)"
+   ],
+   "checked": 536,
+   "unchecked": 0,
+   "seconds": 31.605751514434814,
+   "result": "worked"
+  },
+  "fix": {
+   "code": 0,
+   "verdict": "PASS: no repeats found in the values tested",
+   "why": "0 of 20 values shared between clones",
+   "clones": [
+    [
+     "be7d6787755edb9705252d09921b25fdf22354b28d17fe968660cd80acb308d4",
+     "1bab012ce38e4a8346443b3d0ddc890b0fc7b34aeda1a4c465eb480d98e49cb6",
+     "978422d4d7247399b1ea238736b419f309d4afc5d43415cf267009979d3314da",
+     "959e97d22f1840468e88d8e6588d6d3c84f8914c8446d45a80ba4eac3dd760d9",
+     "950ccf4958d5223dd10acb9543414c5470f5472e21045f920b627373f9c5fb21",
+     "f52ef28015e66dd35c5a2df49a916d74973c6bdeeb0d7bcce4a4a49d9dbcc85e",
+     "d02255f69139294604e9499ac4b73c901607bbd28f501bd62eff5d2e0d26fe48",
+     "746750f21fbeafd264efb884e5ad8e44901e39520efabe81562c29bb4273eb78",
+     "64275c640f7a0663c494117a6fac18291a0e50447700c424faa3061a2b22e8d4",
+     "4eedebca70c76add099e8c7304eeb30c8cac317bfbe4959521322b337b5fe091",
+     "e18b8e456c063f3735733ce70f76c0350e1641c152fba745e34cde7bc2a8f13f",
+     "88bec7bac80c8dcd5dee5d4b33a7e51239dd92a54a3f6eb0e0721b20f0283427",
+     "5e5a068367a094200da4cae763d412a3b3c61966da348d56e841bc76e908dbd3",
+     "4b41f01c29b53d64d11c10c788daa7269f79f4ace42fdfd07c98ff5da120374b",
+     "f5cf415d9d7e1200f696fbaf8980a95f9725b76c2687933135294cd00c14d9d1",
+     "fc528271a8dd72679bae5a6ea65484b970204554e44fb23e6db693c1e0e8ddfc",
+     "d6bcc1bb1dac8e26e0dc15ee6a3daf48de30a350959789a3b17ffa9983d4445a",
+     "0a43a5f1ab7da3453bd11029c53cf1648e0824e6fc8b91b12b775b25edf1b6bf",
+     "3ffc05fd30d3e4946f2940b9c947f8f98f4a5dc82215805e434f9bdbefb43c59",
+     "28f17e44c9b1ee5d8c7761bea29d43afb0f73bc6794016998038f8ce82625c2b"
+    ],
+    [
+     "3d42ecbd8ea3175fa4c1d6fd31ff7518178845e6e25d2290a7a33f7ba9c17819",
+     "e6d8adea1e3b710a09d46ea7ac2e370a6c14e5d3d10368c0171daf7772c04b03",
+     "9e2a2db35421764b729c3f755a5c814964f4b5f360bfd4496dd1584d3007b06f",
+     "739be22b6abb7e12eb68f8925b0a3c7c5ee56864524c710d28e08e784e3724a1",
+     "89875892aac6b919a15a42e7318cc121ea3d1bd08dfdcf37dff4dfcad3e9f553",
+     "16a23d0b493257242e36fa246c0367d2566f474570e559982865c539eefc1c48",
+     "4f143690a34d65664ebc8c54fd2259acc5130e610b25da048811b3b90eac449e",
+     "8b63b8b425522a3c4d13eeac04ccf4f32a003b5c430b2718846618859bb86651",
+     "bec269fd4c3d1f0b53dc80cf68545c0cb684a6ba9fc3b5687b1e43c7d52eded7",
+     "ecbe94a24283dbf047ae5dab9e4a85e4ce4a258ed775baa6e458d32714e3b0e1",
+     "50d2581f47b41e5b1cc189fcee79be00260ab945723b9cc047e0f70db0f2791b",
+     "5ea972f7a8b034624890fb0ff352d50d958dd69398db2008b9a9210130d5c331",
+     "bf8262049fc2dc1af8f365113d44ee5f50c0c5d1aa65b609db215ef6eae9c746",
+     "7d7de74f49c7a68ba993c60b0dd80ad1d17c823aa896e264d87c18cec431b1ca",
+     "4a8ad472d52d3d0b72ed85ceea3d0274568c66572dc396a6d7b143c0ca36f36d",
+     "684889dcb4fb08d1406461889ef98127de70ec68ef35313fc67bdd5c7edd0a71",
+     "852bb35fdc20bdac0c73b9d5ab30c572986f5bb8f31d4f9cc86032aed3544c19",
+     "80151d47b132cb32794f5aff57c600fa3dba6d72767471b85dc03bc25232ee44",
+     "3012ab4dfd0d2b2a36448c93b976b03905f6af7f329ba24b4cd7fb689c3c595e",
+     "e6a7f9bdaa3adccbb121b22ef4ac27d7718c9eb9f8fdcdf4d5d5eecf234cb9e3"
+    ]
+   ],
+   "values_before_the_write": 0,
+   "health": {
+    "keys and values unchanged": true,
+    "writes and reads work": true,
+    "saved file loads in a second Redis with the same data": true
+   },
+   "still_same": [
+    "run_id:d905192723b7cd60e2dcd3a74376c78634b18c34"
+   ]
+  },
+  "code": 1,
+  "seconds": 55.04148769378662,
+  "lowest_free_gb": 2.668
+ },
+ {
+  "app": "redis",
+  "what": "Redis ACL GENPASS, the command that generates passwords",
+  "image": "docker.io/library/redis:7.2.5-alpine",
+  "timings": {
+   "capture": 0.391681432723999,
+   "two forks at once": 0.24370408058166504
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "fac3c4e9f00104738af7aeaedb3533a177d4bd8de011689b755abf61d28c6dbf",
+     "f9df12a65a35daed62e5c8e261a7629ad1184ca518c8c0bd18ec2da63d39f83c",
+     "6fa993afea6d5aa7ad0555e1b6274f24a96c28f12d84de870cbb673f65f89f7e",
+     "39aa13d16dedefc5b56f569b9d87c353736a0738f93a613ca99bbdfc5e2a05a7",
+     "f0316b4695017c6aad21ad242c64633538b7a92525ba7a864f02828b4e761fcf",
+     "146ac4325dffaf49da456026a80467911dab2c54046e47c13004ab68d9f32422",
+     "dfe851faa059eeeb16848442e73e2f7cbb428f0e33cb72270ca7c408d9d3f62c",
+     "2b10b83dc48f50c650a8282bff9e46e2b9d448e9998e9b9bbc69abed8277f824",
+     "3ea2ac5fe933f994a7f9a4720c12a1cf7d3e2de7f57670df31460a56d4338284",
+     "4b2b19b0870f273aecec7363602aff585e748a69106ac1cc3a666b1227b5c132",
+     "5b33c3134aa0554986dedd98f67bf2fdd56dc2ab05aa7ab880870c4cb9ed3b44",
+     "33098aff55e2200ee906efdbbe4643c69048156226068e026b53b2f42e6a739b",
+     "4b1213577089e00578e7090de00785076c8e478821766102ce39a6d4d7c55f4c",
+     "41db78e9cd063d6bdd18430cd2f86bab81d1251d708ec5e3a8fd179090aed512",
+     "254e7f2acaa4fa79df77beafdfe5e97371d13a680d39b94cc3e8b2feb5e07d0c",
+     "4c491c6720fe795b038f5a639ad9cae1e41f4b808440dfcd83175b8f5a0fd157",
+     "1bb257f93b2f2cea0a3c1386b16f4817d9f00b4c29b389b9e57cdb8de8cd02cb",
+     "ce73a5c265433c3da0f56ddd12113801d284e5ccf43f4aae9c7f04ea12063f5d",
+     "1a293dfa1a93f3b67cc8a6cf2b48289b01243c6b51755a6dcfc6fb793017f7a3",
+     "9bcb2287e16c9f255ae226f839c3ae251db0551cfe016a57077c6cd3c3e71d6e"
+    ],
+    [
+     "fac3c4e9f00104738af7aeaedb3533a177d4bd8de011689b755abf61d28c6dbf",
+     "f9df12a65a35daed62e5c8e261a7629ad1184ca518c8c0bd18ec2da63d39f83c",
+     "6fa993afea6d5aa7ad0555e1b6274f24a96c28f12d84de870cbb673f65f89f7e",
+     "39aa13d16dedefc5b56f569b9d87c353736a0738f93a613ca99bbdfc5e2a05a7",
+     "f0316b4695017c6aad21ad242c64633538b7a92525ba7a864f02828b4e761fcf",
+     "146ac4325dffaf49da456026a80467911dab2c54046e47c13004ab68d9f32422",
+     "dfe851faa059eeeb16848442e73e2f7cbb428f0e33cb72270ca7c408d9d3f62c",
+     "2b10b83dc48f50c650a8282bff9e46e2b9d448e9998e9b9bbc69abed8277f824",
+     "3ea2ac5fe933f994a7f9a4720c12a1cf7d3e2de7f57670df31460a56d4338284",
+     "4b2b19b0870f273aecec7363602aff585e748a69106ac1cc3a666b1227b5c132",
+     "5b33c3134aa0554986dedd98f67bf2fdd56dc2ab05aa7ab880870c4cb9ed3b44",
+     "33098aff55e2200ee906efdbbe4643c69048156226068e026b53b2f42e6a739b",
+     "4b1213577089e00578e7090de00785076c8e478821766102ce39a6d4d7c55f4c",
+     "41db78e9cd063d6bdd18430cd2f86bab81d1251d708ec5e3a8fd179090aed512",
+     "254e7f2acaa4fa79df77beafdfe5e97371d13a680d39b94cc3e8b2feb5e07d0c",
+     "4c491c6720fe795b038f5a639ad9cae1e41f4b808440dfcd83175b8f5a0fd157",
+     "1bb257f93b2f2cea0a3c1386b16f4817d9f00b4c29b389b9e57cdb8de8cd02cb",
+     "ce73a5c265433c3da0f56ddd12113801d284e5ccf43f4aae9c7f04ea12063f5d",
+     "1a293dfa1a93f3b67cc8a6cf2b48289b01243c6b51755a6dcfc6fb793017f7a3",
+     "9bcb2287e16c9f255ae226f839c3ae251db0551cfe016a57077c6cd3c3e71d6e"
+    ]
+   ],
+   "fresh": [
+    [
+     "e3560f80ae226ae762f47829c70ab0655ea96fed62ed483bb8412497ec88db83",
+     "bcd6878a45ddcdd34cda62701169fbcfaedbc8df62e3bbe6b7c16f99275d08ce",
+     "0834cec06178d7fc3a1c3fdcc980307a9833cc29b4cc195d3cc869e27ea4bb5a",
+     "f9655ebcf9969ef399d723ef8e01244b1ce2ab67452c52966d050472a4b8d004",
+     "b52eae756431e2fc062696365c151b71e1b51059a4648260d796c8eee89b5f4b",
+     "58a26218b521a6f9b80c123421cab1c72d34f26849ac6b1d3c4c333387ae56d7",
+     "c099585874f4eb15f120f1b2372b5798b06e1b8d572ed55487011d700307d17e",
+     "224ce43e34d991594040312cbc8bb240f436be68823a9aa69db5a0ee31e7b669",
+     "9f64fd8906ed3680fbecbf243e9dac93b5aa346241f82f0f3a9542346e517fac",
+     "2e45020ed393d8283b0c5dbbaa6ef7e18ea50d483ba9a32f8ac3e77b5e72dbd1",
+     "676b2350aec23b63d47b78d1c17adb23c5c7e52a64e2547d57303dfb46ad0091",
+     "f1de71e93dc40a65bdcc5d2d716361ba0dbaef80d8ee28d2617f17e0c72c44f3",
+     "c67cb5f753c5c9c62b96c4d4439225fb15b7409c85977f701a335c1ee20a6ec8",
+     "af8010512ecd917e19a03da2ff318552ecd606d1b477f9af1178b584f62347fb",
+     "da983a96b971537900ef77a9dbfb73a238ea98b13d0b0b30dab211e0b258f0f1",
+     "7750af87ebadab93da355ed2131421a8576ecfc4d995b3d3d5b2ad0ad83e8c0a",
+     "743843549ba753cc248191aae71fe7ce115023c39a599075ff33ea487eba59ad",
+     "4d62a574fabc4bbcc2468aed5702ddc6a869dd0bf69f0c13847472bf38022613",
+     "7214d275cc17e1a63fdf62f32cb9afc4b2bfcf59f930c3d766520d267c9b185c",
+     "7d7e75dd67c5c4c307543f3be83cddc3e1d96b702936426073291b16d72660d5"
+    ],
+    [
+     "9d1ee0116aea8a9bf105c2ae7f7868ca98d1e331e0d6052b6709095d014bc015",
+     "f949f1cb7f4ee86c805401d6634cb46ef7dc11c0843e83b462331028c8a7e1e3",
+     "699988d250cb7095c4f0441454a559c9519d2326a1210d446e5e9c17b6b8aadc",
+     "b61a82c595347bf2f906a843823545404f649a4cb234d0578ff74ca22cdcf162",
+     "d2ed26f8592fa58ebfd30b89ce0682b5a01ed2b7cf147482b4e1012a0f3b488e",
+     "ed9df7b2bfb1401933a8a1ebdb849f6f88698f9ce8dad6bf7525ea895bceabc5",
+     "9d590e8a84ad7a904d8b19b1957c9ffca26adee0e59d8ddeef0575e7287c7a92",
+     "6ca10f6ec281b898bb04e382a9664eb72e45f7814061a57393c7dabafdd1b111",
+     "5fd53b983b6f9c1449b8860628157395b064ba56c765f6d89b512720a04808c7",
+     "5d213fa31e60633501159943691d786f67cd188fb6511670167032e29148537b",
+     "2355fe6dc5714946365c30c06a8694b61edd453d4a72a592264d0d5395b74b1f",
+     "75819c11a1339498d58f879d01cece6468971a199b8c1a2cc8f8f9c43b5d82c4",
+     "848d761aa284053fa0cc4ed44011b0e7341e23f0656f20eee89c034f0caf5104",
+     "844857238f9a00be1e75e4f98464795526652a24be490482f67a34876c514834",
+     "b61b3951cf586b03b18f5aab68521616bf0d183395e376d300bb53ab9ec932aa",
+     "f25120fa49a413a58fe855c6a35a711b77dfac39cd9ad8c4596016c8c9b713f5",
+     "586ace1bb71b772fe07abc98debc4200e35d142778134a3f2c991d258b5e2183",
+     "7a840a9348705b6283b50942a7bb11d8743f41452e373e3d00bc69da439fc21e",
+     "4c8038bd2581f5a186347e37bc361e07348473d44ab0c94e848eefb94f2effd4",
+     "904999d319f96dc82041845ed591ffcd78782f24f38fcd3ba3b689465480f9cd"
+    ]
+   ]
+  },
+  "also_same": [
+   "run_id:f7687398f9d0d181ca9567d21574ed849559c820"
+  ],
+  "trials": [
+   [
+    0,
+    "same",
+    0.43
+   ],
+   [
+    0,
+    "same",
+    0.45
+   ],
+   [
+    5,
+    "diverged",
+    0.55
+   ],
+   [
+    2,
+    "same",
+    0.57
+   ],
+   [
+    2,
+    "diverged",
+    0.5
+   ],
+   [
+    1,
+    "diverged",
+    0.48
+   ],
+   [
+    2,
+    "diverged",
+    0.45
+   ],
+   [
+    1,
+    "diverged",
+    0.49
+   ],
+   [
+    2,
+    "same",
+    0.56
+   ],
+   [
+    3,
+    "same",
+    0.59
+   ],
+   [
+    6,
+    "same",
+    0.67
+   ],
+   [
+    10,
+    "same",
+    0.69
+   ],
+   [
+    10,
+    "same",
+    0.61
+   ],
+   [
+    9,
+    "broke",
+    1.22
+   ],
+   [
+    4,
+    "same",
+    1.31
+   ],
+   [
+    5,
+    "broke",
+    1.56
+   ],
+   [
+    3,
+    "same",
+    0.72
+   ],
+   [
+    2,
+    "broke",
+    1.0
+   ],
+   [
+    1,
+    "same",
+    0.65
+   ],
+   [
+    1,
+    "broke",
+    0.97
+   ],
+   [
+    2,
+    "same",
+    0.71
+   ],
+   [
+    2,
+    "same",
+    0.77
+   ],
+   [
+    4,
+    "same",
+    0.71
+   ],
+   [
+    4,
+    "same",
+    0.73
+   ],
+   [
+    8,
+    "same",
+    0.64
+   ],
+   [
+    8,
+    "broke",
+    2.53
+   ],
+   [
+    4,
+    "same",
+    0.62
+   ],
+   [
+    4,
+    "broke",
+    2.46
+   ],
+   [
+    2,
+    "same",
+    0.67
+   ],
+   [
+    2,
+    "broke",
+    2.5
+   ],
+   [
+    1,
+    "same",
+    0.6
+   ],
+   [
+    1,
+    "broke",
+    2.49
+   ],
+   [
+    2,
+    "same",
+    0.83
+   ],
+   [
+    2,
+    "same",
+    0.87
+   ],
+   [
+    4,
+    "same",
+    1.4
+   ],
+   [
+    4,
+    "same",
+    1.46
+   ],
+   [
+    8,
+    "same",
+    0.69
+   ],
+   [
+    8,
+    "same",
+    0.77
+   ],
+   [
+    16,
+    "same",
+    0.7
+   ],
+   [
+    16,
+    "same",
+    0.7
+   ],
+   [
+    32,
+    "same",
+    0.76
+   ],
+   [
+    32,
+    "same",
+    0.84
+   ],
+   [
+    56,
+    "same",
+    0.67
+   ],
+   [
+    285,
+    "broke",
+    0.71
+   ],
+   [
+    253,
+    "broke",
+    0.57
+   ],
+   [
+    32,
+    "same",
+    0.58
+   ],
+   [
+    61,
+    "broke",
+    0.59
+   ],
+   [
+    192,
+    "broke",
+    0.63
+   ],
+   [
+    11,
+    "broke",
+    0.58
+   ],
+   [
+    50,
+    "same",
+    0.59
+   ],
+   [
+    7,
+    "broke",
+    0.54
+   ],
+   [
+    4,
+    "same",
+    0.59
+   ],
+   [
+    5,
+    "same",
+    0.57
+   ],
+   [
+    2,
+    "broke",
+    0.58
+   ],
+   [
+    1,
+    "same",
+    0.54
+   ],
+   [
+    1,
+    "broke",
+    0.58
+   ],
+   [
+    8,
+    "same",
+    0.58
+   ],
+   [
+    184,
+    "broke",
+    0.6
+   ],
+   [
+    174,
+    "same",
+    0.62
+   ],
+   [
+    10,
+    "broke",
+    0.66
+   ],
+   [
+    5,
+    "broke",
+    0.61
+   ],
+   [
+    5,
+    "same",
+    0.62
+   ],
+   [
+    3,
+    "same",
+    0.66
+   ],
+   [
+    2,
+    "broke",
+    0.67
+   ],
+   [
+    1,
+    "same",
+    0.78
+   ],
+   [
+    1,
+    "broke",
+    0.78
+   ],
+   [
+    5,
+    "diverged",
+    0.93
+   ]
+  ],
+  "progress": {
+   "app": "redis",
+   "candidates": 540,
+   "settled": 536,
+   "could_not_test": 4,
+   "trials": 67,
+   "seconds": 54.3,
+   "groups": [
+    [
+     "/usr/local/bin/redis-server + 0x3a1f40 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f60 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f70 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f80 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f90 (pid 2)"
+    ]
+   ]
+  },
+  "bisect": {
+   "memory_read": 24633344,
+   "memory_skipped": 0,
+   "candidates": 540,
+   "processes": {
+    "2": "redis-server *:6379"
+   },
+   "found": true,
+   "groups": [
+    {
+     "run_bytes": 96,
+     "pid": 2,
+     "process": "redis-server *:6379",
+     "where": "/usr/local/bin/redis-server",
+     "offset": "0x3a1f40",
+     "blocks": 5,
+     "bytes": 96,
+     "kinds": [
+      "counter-like",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking"
+     ]
+    }
+   ],
+   "forks": 67,
+   "left_out": 4,
+   "could_not_test": [
+    "anonymous + 0x441880 (pid 2)",
+    "anonymous + 0x60f890 (pid 2)",
+    "/usr/local/bin/redis-server + 0x39dee0 (pid 2)",
+    "anonymous + 0x864a0 (pid 2)"
+   ],
+   "checked": 536,
+   "unchecked": 0,
+   "seconds": 36.70516610145569,
+   "result": "worked"
+  },
+  "fix": {
+   "code": 0,
+   "verdict": "PASS: no repeats found in the values tested",
+   "why": "0 of 20 values shared between clones",
+   "clones": [
+    [
+     "c57f1d72dee5c8579f9704188878c9d405f5180669c3547a03d0e7570670ddb6",
+     "da77f7c8803eda284225cfc6ce221dbd063a2e48b0f5da0bcfbcd3e82bba525f",
+     "1ba07fdd04de9c90abe41da8ee305e6d76f5d8284ea683e431339e3cbf9fc2d8",
+     "f576b4f67f1514ffc1d8519d0497e0676efebfb7a521c85f4c056b8e5890daba",
+     "203439232daa580aeb503487ae0872160a5146da7512384465591bf7ba8f26ba",
+     "da7c2ecd49c47613107b512c5f3163b4d7d126f9df264715963ceb64e8546562",
+     "74f9d61eac7e36b821c7476ec606f4542afe5217000c4dec8b157de70034051c",
+     "8ea1d661ddeefb59b1e0324d76b4ae18a7d47f68193ec3a1fd969237bdc26214",
+     "6c9caefcb1358ccf4d5a340cccdd9ce6b7e4c582ea69d6c1c438376f03867da3",
+     "630dfc17fe90fa5dd4b230722b563539c9807d29cca0165ad3e3dfd02b2d8cdd",
+     "f70d3e08272fa2e745540e619f57eb41ad6fe44597c196255389658a275597e8",
+     "eb8a43ebe7ed225f4646b7c882d9d1b042bfa0a3d2907c1ec44700130a6e7701",
+     "8644043f90ad31901c10bc359df64d003a972368247a19f9cc9a405b66438e02",
+     "2bd8d50761aa0694ac60a3d800f5f5f8759bce27a6216540ebc2d187f6b2c8d4",
+     "92aef28e65dcbf400bb9075af6cdae95647f726e3d8c5c8e16b7b37116c4f976",
+     "8c68c80dcf9316058d61664a65d3beffd5c7d1f4f7f9e24ea1613e8b8436c52d",
+     "ba1580f9a57824c99db967b6c4fd3104a1788d61b345b516955208208f5de649",
+     "908e763e71d07bc15f30b79e48b9105b4012da3623706defca2095a7960700a8",
+     "ee0f61581d8a176e9d8fa9b87d563124d13935f4d0cd5c5b872d5f1479e208e4",
+     "c0d968bf0674fa99aab9bbdb81f796d813e73964510adf675f98441ef26e66a5"
+    ],
+    [
+     "141f1f0e31c5f457e7de4be7e3b3acc9df7fa04bef82dcd94ba9204799af63a4",
+     "ad459ca96ac321c7df6bc009466bbf495951342a210736507a9951a765b1cd93",
+     "63784d68462431ccc714e5a600cc8e807f00a67dc04ede41a9ceb799fed9f2ee",
+     "a7540369744496e0dc02f19bea5da8fe5cf671dc974cdeb6323f6e56f5fb45de",
+     "c2baa278e832179bb86ad868785a3bbcb08e3c28127a1dda7941c863638f911a",
+     "cfff300cf15291991fc660e2ba08e876ac02bc89586195a09ddf60599612c793",
+     "2792f77beaab6a714ee7c65d3789dde91a2eeef9d009c04fe3235331f9b43ccf",
+     "e0aaf5dceb92608e905364ceb61a80381b2a212e54eb9dc8f7a21e680e7a21e7",
+     "7e02820dfbeb275c849be4ea6bad5306d6a4202f9bdd35cb6f92119e695a3f2a",
+     "1a0128e05f29ce01ca6e8213634f0411b17c2b6914892f8a6cc332b435949404",
+     "425825c164613458744d28e19a6850979166a8772dc1dd0c69c0070af97bd865",
+     "42c0f43763084402e58a138e4796048ee71b507b9b4fe2d3f0a79ea7ae749614",
+     "f310ec12f6c8a0eade0f43158d0ebb10da5d0b9a9af55b14146654319cd7132a",
+     "fe48c6a3fd2313a6453f0e1983c73c30a3bc58f73d00370b831928ba55f33684",
+     "03c8ecd1da8243a818ba5e838af51947d47c8f7791c8f68e8dab43ededb7e17d",
+     "e38a84958deeeefd621c7ab8f3fd9960495008237dd3f23aee593b1d5dea2f9f",
+     "79d55d47e7fc2c35a9b99003f379498312a41d790b2517b14dc19941c1412295",
+     "8347b26375c7576d10bc3f04537bcef6a636192445857406f44f3df5693bab15",
+     "7a3297dec737e2baec2ea559b7f7f44ff1f49d45f38e61fe67c835a7a37009b6",
+     "80fa167558b200527002ca570ce41364e97415bb9d8951aeac6c3c9e98864df7"
+    ]
+   ],
+   "values_before_the_write": 0,
+   "health": {
+    "keys and values unchanged": true,
+    "writes and reads work": true,
+    "saved file loads in a second Redis with the same data": true
+   },
+   "still_same": [
+    "run_id:f7687398f9d0d181ca9567d21574ed849559c820"
+   ]
+  },
+  "code": 1,
+  "seconds": 60.859132289886475,
+  "lowest_free_gb": 2.242
+ },
+ {
+  "app": "redis",
+  "what": "Redis ACL GENPASS, the command that generates passwords",
+  "image": "docker.io/library/redis:7.2.5-alpine",
+  "timings": {
+   "capture": 0.35394954681396484,
+   "two forks at once": 0.20810341835021973
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "e175a7ffd975f9d245b5a07c2a7b5469d9be3349b10de1d04b5c04b4f37ea5c3",
+     "af3392371d4fdfa87a8e1d553b0317d0c5754972af9d0b156dd1adc2c39a217c",
+     "0ed0c8ea38c37044f921402ac0de616bce840e6370ed904086cbe6cec2e55108",
+     "71f054ae4838dc1de346263cccd43c99a9bb2c85c8b6fd4281dbd74ae75c2f83",
+     "d286f22da7ebc9d0be20265109ccf0a67c1fd6a6b08dce71651c46c60427a14f",
+     "e0b83518242b6113aba1f902a62f66c57c862d9a48c66835266009b0b7734865",
+     "408d32f53233c8cfe54c8a4da4ccecf70dce7af380f70089eb31d0896fa7e3d0",
+     "a56aaa442768e5b7fb2c32b3fa53f96d4a34e94c3d7eacfa78c881aea27c01ad",
+     "bc2a1a21598de456b8b7c7da24006fd60b4877e125c036c7c461c5ff89420a74",
+     "a1793cb2a69ecc37e440247fda113640ebf74c8f47bd707eabffed67efd2abe4",
+     "6e39047953a19da2878d2a53cea09dc702647a5f092f27dbdfc08bccccd7c1e9",
+     "bbbffd658ea5e67d9dd5486a479fb6a59db58122639b8582a26e0eec2c34f0b5",
+     "d8249d350c0b3b81f62721ed49410a0d6f65f1846b7e70a5b1cf7b74d608c595",
+     "2dfaaddab9d8205d733225b6c177b81a12934426640dda0592ebc15ff26b698d",
+     "f203568f236b211e4337fdbd492604872e453d73a9b816a07b249098f499997c",
+     "7f0bdac5ceae2af78c767c1b4f85ea1c503612a326a158cc9ffc7ce90305e637",
+     "131f7d9c67aa34896907c8c44a6d0ce0704cdacc0acea46e7470196600cf587a",
+     "e9ecf9f047386a2feed5a59249fc696f796304f587b82c0eda76026c5eff885f",
+     "ad0cae3f9b6d084412198498e66fbf8dfcd253e6e691c270cba2127ee253da2f",
+     "78150eacbe61c1b2b21993658c221b6cc588bd11eb2d7edcd15bb7049bd60c8b"
+    ],
+    [
+     "e175a7ffd975f9d245b5a07c2a7b5469d9be3349b10de1d04b5c04b4f37ea5c3",
+     "af3392371d4fdfa87a8e1d553b0317d0c5754972af9d0b156dd1adc2c39a217c",
+     "0ed0c8ea38c37044f921402ac0de616bce840e6370ed904086cbe6cec2e55108",
+     "71f054ae4838dc1de346263cccd43c99a9bb2c85c8b6fd4281dbd74ae75c2f83",
+     "d286f22da7ebc9d0be20265109ccf0a67c1fd6a6b08dce71651c46c60427a14f",
+     "e0b83518242b6113aba1f902a62f66c57c862d9a48c66835266009b0b7734865",
+     "408d32f53233c8cfe54c8a4da4ccecf70dce7af380f70089eb31d0896fa7e3d0",
+     "a56aaa442768e5b7fb2c32b3fa53f96d4a34e94c3d7eacfa78c881aea27c01ad",
+     "bc2a1a21598de456b8b7c7da24006fd60b4877e125c036c7c461c5ff89420a74",
+     "a1793cb2a69ecc37e440247fda113640ebf74c8f47bd707eabffed67efd2abe4",
+     "6e39047953a19da2878d2a53cea09dc702647a5f092f27dbdfc08bccccd7c1e9",
+     "bbbffd658ea5e67d9dd5486a479fb6a59db58122639b8582a26e0eec2c34f0b5",
+     "d8249d350c0b3b81f62721ed49410a0d6f65f1846b7e70a5b1cf7b74d608c595",
+     "2dfaaddab9d8205d733225b6c177b81a12934426640dda0592ebc15ff26b698d",
+     "f203568f236b211e4337fdbd492604872e453d73a9b816a07b249098f499997c",
+     "7f0bdac5ceae2af78c767c1b4f85ea1c503612a326a158cc9ffc7ce90305e637",
+     "131f7d9c67aa34896907c8c44a6d0ce0704cdacc0acea46e7470196600cf587a",
+     "e9ecf9f047386a2feed5a59249fc696f796304f587b82c0eda76026c5eff885f",
+     "ad0cae3f9b6d084412198498e66fbf8dfcd253e6e691c270cba2127ee253da2f",
+     "78150eacbe61c1b2b21993658c221b6cc588bd11eb2d7edcd15bb7049bd60c8b"
+    ]
+   ],
+   "fresh": [
+    [
+     "11783e035673857bff8dceeb4195b02e85c25c54dd911af6d26fbff5b8548acc",
+     "669b0ecc0cd3fe8d9831e00acbe715e0b559b7969315544a383ea1452369b54c",
+     "78fa5482e4d5ab40b6e1f29509cd608cef792979896bb74f4835b2b6de5624d3",
+     "80ceaaaa6897b54565ad2fe41bea11beaae2b82c39c9cb7b9b3019e0784ac549",
+     "09fda05df76749189ccc6e728479bbc6c1ad22d58a7ff5b05bfe8e6d40d69ee9",
+     "09b376702dfdcc62fce5c280d52c8d569cb0a96e738b1f94e2c498b560def7e4",
+     "acd13546de552330950ca4ce0063bd701203463b83f31f15465924065d8237d7",
+     "cfab965c9a8adc302346ba32a37d224974ef8d86450dfdd55d43971332bc418c",
+     "cd60bcbbccd43a90f25b0a63127d438aa8338d7eadee5f44fd2c89ad224bf0b9",
+     "8bf656e431740509e03757657c57df404723d73afce4b614a732a8fcf026d26e",
+     "4eeeb1a208c6cee5bcbf518d1a58fad73c612d9fa667e3ed0f2a1662a1416ffa",
+     "2207de564cab13f157611d1a36f611b2319fbbcef5ea850b2fd17094f0d464d0",
+     "9aa8611c1685ba90a9f9bf3028f67092b3fd5dde2120c376e7c5225b48cfbf93",
+     "45e6efcf39b8597a8f50b3e7ce0dd03955ad9a28c4321a0900960605eb9267b5",
+     "4850f5a049689f211f805d19f327e3f94297f257d61da15dd687d3e8f46d73dd",
+     "aebf5b48318fb932d7bf83de089531a38bc0da03d1039172238624063d23f07b",
+     "27f9ed5b38056f3b42658262a70c84e78397042ea39970bf015d56f2c634e78d",
+     "90f144c121cbfd406d8718fc155850a911d26b993d9f1f1379e1d78ecbded7a6",
+     "93ebb3ffd5eb60f6efb196ed73bfc7fdf88d1ff5190e7abbd8b03fae9fb2e32f",
+     "dfb6e55efcccb679d6f5187dd765262236641ffb4321549628ed6f61b621baaa"
+    ],
+    [
+     "c618024da77b054ad92edc28f8c50d1bf09e0530607cf88041cc10eb06eddf59",
+     "142c37515f351fc96825236c9073cbab5abf747eaee90fcaa851426f9d8203bc",
+     "d65103fdf9e7156fcbe6ee0a12ab92d333b8c02cd5309da1790e22dd9ae4d170",
+     "39aef80426b4e6f564d16e75bb2c18389065ede0fb22616a78d17e579052ecbf",
+     "f7deef757eaac328b19b9095f2503e0f0a105df1336bda6ac22a8f3e2f3eeb03",
+     "2cbd56d61b00cad2e5143401553102d4ec1942131f709989ac0579d66fb24f9a",
+     "516bfe0a61a801041c600d5a6d10076d6319427d4964dba3e9a7b2b514515f6b",
+     "00f5bbb45e941bbd03ceed0e84c1d91969b45de058bfb3e7795703f2425e5274",
+     "e35c656856b69573c357e364287b88f369504307f1b2da7293a0e362c2caa92d",
+     "09174ae1206640324d4b156eb41f1831639b22eed0ed2f9394680cb5dd7a3641",
+     "809a14427402c86fc1da5fe7a1332c8e8ef2cb58787ee8264f5bb97ee3509162",
+     "8d29b81319edb70c4683a7ce56506a58aff412a73123df88548b0c55cdcc91d6",
+     "13d3bf37dc4e5c290d260ad0f83eabc998928e24cf3c828b92234e5c2391270e",
+     "76af1cc9f201669b832ede17ed1a80c627e341827a6ae7654f4252926332b05f",
+     "0879b81c0795ca5a778ea8acf253d734e2256f07d618328a58029f6b8e31b888",
+     "e63aec26ff41a70fa86496fd4dc8567662374c5c421cb8c4ac33c267effa5dfe",
+     "74d8534944dc9ee0174bb1b5f7e05d5aa8e606ad66d9e503d950f4358da49c20",
+     "992f9b66526bba156813c8af31becffc0d142231a477ab0d89df101cb044d7a5",
+     "cf85a8fcd51aa2dc24e546fb5e25c2ff2e0e872852ba9dd6687130cc88ba6023",
+     "5dfec53cca78e638899005f17aa37ac8ee265b00a6fb2c945ecad8d8a4ed4af0"
+    ]
+   ]
+  },
+  "also_same": [
+   "run_id:9503e75de757d558d111c0bcfbd699b81e663961"
+  ],
+  "trials": [
+   [
+    0,
+    "same",
+    0.43
+   ],
+   [
+    0,
+    "same",
+    0.51
+   ],
+   [
+    2,
+    "same",
+    0.51
+   ],
+   [
+    5,
+    "diverged",
+    0.55
+   ],
+   [
+    2,
+    "diverged",
+    0.51
+   ],
+   [
+    1,
+    "diverged",
+    0.51
+   ],
+   [
+    2,
+    "diverged",
+    0.48
+   ],
+   [
+    1,
+    "diverged",
+    0.46
+   ],
+   [
+    3,
+    "same",
+    0.52
+   ],
+   [
+    2,
+    "same",
+    0.52
+   ],
+   [
+    6,
+    "same",
+    0.53
+   ],
+   [
+    5,
+    "same",
+    0.56
+   ],
+   [
+    14,
+    "same",
+    0.57
+   ],
+   [
+    11,
+    "broke",
+    0.83
+   ],
+   [
+    5,
+    "same",
+    0.67
+   ],
+   [
+    6,
+    "broke",
+    1.0
+   ],
+   [
+    4,
+    "same",
+    0.58
+   ],
+   [
+    2,
+    "broke",
+    0.93
+   ],
+   [
+    1,
+    "same",
+    0.71
+   ],
+   [
+    1,
+    "broke",
+    1.08
+   ],
+   [
+    2,
+    "same",
+    0.53
+   ],
+   [
+    2,
+    "same",
+    0.54
+   ],
+   [
+    4,
+    "same",
+    0.58
+   ],
+   [
+    4,
+    "same",
+    0.58
+   ],
+   [
+    8,
+    "same",
+    0.62
+   ],
+   [
+    8,
+    "broke",
+    2.37
+   ],
+   [
+    4,
+    "same",
+    0.59
+   ],
+   [
+    4,
+    "broke",
+    2.41
+   ],
+   [
+    2,
+    "same",
+    0.52
+   ],
+   [
+    2,
+    "broke",
+    2.33
+   ],
+   [
+    1,
+    "same",
+    0.55
+   ],
+   [
+    1,
+    "broke",
+    2.31
+   ],
+   [
+    2,
+    "same",
+    0.57
+   ],
+   [
+    2,
+    "same",
+    0.61
+   ],
+   [
+    4,
+    "same",
+    0.59
+   ],
+   [
+    4,
+    "same",
+    0.61
+   ],
+   [
+    8,
+    "same",
+    0.57
+   ],
+   [
+    8,
+    "same",
+    0.59
+   ],
+   [
+    16,
+    "same",
+    0.59
+   ],
+   [
+    16,
+    "same",
+    0.62
+   ],
+   [
+    32,
+    "same",
+    0.59
+   ],
+   [
+    32,
+    "same",
+    0.61
+   ],
+   [
+    280,
+    "broke",
+    0.64
+   ],
+   [
+    61,
+    "same",
+    0.64
+   ],
+   [
+    32,
+    "same",
+    0.63
+   ],
+   [
+    248,
+    "broke",
+    0.67
+   ],
+   [
+    226,
+    "broke",
+    0.67
+   ],
+   [
+    22,
+    "broke",
+    0.71
+   ],
+   [
+    15,
+    "broke",
+    0.61
+   ],
+   [
+    211,
+    "same",
+    0.63
+   ],
+   [
+    4,
+    "broke",
+    0.58
+   ],
+   [
+    11,
+    "same",
+    0.59
+   ],
+   [
+    2,
+    "same",
+    0.56
+   ],
+   [
+    2,
+    "broke",
+    0.56
+   ],
+   [
+    1,
+    "same",
+    0.59
+   ],
+   [
+    1,
+    "broke",
+    0.61
+   ],
+   [
+    14,
+    "broke",
+    0.55
+   ],
+   [
+    8,
+    "same",
+    0.56
+   ],
+   [
+    4,
+    "same",
+    0.59
+   ],
+   [
+    10,
+    "broke",
+    0.64
+   ],
+   [
+    7,
+    "same",
+    0.6
+   ],
+   [
+    3,
+    "broke",
+    0.61
+   ],
+   [
+    2,
+    "broke",
+    0.63
+   ],
+   [
+    1,
+    "same",
+    0.73
+   ],
+   [
+    1,
+    "broke",
+    0.58
+   ],
+   [
+    1,
+    "same",
+    0.6
+   ],
+   [
+    5,
+    "diverged",
+    0.55
+   ]
+  ],
+  "progress": {
+   "app": "redis",
+   "candidates": 541,
+   "settled": 537,
+   "could_not_test": 4,
+   "trials": 67,
+   "seconds": 48.5,
+   "groups": [
+    [
+     "/usr/local/bin/redis-server + 0x3a1f40 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f60 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f70 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f80 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f90 (pid 2)"
+    ]
+   ]
+  },
+  "bisect": {
+   "memory_read": 24633344,
+   "memory_skipped": 0,
+   "candidates": 541,
+   "processes": {
+    "2": "redis-server *:6379"
+   },
+   "found": true,
+   "groups": [
+    {
+     "run_bytes": 96,
+     "pid": 2,
+     "process": "redis-server *:6379",
+     "where": "/usr/local/bin/redis-server",
+     "offset": "0x3a1f40",
+     "blocks": 5,
+     "bytes": 96,
+     "kinds": [
+      "counter-like",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking"
+     ]
+    }
+   ],
+   "forks": 67,
+   "left_out": 4,
+   "could_not_test": [
+    "anonymous + 0x408320 (pid 2)",
+    "anonymous + 0x60f890 (pid 2)",
+    "/usr/local/bin/redis-server + 0x39dee0 (pid 2)",
+    "anonymous + 0x864a0 (pid 2)"
+   ],
+   "checked": 537,
+   "unchecked": 0,
+   "seconds": 32.79182767868042,
+   "result": "worked"
+  },
+  "fix": {
+   "code": 0,
+   "verdict": "PASS: no repeats found in the values tested",
+   "why": "0 of 20 values shared between clones",
+   "clones": [
+    [
+     "bedc700d9354fddebfb6d35ddb59dcc50f93eb8af3dbc1be1f8bddda891b8289",
+     "d64fb9925f48422bc723bccebab14c15fb9de6256322b6bbd38fee9d96cc7a80",
+     "d20c51a52329fb5ad5b205f5d1f364f6dc4087cd6cab8440d82eacf25159a7c6",
+     "d116b6ccdbecd2084f4edb46339d59299d09f822f6b96c94734f8a5efca7df67",
+     "45a58adac776747dd928cc5771af235322512cb2690d7fcbdbddbb560cf54c49",
+     "7ae0233dacefa97d70d4fabb93b48922109dff6ad966fe853931b9bf3d12cdef",
+     "6ddd6c4c51fd72ebec3bb3eb59a7f001cafef8645cfb4e1aa66711c8733d19e9",
+     "6ed7e96a7ac20c4b7056b4493a724d2c616caaace9d90fd8c7bd59f5cf65a23f",
+     "def91c1077cd1a03f5e9b1a3af31279a53f5df4a574a2df1bcdbe1b7d0316c2c",
+     "24b11bb5917ab6c1f372c028ad1762cfd80296a015be61df61ed0e50a5ed7bac",
+     "8a042a88d888bc180232e967c2ccea8c6c951f5598c3fe088718236d6f7e9281",
+     "32f52b685cf35b163c5bacdb0f7c5ba263b0c146a451eb47f10eea592f81a2d2",
+     "f84a8246a2700bec7d10aa3a7ed106ea5f150d7c7fa5909094e795716be588ba",
+     "c4503cdbc1c307eeac714a63179898f6542e7e07c8f7138afc330e724f6dd47c",
+     "57e75abde24d86b6b46369cc4c4b5d8227c29b61edd15e55967e1a36c61dda54",
+     "484fff5d24d4bf7d3da0a44157e446796664c721c2862eebf963a975c16b51db",
+     "754030a59586c68867facad1422fdfc64f733d496de4945ce27decee6eb41e4d",
+     "3330bc5fe995e5be2093ea07b99f07005f2950508acf46f4d9e67afd8f719f2e",
+     "ba755572d13f3804905973df5672309bd86eef5247ce85d36e82bd78377da442",
+     "2086a5a8f1d0810c9518b2103eba36e89076f729b6c047b1a2c5bb8c5621de16"
+    ],
+    [
+     "4bd7039cf7bd46b087095a5fb2815cc5227cefd4c9a6681122783883c5bd4d7d",
+     "83f75ed9938a81e3ab28bc5b14cea5e5d0db9cb46b39fdaec76685d370f65bb5",
+     "7dccbddbbc9ac31275e9e232bc09da2dd0c4473c2d33f8d28d04ee5e3609e69f",
+     "73e3622fd4286e8048b9c86c6dcc18861be936a9800f9785fd0c8730f3f28ff4",
+     "966630fa6c4d6780c69c60ae3be0e977f5a33f1f7abf3b9805eaced136c15117",
+     "3f0fa61ab1bbe1982a297da9d00e2edfd36ed979541d437ac13e18656a743cf4",
+     "36b1545a93918c4c7fc5e6fb3133156b98b6a266f8ba151a37c8616c93e9c5bd",
+     "6cfd986bcf726ea59a487268c54275253a26f5bef010751de6a9e00548d655a3",
+     "cc75c9f2b9a49f57afbb82e24e88463134b02633f0b26362b519492c1eed430f",
+     "4ed7a37235acfc23db9f2b51644072839009930bc0583dc12ff9a0f6bc8c2470",
+     "50bf0aea32e8a6504a7a8dac7bf6265b859d0f550997b569a44839ce9fba302b",
+     "4c3d6432f0ba499a6d2779d000eefe99378c49646f7909567d4af6d3542b44b1",
+     "5203945caba226a1b8a0877ab70fa1426d184c5c211905f211dae5eb5a10c0f9",
+     "276bb19844d7498f70d8e1d0777471808cc3fe04f659e553838260f4aaa24b17",
+     "11cb6ed6d1527a17376ebb42de17a7b3ad8ac14fbf1a1a3d58fa658230a38ac4",
+     "382abf774faa401b94ab432ae25864030f61aaf50383d4960eb23e65e8edb86a",
+     "a4528fe53c2be027a3254d3f2bc54a34ee7713748199c962c23126b2f79ada53",
+     "e5cc6ef7d1d9115882be7396eab5d64e0dd6d0e70932fb8a43468fa27fd18cfb",
+     "ddb9c47e644eb25c112adcaa602bcb02ca535649ec155030189a03ba0ac62443",
+     "0f0c84f198ee5d908e7190d66a1cc0484e267ec2e50fb798e7934cfa042735fc"
+    ]
+   ],
+   "values_before_the_write": 0,
+   "health": {
+    "keys and values unchanged": true,
+    "writes and reads work": true,
+    "saved file loads in a second Redis with the same data": true
+   },
+   "still_same": [
+    "run_id:9503e75de757d558d111c0bcfbd699b81e663961"
+   ]
+  },
+  "code": 1,
+  "seconds": 55.197909116744995,
+  "lowest_free_gb": 2.409
+ }
+]
