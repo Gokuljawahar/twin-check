@@ -8,7 +8,7 @@ import sys
 import time
 import traceback
 
-from .cluster import Cluster, CouldNotTest, MemoryGuard
+from .cluster import Cluster, CouldNotTest, LowMemory, MemoryGuard
 from .compare import FAIL, PASS, UNTESTED, WORDS
 from .report import markdown
 from .run import Run, load
@@ -25,6 +25,11 @@ def one(args, name, **kw):
         guard = MemoryGuard(args.min_free)
         cluster = Cluster(guard)
         out = Run(cluster, app).all(verbose=args.verbose, **kw)
+        try:
+            guard.check()
+        except LowMemory as e:  # also when it came after the last vx call, or was taken for something else
+            out.update(code=UNTESTED, error=str(e), low_memory=True)
+            print(f"  {WORDS[UNTESTED]}: {e}")
         out["lowest_free_gb"] = round(guard.lowest, 3)
         print(f"  lowest free host memory in this run: {guard.lowest:.3f} GB")
         return out
@@ -32,12 +37,23 @@ def one(args, name, **kw):
         if not isinstance(e, CouldNotTest):
             traceback.print_exc()
         print(f"{name}: {WORDS[UNTESTED]}: {e}")
-        return {"app": name, "what": "", "code": UNTESTED, "error": str(e), "seconds": 0}
+        return {"app": name, "what": "", "code": UNTESTED, "error": str(e), "seconds": 0, "low_memory": isinstance(e, LowMemory)}
     finally:
         if cluster:
             cluster.cleanup()
         if guard:
             guard.close()
+
+
+def several(args, runs):
+    """One run after another. Nothing is started after a run that was stopped for low memory."""
+    done = []
+    for name, kw in runs:
+        done.append(one(args, name, **kw))
+        if done[-1].get("low_memory"):
+            print(f"stopped for low memory; {len(runs) - len(done)} run(s) not started")
+            break
+    return done
 
 
 def save(kind, results):
@@ -51,9 +67,8 @@ def save(kind, results):
 
 
 def demo(args):
-    r = [one(args, "python-secrets", bisect=False), one(args, "python-random", bisect=False), one(args, "redis")]
-    if not args.quick:
-        r.append(one(args, "node-uuid", bisect=False))
+    quick = {"bisect": False}
+    r = several(args, [("python-secrets", quick), ("python-random", quick), ("redis", {})] + ([] if args.quick else [("node-uuid", quick)]))
     save("demo", r)
     want = {"python-secrets": PASS, "python-random": FAIL, "redis": FAIL, "node-uuid": FAIL}
     if any(x["code"] == UNTESTED for x in r):
@@ -93,16 +108,16 @@ def start(args):
 
 
 def repeat(args):
-    r = [one(args, args.app) for _ in range(args.runs)]
+    r = several(args, [(args.app, {})] * args.runs)
     save("repeat-" + r[0]["app"], r)
     b = [x["bisect"] for x in r if "bisect" in x]
     found = [x for x in b if x["found"]]
-    print(f"found and confirmed in {len(found)} of {len(r)} runs")
+    print(f"found and confirmed in {len(found)} of {args.runs} runs")
     for x in found:
         print("  " + "; ".join(f"{g['where']} + {g['offset']}, {g['blocks']} blocks" for g in x["groups"]) + f", {x['forks']} forks, {x['seconds']:.1f} s")
     if found:
         print(f"median bisect time {statistics.median(x['seconds'] for x in found):.1f} s")
-    return PASS if len(found) == len(r) else UNTESTED if len(b) < len(r) else FAIL
+    return PASS if len(found) == args.runs else UNTESTED if len(b) < args.runs else FAIL
 
 
 def main():

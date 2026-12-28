@@ -1,9 +1,16 @@
 import random
 import base64
+import os
+import subprocess
+import sys
+import time
+import types
 import unittest
+from unittest import mock
 
-from twincheck import scan
+from twincheck import cli, scan
 from twincheck.bisect import NotFound, Search
+from twincheck.cluster import Cluster, LowMemory, MemoryGuard
 from twincheck.compare import FAIL, PASS, UNTESTED, judge
 from twincheck.scan import fresh_bytes, random_looking
 
@@ -129,6 +136,70 @@ class ScanMemory(unittest.TestCase):
         for i in (0, 8):
             self.assertEqual((new[i] & 15, new[i + 7] >> 4), (old[i] & 15, old[i + 7] >> 4))
         self.assertNotEqual(new, old)
+
+class LowMemoryStops(unittest.TestCase):
+    def guard(self, readings):
+        """A guard that is fed these readings instead of the host's."""
+        g = MemoryGuard.__new__(MemoryGuard)
+        g.min, g.low, g.lowest, g.proc = 1.05, None, 1e9, None
+        for r in readings:
+            g.see(r)
+        return g
+
+    def test_one_dip_is_enough(self):
+        self.guard([4, 1.06]).check()
+        with self.assertRaises(LowMemory):
+            self.guard([4, 1.04, 4]).check()
+
+    def test_watch_that_ended_stops_too(self):
+        g = self.guard([4])
+        g.proc = types.SimpleNamespace(stdout=["4000000\n"])
+        g.watch()
+        with self.assertRaises(LowMemory):
+            g.check()
+
+    def test_no_vx_call_after_a_dip(self):
+        c = Cluster.__new__(Cluster)
+        c.guard, c.vx_path = self.guard([1.0]), "false"
+        with mock.patch("subprocess.run") as run, self.assertRaises(LowMemory):
+            c.vx("machine", "create")
+        run.assert_not_called()
+
+    def test_no_run_after_a_stopped_one(self):
+        def fake(args, name, **kw):
+            started.append(name)
+            return {"app": name, "code": UNTESTED if name == "b" else PASS, "low_memory": name == "b"}
+        started = []
+        with mock.patch.object(cli, "one", fake):
+            self.assertEqual(len(cli.several(None, [("a", {}), ("b", {}), ("c", {})])), 2)
+        self.assertEqual(started, ["a", "b"])
+
+    def test_dip_after_the_last_call_is_not_a_result(self):
+        g = self.guard([4])
+
+        def finished(run, **kw):
+            g.see(1.0)
+            return {"app": "x", "code": PASS}
+        args = types.SimpleNamespace(release_cache=False, min_free=1.05, verbose=False)
+        with mock.patch.object(cli, "load", return_value={"name": "x", "what": "", "image": ""}), \
+                mock.patch.object(cli, "MemoryGuard", return_value=g), mock.patch.object(cli, "Cluster"), \
+                mock.patch.object(cli.Run, "all", finished), mock.patch.object(g, "close", create=True):
+            out = cli.one(args, "x")
+        self.assertEqual((out["code"], out["low_memory"]), (UNTESTED, True))
+
+    @unittest.skipUnless(hasattr(os, "killpg"), "needs Linux")
+    def test_compiler_and_its_children_are_ended(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "apps"))
+        from build import guarded
+        g, mark = self.guard([4]), f"3{os.getpid()}"
+        polls = iter([4, 4, 4, 1.0])
+        check = g.check
+        g.check = lambda: (g.see(next(polls, 4)), check())
+        with self.assertRaises(LowMemory):
+            guarded(["sh", "-c", f"sleep {mark} & sleep {mark}"], g)
+        time.sleep(0.2)
+        self.assertNotEqual(subprocess.run(["pgrep", "-f", f"^sleep {mark}"]).returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

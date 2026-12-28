@@ -1,4 +1,5 @@
 """Everything Twin Check asks of virtax, through the vx command."""
+import base64
 import hashlib
 import json
 import os
@@ -15,8 +16,14 @@ class CouldNotTest(Exception):
     """The test could not be carried out. This is never a pass and never a fail."""
 
 
+class LowMemory(CouldNotTest):
+    """The host ran short of memory. Nothing else may start after this."""
+
+
 class MemoryGuard:
-    """Raises CouldNotTest from the next vx call once the host is short of memory."""
+    """Raises LowMemory from the next vx call once the host is short of memory."""
+
+    blind = False
 
     def __init__(self, min_free_gb):
         self.min, self.low, self.lowest, self.stop = min_free_gb, None, 1e9, threading.Event()
@@ -48,13 +55,16 @@ class MemoryGuard:
             for line in self.proc.stdout:
                 if line.strip().isdigit():
                     self.see(int(line) / 1048576)
+            self.blind = True  # the watcher has ended, so nobody is looking any more
         else:
             while not self.stop.wait(1.5):
                 self.see(self.linux_free())
 
     def check(self):
         if self.low is not None:
-            raise CouldNotTest(f"only {self.low:.3f} GB of host memory free, under the limit of {self.min} GB")
+            raise LowMemory(f"only {self.low:.3f} GB of host memory free, under the limit of {self.min} GB")
+        if self.blind:
+            raise LowMemory("the watch on host memory ended, so it is not known how much is free")
 
     def close(self):
         self.stop.set()
@@ -112,29 +122,33 @@ class Cluster:
         return disk
 
     def built(self, app):
-        """The disk to boot the app from. An app with source files is compiled once, in a machine of its own, and that
-        disk is kept like an image, so the app's machines hold nothing left over from the compiler."""
+        """The disk to boot the app from. An app of ours has files to add (apps/build.py makes them); the disk with them
+        is made once and kept like an image."""
         base = self.image(app["image"])
         if "files" not in app:
             return base
         here = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "apps")
-        files = {to: open(os.path.join(here, path), encoding="utf-8").read() for to, path in app["files"].items()}
-        mark = hashlib.sha256(json.dumps([app["image"], files, app["build"]]).encode()).hexdigest()[:12]
+        try:
+            files = {to: open(os.path.join(here, path), "rb").read() for to, path in app["files"].items()}
+        except OSError as e:
+            raise CouldNotTest(f"{e}; build it first: python3 apps/build.py {app['name']}")
+        mark = hashlib.sha256(app["image"].encode() + b"".join(to.encode() + data for to, data in files.items())).hexdigest()[:12]
         name = f"twin-check-image {app['name']} {mark}"
         for d in self.items("disk"):
             if d.get("name") == name:
-                self.vx("disk", "wait", d["id"])
                 return d["id"]
-        work = self.json("disk", "copy", base, "--name", self.name("build"))["id"]
-        self.disks.append(work)
-        self.vx("disk", "wait", work)
-        m = self.json("machine", "create", work, "--name", self.name("build"), "--memory", "1G",
-                      "--net", "eth0=" + self.network(), "--command", "sh", "--command", "-c", "--command", "sleep 3600 & wait", "--wait")["id"]
+        disk = self.json("disk", "copy", base, "--name", self.name("build"))["id"]
+        self.disks.append(disk)
+        self.vx("disk", "wait", disk)
+        m = self.json("machine", "create", disk, "--name", self.name("build"), "--memory", "256M", "--net", "eth0=" + self.network(),
+                      "--command", "sh", "--command", "-c", "--command", "sleep 3600 & wait", "--wait")["id"]
         self.machines.append(m)
-        for to, text in files.items():
-            self.sh(m, f"mkdir -p $(dirname {to}); cat >{to}", stdin=text)
-        self.sh(m, app["build"] + " && sync", timeout=400)
-        done = self.json("disk", "copy", work, "--name", self.name("built"))["id"]
+        for to, data in files.items():
+            self.sh(m, f"mkdir -p $(dirname {to}) && base64 -d >{to} && chmod 755 {to}", stdin=base64.b64encode(data).decode())
+            got = self.sh(m, f"sha256sum {to}; sync").split()[0]
+            if got != hashlib.sha256(data).hexdigest():
+                raise CouldNotTest(f"{to} did not arrive whole in the machine")
+        done = self.json("disk", "copy", disk, "--name", self.name("built"))["id"]
         self.disks.append(done)
         self.vx("disk", "wait", done)
         self.vx("disk", "update", done, "--name", name)

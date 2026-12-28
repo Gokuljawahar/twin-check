@@ -1,11 +1,10 @@
 {
   "name": "rust-small",
   "what": "Rust SmallRng (rand 0.8), in a tiny server of ours",
-  "image": "docker.io/library/rust:1.83-alpine",
+  "image": "docker.io/library/alpine:3.22",
   "files": {
-    "/srv/main.rs": "src/server.rs"
+    "/srv/server": "bin/rust-small"
   },
-  "build": "apk add --no-cache musl-dev >/dev/null && cd /srv && mkdir -p src && mv main.rs src/ && printf '[package]\\nname=\"server\"\\nversion=\"0.1.0\"\\nedition=\"2021\"\\n[dependencies]\\nrand={version=\"0.8.5\",features=[\"small_rng\"]}\\n' >Cargo.toml && cargo build --release && cp target/release/server /srv/server",
   "command": "/srv/server",
   "ready": "wget -qO- http://127.0.0.1:3000/sum",
   "emit": "i=0; while [ $i -lt {n} ]; do wget -qO- http://127.0.0.1:3000/; i=$((i+1)); done",
