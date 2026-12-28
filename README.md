@@ -101,7 +101,7 @@ used 66 to 68 of them.
 
 ## What is new, and what is not
 
-**Not new:** the problem, and comparing clones to find it.
+**Not new:** the problem, comparing clones and fresh machines to find it, and repairing it.
 
 - The kernel's own generator is already handled. Linux reseeds it when a machine is cloned, through
   [VMGENID](https://github.com/torvalds/linux/blob/master/drivers/virt/vmgenid.c). That does not reach random state kept
@@ -118,10 +118,23 @@ used 66 to 68 of them.
   [caches random data](https://nodejs.org/api/crypto.html#cryptorandomuuidoptions) for up to 128 UUIDs, and
   [google/adk-js#1144](https://github.com/google/adk-js/issues/1144) reports repeats across restored machines.
 
-**New here, as far as I found:** locating the responsible memory in an unmodified app by experiment, using throwaway
-forks, without its source or debug symbols; and checking the clones against fresh boots, so a constant is not mistaken
-for a repeat. I also found no earlier report about Redis `ACL GENPASS` in Redis's issue tracker. That search was a few
-terms, not exhaustive.
+**Two other entries in this hackathon solve the same problem, and published before this one:**
+
+- **[forkaudit](https://github.com/agadape/virtax-hackathon)** finds and repairs known generators in running programs, as a
+  virtax guest service. Every clone is repaired before the app runs. It covers far more than this does: OpenSSL, Node,
+  Python, Java, Rust's `rand`, Redis, PostgreSQL, SQLite and others, tested on 21 programs. If your app is on its list, use
+  it. By its own README (28 Dec 2026) it does not repair Go's `math/rand`, C++'s `<random>`, Rust's `SmallRng`, Ruby, PHP or
+  Bun.
+- **[Selfsame](https://github.com/Paulos-ui/selfsame)** finds values that a clone repeats, compares them with a separate
+  machine, and repairs by restarting or reloading the program.
+
+Both had already shown that Redis's `ACL GENPASS` repeats across clones, and forkaudit already repairs it, and SQLite's
+`randomblob()`, without a restart. An earlier version of this README missed both projects and claimed too much.
+
+**What is different here:** how the memory is found. forkaudit recognises each generator by facts about it that its author
+wrote down. Twin Check knows no generators. It finds the memory by experiment, changing blocks in throwaway forks until the
+values change. I found no other tool that does that, but the search was not exhaustive. The price is time: about half a
+minute for Redis, and up to 10 minutes for CouchDB.
 
 Everything in this repository was made during the hackathon, with the help of an AI assistant (Claude).
 
