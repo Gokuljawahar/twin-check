@@ -1,0 +1,9 @@
+{
+  "name": "sqlite",
+  "what": "SQLite hex(randomblob(16)), the documented way to make globally unique IDs (second blind test)",
+  "image": "docker.io/keinos/sqlite3:3.55.0",
+  "command": "mkfifo /tmp/q; exec 3<>/tmp/q; sqlite3 /tmp/app.db </tmp/q",
+  "ready": "[ -p /tmp/q ] && rm -f /tmp/a && printf \".once /tmp/a\\nselect 1;\\n\" >/tmp/q && sleep 0.3 && grep -q 1 /tmp/a",
+  "setup": "printf \"create table t(id text, n int); insert into t select hex(randomblob(16)), value from generate_series(1,2000);\\n\" >/tmp/q",
+  "emit": "i=0; while [ $i -lt {n} ]; do rm -f /tmp/r /tmp/d; printf \".once /tmp/r\\nselect hex(randomblob(16));\\n.once /tmp/d\\nselect 1;\\n\" >/tmp/q; k=0; until [ -s /tmp/d ] || [ $k -gt 60 ]; do sleep 0.02; k=$((k+1)); done; cat /tmp/r; i=$((i+1)); done"
+}

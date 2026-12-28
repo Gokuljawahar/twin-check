@@ -135,3 +135,25 @@ that this memory is the only source of them. In both runs, 42 MB of large region
 68 forks, median 34.2 s (was 32.8 s), and 0 of 20 values shared after the fix. Python `random` still works
 ([report](results/python-final)): 6,555 of 6,627 blocks settled, 72 could not be tested. The cost is time: Python has four
 times as many candidate blocks as before, and took 287 s instead of 145 s.
+
+## Second blind test, declared before the first run
+
+Tag `blind-test-2-freeze` (sha256). The rules are the ones above, unchanged. This time the code that makes the changes in
+each fork, and the app description, are frozen too:
+
+- `twincheck/scan.py` `e1475d85362d16384c584fe3cf37c2d0143c500088b2b1dbc60680f1ec8b4c94`
+- `twincheck/bisect.py` `435c4f867cdf5adc5c3273b3b77a9783f6f06728198eeda55748305f6e4824d9`
+- `twincheck/compare.py` `fd1021cf41b077fe4dae2f1b705382678c68c0af851349040a635cb6290299e8`
+- `twincheck/run.py` `0eff6d7d89edbc363b6b9f82d0480495590715824c88398eab8689b157046fe1`
+- `apps/sqlite.json` `7a5b0769c1622b2d9b74749ca13172488d4a6bcee784fb35bdd6753f54ccb13e`
+
+**SQLite** 3.55.0, `hex(randomblob(16))`, from the published image `keinos/sqlite3`, unmodified. SQLite's
+[user documentation](https://www.sqlite.org/lang_corefunc.html#randomblob) suggests it for making globally unique IDs. One
+`sqlite3` process stays open and reads its queries from a pipe.
+
+- **What was known beforehand.** Its source was not read for this. But the AI assistant that wrote the code knows in
+  general that SQLite keeps a random generator of its own, and expects the clones to repeat. So the check is no surprise.
+  What is blind is whether the bisect finds the memory.
+- It is a small program, so this is likely an easier test than CouchDB.
+- Before the tag it was only started and asked for 3 values (`twin-check start`). No clones were compared.
+- It is run once, and the result is reported whatever it is.
