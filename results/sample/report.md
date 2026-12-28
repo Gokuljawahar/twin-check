@@ -12,12 +12,12 @@ First value from each machine:
 
 | Machine | First value |
 |---|---|
-| Clone 1 | `8aafe976f39fb872010ce80f02b8f7af` |
-| Clone 2 | `982a0f7fd5e327a418c6bbcf71e3f1cc` |
-| Fresh boot 1 | `11f85b248f24c52695279a4c2090bc48` |
-| Fresh boot 2 | `7ccb74fdc8e3f300443a5545df7fc2bc` |
+| Clone 1 | `6b63a790ed19b944c98e7b199a638693` |
+| Clone 2 | `26cd04026553be5619bd38d2662a1a74` |
+| Fresh boot 1 | `5380d04d6059066e145a8382a0838247` |
+| Fresh boot 2 | `7ba5dfd38a2353cd5ba04ea8583144bb` |
 
-Took 22 s. Lowest free host memory: 2.42 GB.
+Took 14 s. Lowest free host memory: 2.97 GB.
 
 ## python-random
 
@@ -31,12 +31,12 @@ First value from each machine:
 
 | Machine | First value |
 |---|---|
-| Clone 1 | `065844dbadc8e572f0fa3f5c4b58a477` |
-| Clone 2 | `065844dbadc8e572f0fa3f5c4b58a477` |
-| Fresh boot 1 | `ee78fe261cba6eda00dfd672aa07344e` |
-| Fresh boot 2 | `c112a0a41dc7ed4e1f01c0c4a23ce03d` |
+| Clone 1 | `69e237040a41aaee9d73bcf19e981823` |
+| Clone 2 | `69e237040a41aaee9d73bcf19e981823` |
+| Fresh boot 1 | `d3bb873120ca44b72caea2ca273b18b4` |
+| Fresh boot 2 | `e37a79f970b14b1b55fbc2a2e94cdb20` |
 
-Took 18 s. Lowest free host memory: 2.42 GB.
+Took 15 s. Lowest free host memory: 2.89 GB.
 
 ## redis
 
@@ -50,30 +50,30 @@ First value from each machine:
 
 | Machine | First value |
 |---|---|
-| Clone 1 | `d8b7fddd4803ae7d00c1e9ec06d5113e1a176acfb08d2e7b05ada3647e729492` |
-| Clone 2 | `d8b7fddd4803ae7d00c1e9ec06d5113e1a176acfb08d2e7b05ada3647e729492` |
-| Fresh boot 1 | `dcaa7bf4b57344d30fb7e7510de340ae6ccd5056682be8a1009d66e5e1c9b878` |
-| Fresh boot 2 | `34ecac330d5db145bf8c5cc5c0678633454617b1338e97391d3d5f95bdd8af8e` |
+| Clone 1 | `7215ae18e6d946918ff27bd8d737bffb5e9c1349aad06aeb7c320b73b9cd7b9a` |
+| Clone 2 | `7215ae18e6d946918ff27bd8d737bffb5e9c1349aad06aeb7c320b73b9cd7b9a` |
+| Fresh boot 1 | `37c2d8e173d3a289ec3bbfa009b6033233f947093fe04873a92fb89e9e71abaf` |
+| Fresh boot 2 | `80bded2767b8a13dd2ea62ad6ed16e8c8486a5aaa0290c12f4207cdc3a83067b` |
 
-Also the same in both clones, made before the capture: `run_id:3747b13bcef45d578d2d04920aa84a2b2b53bc7c`
+Also the same in both clones, made before the capture: `run_id:c2561d08029580e98de82cfcedc7e7ca9d363816`
 
 ### Where it comes from
 
-**The bisect worked.** Read 24.6 MB of the app's writable memory (0 MB skipped as too large), 529 candidate blocks, 69 throwaway forks, 34.9 s.
+**The bisect worked.** Read 24.6 MB of the app's writable memory (0 MB skipped as too large), 675 candidate blocks, 72 throwaway forks, 30.8 s.
 
 - Process `redis-server *:6379` (pid 2), `/usr/local/bin/redis-server` + `0x3a1f40`: 5 blocks within 96 bytes (1 counter-like, 4 random-looking), part of a run of 96 bytes
 
 Changing only these blocks changes the values.
-Of 529 candidate blocks, 524 were settled by experiment, 5 could not be tested, and 0 were not reached.
+Of 675 candidate blocks, 670 were settled by experiment, 5 could not be tested, and 0 were not reached.
 Outside the group, no settled block changes the values.
 
 **Could not test** (changing them stops the app, so they are not ruled out):
 
-- `anonymous + 0x441930 (pid 2)`
 - `anonymous + 0x408320 (pid 2)`
-- `anonymous + 0x60f890 (pid 2)`
 - `/usr/local/bin/redis-server + 0x39dee0 (pid 2)`
-- `anonymous + 0x6d4a0 (pid 2)`
+- `anonymous + 0x4418e0 (pid 2)`
+- `anonymous + 0x60f890 (pid 2)`
+- `anonymous + 0x864a0 (pid 2)`
 
 ### After the demonstration fix
 
@@ -85,13 +85,13 @@ Outside the group, no settled block changes the values.
 - keys and values unchanged: yes
 - writes and reads work: yes
 - saved file loads in a second Redis with the same data: yes
-- Still the same in both clones: `run_id:3747b13bcef45d578d2d04920aa84a2b2b53bc7c`
-- First value, clone 1: `bd8133498937a924679f2dcf3614bdeaeade0e90096ef1633b879925837987ca`
-- First value, clone 2: `a5ec568c1bc10cd6a3eef17d7936951cd4233cafe820906f60fd2366ee7ec4ed`
+- Still the same in both clones: `run_id:c2561d08029580e98de82cfcedc7e7ca9d363816`
+- First value, clone 1: `1486ced099b87effb10c80f2a49288913eb3172a52305eee1370e530328a243d`
+- First value, clone 2: `718f772be0c1f4bc8799d2c3888a361124d076a767a5fb988b7ccf49f004ca69`
 
 This is a demonstration, not a production patch.
 
-Took 57 s. Lowest free host memory: 2.45 GB.
+Took 51 s. Lowest free host memory: 2.86 GB.
 
 ## node-uuid
 
@@ -105,9 +105,9 @@ First value from each machine:
 
 | Machine | First value |
 |---|---|
-| Clone 1 | `eee1ea7a-9c5b-4f1f-a0fb-8f8656541f17` |
-| Clone 2 | `eee1ea7a-9c5b-4f1f-a0fb-8f8656541f17` |
-| Fresh boot 1 | `ef784957-5945-481a-b8e9-11141434a231` |
-| Fresh boot 2 | `aabf3631-95bb-44ee-8fa1-806f0a9ddbef` |
+| Clone 1 | `6c37cd23-c3a9-4d03-a6f8-f8f68894309e` |
+| Clone 2 | `6c37cd23-c3a9-4d03-a6f8-f8f68894309e` |
+| Fresh boot 1 | `799a4a41-f055-40b9-879b-ad3a4e1be1e8` |
+| Fresh boot 2 | `be64a5b5-d543-40c4-a7f6-93f406b86030` |
 
-Took 16 s. Lowest free host memory: 2.20 GB.
+Took 14 s. Lowest free host memory: 2.54 GB.

@@ -35,7 +35,7 @@ Rules and full record: [NOTES.md](NOTES.md). Raw reports: [Redis](results/redis-
 - **The memory found may not be the only source.** In CouchDB it decides only the last part of each ID. The start is
   stored elsewhere, and stays the same in every clone.
 - **A pass means "no repeats found in the values tested".** It never means "safe".
-- **Some memory cannot be tested.** In each Redis run, 3 to 4 of about 680 blocks stopped Redis when changed. They are
+- **Some memory cannot be tested.** In each Redis run, 3 to 5 of about 680 blocks stopped Redis when changed. They are
   listed as "could not test", not ruled out. Memory regions that are too large are skipped, and the report says how much.
 - **Known miss:** a token that mixes repeated random state with the time looks different in every clone, so it passes.
 - **This is not a claim of a vulnerability.** These apps are unsafe *when a running machine is cloned*, which they do not
