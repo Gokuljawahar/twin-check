@@ -1,6 +1,7 @@
 """The whole check for one app: capture, compare, bisect, fix, compare again."""
 import json
 import os
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -25,7 +26,7 @@ def load(name):
 
 class Run:
     def __init__(self, cluster, app, say=print):
-        self.c, self.app, self.say, self.t0 = cluster, app, say, time.time()
+        self.c, self.app, self.say, self.t0, self.lock = cluster, app, say, time.time(), threading.Lock()
         self.out = {"app": app["name"], "what": app["what"], "image": app["image"], "timings": {}}
 
     def step(self, text):
@@ -111,7 +112,18 @@ class Run:
         if self.verbose:
             at = f"{blocks[0][1]:x}-{blocks[-1][1]:x}" if blocks else "no change"
             self.step(f"    trial: {len(blocks)} blocks {at}: {got}, {time.time() - t:.2f} s")
+        self.progress()
         return got
+
+    def progress(self):
+        """Kept on disk after every trial, so a run that is stopped still says how far it got."""
+        s = self.search
+        so_far = {"app": self.app["name"], "candidates": s.total, "settled": s.checked, "could_not_test": len(s.left_out),
+                  "trials": s.trials, "seconds": round(time.time() - self.t0, 1), "groups": [[self.place(b) for b in g] for g in list(s.groups)]}
+        self.out["progress"] = so_far
+        os.makedirs("runs", exist_ok=True)
+        with self.lock, open(os.path.join("runs", f"progress-{self.app['name']}.json"), "w", encoding="utf-8") as f:
+            json.dump(so_far, f, indent=1)
 
     def locate(self):
         t, c = time.time(), self.c
@@ -125,7 +137,7 @@ class Run:
         self.step(f"read {self.memory.size / 1e6:.1f} MB of writable memory in {len(self.procs)} process(es): "
                   f"{sum(map(len, self.runs))} candidate blocks in {len(self.runs)} runs")
         self.reference = self.usual = None
-        s = Search(self.traced, self.runs)
+        s = self.search = Search(self.traced, self.runs)
         res = {"memory_read": self.memory.size, "memory_skipped": self.memory.skipped, "candidates": s.total,
                "processes": {str(p): v["command"] for p, v in self.procs.items()}}
         try:
@@ -139,13 +151,18 @@ class Run:
                                       "kinds": ["random-looking" if b[2] == "random" else "counter-like" for b in g]})
         except NotFound as e:
             self.groups, res["found"], res["why"] = [], False, str(e)
-        res.update(forks=s.trials, left_out=len(s.left_out), checked=s.checked, unchecked=s.total - s.checked - len(s.left_out), seconds=time.time() - t)
+        res.update(forks=s.trials, left_out=len(s.left_out), could_not_test=[self.place(b) for b in s.left_out], checked=s.checked, unchecked=s.total - s.checked - len(s.left_out), seconds=time.time() - t)
+        res["result"] = ("failed" if not res["found"] else "worked" if s.checked >= 0.9 * s.total else "partly worked")
         self.out["bisect"] = res
         self.step(f"bisect: {'found' if res['found'] else 'NOT found, ' + res['why']} after {s.trials} throwaway forks, {res['seconds']:.1f} s")
         for g in res.get("groups", []):
             self.step(f"  process '{g['process']}' (pid {g['pid']}), {g['where']} + {g['offset']}: {g['blocks']} blocks in {g['bytes']} bytes, part of a run of {g['run_bytes']}")
-        self.step(f"  checked {res['checked']} of {res['candidates']} blocks; {res['left_out']} stop the app when changed; {res['unchecked']} not reached")
+        self.step(f"  checked {res['checked']} of {res['candidates']} blocks; {res['left_out']} could not be tested, because changing them stops the app; {res['unchecked']} not reached")
         return res["found"]
+
+    def place(self, block):
+        _, _, _, label, base = self.memory.region(*block[:2])
+        return f"{label} + {block[1] - base:#x} (pid {block[0]})"
 
     def fix(self):
         """A demonstration, not a production patch: new random bytes in the whole run around each found group, before the app runs again."""

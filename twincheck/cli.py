@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import statistics
+import subprocess
 import signal
 import sys
 import time
@@ -18,9 +19,15 @@ def one(args, name, **kw):
     guard = cluster = None
     try:
         app = load(name)
+        if args.release_cache:
+            subprocess.run(["sudo", "-n", "sh", "-c", "sync; echo 1 > /proc/sys/vm/drop_caches"], check=False)
+            time.sleep(4)
         guard = MemoryGuard(args.min_free)
         cluster = Cluster(guard)
-        return Run(cluster, app).all(verbose=args.verbose, **kw)
+        out = Run(cluster, app).all(verbose=args.verbose, **kw)
+        out["lowest_free_gb"] = round(guard.lowest, 3)
+        print(f"  lowest free host memory in this run: {guard.lowest:.3f} GB")
+        return out
     except Exception as e:  # a bug of ours is "could not test" too, never a verdict
         if not isinstance(e, CouldNotTest):
             traceback.print_exc()
@@ -64,6 +71,25 @@ def check(args):
     return r["code"]
 
 
+def start(args):
+    """Only that the app starts in its memory and gives values. Nothing is captured, cloned or compared."""
+    guard = cluster = None
+    try:
+        app = load(args.app)
+        guard = MemoryGuard(args.min_free)
+        cluster = Cluster(guard)
+        m = cluster.boot(app)
+        got = Run(cluster, app).emit(m, 3)
+        print("values:", *got)
+        print(cluster.sh(m, "grep -E 'MemTotal|MemAvailable' /proc/meminfo").strip())
+        return PASS if len(got) == 3 else UNTESTED
+    finally:
+        if cluster:
+            cluster.cleanup()
+        if guard:
+            guard.close()
+
+
 def repeat(args):
     r = [one(args, args.app) for _ in range(args.runs)]
     save("repeat-" + r[0]["app"], r)
@@ -82,6 +108,7 @@ def main():
                                 "and the memory behind them. Exit codes: 0 pass, 1 fail, 2 could not test.")
     p.add_argument("--min-free", type=float, default=1.05, help="stop when the host has less free memory than this, in GB")
     p.add_argument("--verbose", action="store_true", help="show every trial of the bisect")
+    p.add_argument("--release-cache", action="store_true", help="drop the file cache before each app, with sudo (for WSL)")
     s = p.add_subparsers(dest="what", required=True)
     d = s.add_parser("demo", help="everything: a known pass, a known fail, and Redis found, fixed and checked again")
     d.add_argument("--quick", action="store_true", help="leave out Node")
@@ -92,11 +119,13 @@ def main():
     r = s.add_parser("repeat", help="the whole check several times, each from a fresh boot and capture")
     r.add_argument("app")
     r.add_argument("--runs", type=int, default=5)
+    b = s.add_parser("start", help="only see that an app starts and gives values; nothing is compared")
+    b.add_argument("app")
     s.add_parser("clean", help="remove the machines and points of runs that were killed")
     args = p.parse_args()
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(UNTESTED))
     try:
-        return {"demo": demo, "check": check, "repeat": repeat, "clean": clean}[args.what](args)
+        return {"demo": demo, "check": check, "repeat": repeat, "start": start, "clean": clean}[args.what](args)
     except Exception:
         traceback.print_exc()
         print(WORDS[UNTESTED])

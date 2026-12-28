@@ -31,7 +31,7 @@ class Verdict(unittest.TestCase):
 
 
 class Bisect(unittest.TestCase):
-    def search(self, matter, breaks=(), n=5000, run=10, most=160):
+    def search(self, matter, breaks=(), n=5000, run=10, most=900):
         blocks = [(7, 0x1000 + 16 * i, "random") for i in range(n)]
         matter, breaks = {blocks[i] for i in matter}, {blocks[i] for i in breaks}
 
@@ -59,6 +59,10 @@ class Bisect(unittest.TestCase):
         got, s = self.search([3], breaks=range(500, 5000, 20), most=60)
         self.assertEqual(got, [[3]])
         self.assertLess(s.checked + len(s.left_out), 5000)
+
+    def test_many_breakers_can_all_be_settled(self):
+        got, s = self.search([3], breaks=range(500, 1500, 12), n=1500, run=1)
+        self.assertEqual((got, len(s.left_out), s.checked), ([[3]], 84, 1416))
 
     def test_nothing(self):
         with self.assertRaises(NotFound):

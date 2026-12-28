@@ -18,7 +18,7 @@ class MemoryGuard:
     """Raises CouldNotTest from the next vx call once the host is short of memory."""
 
     def __init__(self, min_free_gb):
-        self.min, self.low, self.stop = min_free_gb, None, threading.Event()
+        self.min, self.low, self.lowest, self.stop = min_free_gb, None, 1e9, threading.Event()
         self.proc = None
         if os.path.exists(POWERSHELL):  # WSL: the memory that runs out first is Windows'
             loop = ("while($true){(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory;"
@@ -38,6 +38,7 @@ class MemoryGuard:
             return next(int(l.split()[1]) for l in f if l.startswith("MemAvailable")) / 1048576
 
     def see(self, gb):
+        self.lowest = min(self.lowest, gb)
         if gb < self.min and self.low is None:
             self.low = gb
 
@@ -52,7 +53,7 @@ class MemoryGuard:
 
     def check(self):
         if self.low is not None:
-            raise CouldNotTest(f"only {self.low:.2f} GB of host memory free, under the limit of {self.min} GB")
+            raise CouldNotTest(f"only {self.low:.3f} GB of host memory free, under the limit of {self.min} GB")
 
     def close(self):
         self.stop.set()
@@ -67,7 +68,7 @@ class Cluster:
             raise CouldNotTest("vx is not on PATH; set VX to its path")
         self.guard, self.machines, self.points, self.disks, self.n = guard, [], [], [], 0
         self.net, self.later = None, ThreadPoolExecutor(2)
-        self.leaving = []
+        self.leaving, self.lock = [], threading.Lock()
 
     def vx(self, *args, ok=True, timeout=120, stdin=None, guarded=True):
         if guarded and self.guard:
@@ -167,10 +168,12 @@ class Cluster:
 
     def remove_soon(self, m):
         """Removes it in the background, never with more than two machines waiting to go."""
-        self.leaving = [f for f in self.leaving if not f.done()]
-        while len(self.leaving) >= 2:
-            self.leaving.pop(0).result()
-        self.leaving.append(self.later.submit(self.remove, m))
+        with self.lock:
+            self.leaving = [f for f in self.leaving if not f.done()]
+            wait = [self.leaving.pop(0) for _ in range(len(self.leaving) - 1)]
+            self.leaving.append(self.later.submit(self.remove, m))
+        for f in wait:
+            f.result()
 
     def clean_all(self):
         """Machines and points of runs that were killed. Images and the network stay."""

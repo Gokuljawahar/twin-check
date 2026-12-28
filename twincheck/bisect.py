@@ -5,11 +5,15 @@ trial(blocks) -> "same" | "diverged" | "broke"
 
 Blocks are tuples that start with (pid, address). They come as runs: lists of neighbouring blocks, the likeliest first.
 Batches of runs are tried together, and split only when something happens:
-  same      none of them matters, and all of them are checked off
+  same      none of them matters, and all of them are settled
   diverged  split until one run is left, then both of its ends are trimmed: that is a group
-  broke     split until the block that stops the app is alone, and leave that one out
+  broke     split until the block that stops the app is alone: that one could not be tested
 So the same trials that find the group also check that everything outside it does not matter.
+Batches grow while nothing happens and shrink when the app stops, because where many blocks stop the app a large
+batch almost always holds one of them and says nothing. A few batches are tried at once, each in its own fork.
 """
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 
 
 class NotFound(Exception):
@@ -17,8 +21,8 @@ class NotFound(Exception):
 
 
 class Search:
-    def __init__(self, trial, runs, most_trials=160, most_once_found=90):
-        self.run, self.runs, self.most, self.enough = trial, [list(r) for r in runs], most_trials, most_once_found
+    def __init__(self, trial, runs, most_trials=900, at_once=2):
+        self.run, self.runs, self.most, self.at_once = trial, [list(r) for r in runs], most_trials, at_once
         self.trials, self.checked, self.left_out, self.groups = 0, 0, [], []
 
     @property
@@ -40,39 +44,43 @@ class Search:
         run = run[first(run):]
         return run[:len(run) - first(run[::-1])]
 
-    def solve(self, runs):
-        """False once out of trials."""
-        if not runs:
-            return True
-        if self.trials >= (self.enough if self.groups else self.most):
-            return False
-        flat = [b for r in runs for b in r]
-        got = self.once(flat)
-        if got == "same":
-            self.checked += len(flat)
-            return True
+    def split(self, runs):
         if len(runs) > 1:
-            half = len(runs) // 2
-            parts = runs[:half], runs[half:]
-        elif got == "diverged":
-            group = self.trim(flat)
-            self.groups.append(group)
-            self.checked += len(flat)
-            return True
-        elif len(flat) == 1:
-            self.left_out += flat
-            return True
-        else:
-            half = len(flat) // 2
-            parts = [flat[:half]], [flat[half:]]
-        return all([self.solve(p) for p in parts])
+            return [runs[:len(runs) // 2], runs[len(runs) // 2:]]
+        return [[runs[0][:len(runs[0]) // 2]], [runs[0][len(runs[0]) // 2:]]]
+
+    def settle(self):
+        """Goes through every run, in order, until all are settled or the trials run out."""
+        todo, at, size = deque(), 0, 1
+        with ThreadPoolExecutor(self.at_once) as pool:
+            while self.trials < self.most:
+                batch = []
+                while len(batch) < self.at_once and (todo or at < len(self.runs)):
+                    if todo:
+                        batch.append(todo.popleft())
+                    else:
+                        batch.append(self.runs[at:at + size])
+                        at += size
+                if not batch:
+                    return
+                for runs, got in zip(batch, list(pool.map(lambda b: self.once([x for r in b for x in r]), batch))):
+                    n = sum(map(len, runs))
+                    if got == "same":
+                        self.checked += n
+                        size = min(size * 2, 256) if len(runs) >= size else size
+                    elif got == "diverged" and len(runs) == 1:
+                        self.groups.append(self.trim(runs[0]))
+                        self.checked += n
+                    elif n == 1:
+                        self.left_out += runs[0]
+                    else:
+                        todo.extendleft(reversed(self.split(runs)))
+                        size = max(1, len(runs) // 2) if got == "broke" else size
 
     def find(self):
         if any(self.once([]) != "same" for _ in range(2)):
             raise NotFound("two untouched forks gave different values, so there is nothing to compare with")
-        i, size = 0, 1
-        while i < len(self.runs) and self.solve(self.runs[i:i + size]):
-            i, size = i + size, size * 2
+        self.settle()
         if not self.groups:
             raise NotFound("no change to the candidate blocks changed the values" if self.checked + len(self.left_out) >= self.total
                            else "gave up: too many trials")

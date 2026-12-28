@@ -6,6 +6,41 @@ Working notes, in order. Built during the virtax holiday hackathon.
   process 1 from its own PID namespace. The app is therefore started by a one-line shell, so it is not process 1.
 - 28 Dec 2026: `vx machine stop` returns before the machine has stopped. Removing it is retried until it works.
 - 28 Dec 2026: the bisect was tuned on Redis and Python `random` only.
+- 28 Dec 2026: on Python the first version settled only 195 of 1,596 blocks. Python has many scattered blocks that stop
+  it when changed, and batches that kept doubling almost always held one, so they said nothing. General fix: batches
+  shrink when the app stops, and two forks run at once. Now 1,528 of 1,580 settled, 52 could not be tested, 0 not
+  reached, in 145 s, with the same state found. A first try with three forks at once was stopped by the memory limit.
+
+## Rules for the results
+
+Written before the blind test, for every app, at the settings in the code: 2 clones, 2 fresh boots, 20 values each,
+2 forks at once, at most 900 trials.
+
+**The check (do clones repeat values?)**
+
+- **Fail:** some value of at least 64 bits is the same in both clones, no value repeats on one machine, and none is
+  shared between the fresh boots.
+- **Pass:** the same, but no value is shared. It means "no repeats found in the values tested", never "safe".
+- **Could not test:** anything else, such as short values, values that repeat on one machine or across fresh boots, an
+  app that does not start, too little memory, or an error of ours.
+
+**The bisect (which memory is behind it?)** It runs only after a fail.
+
+- **Worked:** it names a group of blocks and the process that holds them, changing only that group gives new values,
+  and no settled block outside it does. At least 90% of the candidate blocks must be settled.
+- **Partly worked:** as above, but fewer than 90% settled. It is reported as partly worked, not as worked.
+- **Failed:** the check failed the app, but the bisect found no group, or could not confirm it, or ran out of trials.
+- **Nothing to bisect:** the check passed. This says nothing in favour of the bisect, and is not counted as a success.
+- **Could not test:** the check could not be done, or memory or an error of ours stopped the bisect.
+
+A block that stops the app when changed is "could not test". It is listed, and never called ruled out.
+
+**The fix** is a demonstration and is not part of the blind result. Whether it works is reported separately.
+
+**Reruns.** Each app is run once and that result is kept. If memory stops a run, it is recorded as "could not test" and
+may be run again with the same frozen files, which is said here. If the frozen files change, later runs are not blind.
+
+If the bisect works on neither app, the project is called a Redis demonstration.
 
 ## Blind test, declared before the first run
 
