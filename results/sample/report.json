@@ -1,0 +1,905 @@
+[
+ {
+  "app": "python-secrets",
+  "what": "Known pass: Python secrets, which asks the kernel each time",
+  "image": "docker.io/library/python:3.12-alpine",
+  "timings": {
+   "capture": 0.41532421112060547,
+   "two forks at once": 0.22992396354675293
+  },
+  "before": {
+   "code": 0,
+   "verdict": "PASS: no repeats found in the values tested",
+   "why": "0 of 20 values shared between clones",
+   "clones": [
+    [
+     "8aafe976f39fb872010ce80f02b8f7af",
+     "c559c2dc5706d028851286bf109a70c2",
+     "dd1cb07868c2710be1a05a953affdc99",
+     "8ca291b99e2f9c276bea2675eb7c969b",
+     "0a88f27ecc24f483b096de638735d835",
+     "8276e062f72566e1231588744f934e30",
+     "b7582656725072a2635d27c9960ff67c",
+     "566e74470a69f534bc1bf7b19006c0fb",
+     "aea956b532ba2e709ed99d3380a91860",
+     "597b06b31f8775dac9800463039775a5",
+     "56582c5baad88c0a3774c24293c3e71d",
+     "2141eb48e27848dd4d2899767f4eac38",
+     "27c8aa6b67adc31ad622a5106aceb81a",
+     "b08f0428f61b652218b386db7c3c7223",
+     "283ce2293245c452a905ab47f197f0e5",
+     "ef68b34e753837ef1dcb4826f3bd4445",
+     "8d931c369bc8894d254b8b6c3f5eeb12",
+     "96d9b829f6dc03d082c521e04cad3458",
+     "6aa1051d18e1895bbcfc9d5b1d3726a0",
+     "10a6d28931fec6e0138d606ee39223b0"
+    ],
+    [
+     "982a0f7fd5e327a418c6bbcf71e3f1cc",
+     "dc55cfcb96375b982f471a47d861be3d",
+     "03201b6fa9c887b81e8e742d88a8c0d1",
+     "a107d0ad768e170861379e6267cbe072",
+     "ff525e306aabd09fb1af4312deddf91e",
+     "15d697f6d74185a1566e4f76f9a37547",
+     "684b2079969f830811b9b5e0ce365189",
+     "5ccac39dbd99caa93e61d308b10a9ec0",
+     "d91038a5d0ed33e54e232446277b939a",
+     "1b949ccdf3ef8d39fcef6b92e05ebddf",
+     "dc7999c7cebedc9f53d9b5fcd4c44116",
+     "8f8985ab97c2af1499ab81f2b6e3bc70",
+     "38a4f3ef19be9d23ea827884323597a8",
+     "4fcbe165e8ebd770bad806c287569f06",
+     "0d9cf5cd91904230a806888fb7167ee8",
+     "206231c7887944f671dda36d1d59afeb",
+     "292594c804984f41cc9ca0f34b6c44fe",
+     "4a130eed94b81c9060387e2c2ee68f01",
+     "dc4244d76abfd1a6407f8f9af9e39a47",
+     "bfa98c62c454633124194c14af3bcc4a"
+    ]
+   ],
+   "fresh": [
+    [
+     "11f85b248f24c52695279a4c2090bc48",
+     "33abe9720792ae563d3ca6fa14bd091a",
+     "ade167930a409d7ceefdac66421482bc",
+     "afd6bc1c5ecfa0926a881ce02443ecb1",
+     "ae7ee064ffdfae16a349cb962e508fba",
+     "70a4ce45357aa685773883fdbb438e62",
+     "dfc8e9cf8f849280614473fe92f4c128",
+     "0410d7f23ed8669f0c564b993ce2e32c",
+     "e69803400e63f4ab7b4b52166d910a2d",
+     "43dde67aa4b1cac13f266ef35855a46b",
+     "4f1569f39ff43bb2976201b4daa3d26e",
+     "39b13f152b21622fc9ba4be411d98581",
+     "078f533b801027c49f3cc02a7c14ba8c",
+     "c76399d5f104ad616ccc84f9b9143b0b",
+     "a4b470444080f2cdeee9c36744222cde",
+     "d6e72594fddf60941d2737630bed1ba9",
+     "974775359503b14de03387bb7611afb5",
+     "c447c50d7111cae48980ef6229e339ca",
+     "305a34da191410fb5308f74a9164ce47",
+     "f7ef934714d9a1b58b2709c5ac19941f"
+    ],
+    [
+     "7ccb74fdc8e3f300443a5545df7fc2bc",
+     "2979fd71079c758c6b90c84c313553e6",
+     "1eaf67f478d11aa475b53b9ee121a404",
+     "31580fe860949c241d3e575d47450bf2",
+     "adc723ba7a4d44c62df4e70b9f97460d",
+     "3296e3cbbad5bd503d3b2efbfe5acf68",
+     "c855e8fabe7b3a0efb4740b42b532e5b",
+     "c746be3d94ca060155a734583de468d0",
+     "64867e1b496a76e4210095e7dd8115f7",
+     "510ba002b7df292a3fe29fe827067c6e",
+     "1bff0de2a65a7d749e18eb19df89973e",
+     "8992bd3fdb0e234bfe262f49c40a5d8f",
+     "fab5ea3b23367a68b25e87baa23e55f8",
+     "310f6f6c5a5a5e31779710f785c6d1cb",
+     "753fae94941328354348c9abcdf074d5",
+     "139e733ddbf79551d4626a719fb757e8",
+     "794b66de832d6e68dbc4e7e0dd52dd1a",
+     "1ea746832085494c7751f1308e38039f",
+     "da9ffacc72ece4abd25960a66778abfd",
+     "72af2a33e848e0738e9fababa0acf128"
+    ]
+   ]
+  },
+  "code": 0,
+  "seconds": 22.026867866516113,
+  "lowest_free_gb": 2.421
+ },
+ {
+  "app": "python-random",
+  "what": "Known fail: Python random, not meant for secrets",
+  "image": "docker.io/library/python:3.12-alpine",
+  "timings": {
+   "capture": 0.31897902488708496,
+   "two forks at once": 0.23682951927185059
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "065844dbadc8e572f0fa3f5c4b58a477",
+     "eea6f13387bef94feca4ce2d0e632df5",
+     "0b5dd7ea408404d7f2f56bcbfc5f39ec",
+     "dca4bd87297e1d3fde18c73bb85205fd",
+     "19ab7a2e0a897cd5411f4e9c6ffd38e9",
+     "9b7476e4c3a3807b2bb0c81962d306be",
+     "b55cf415dcbb046331ef38bb4862195f",
+     "2907c4eeaf84ace822e8abc95b020cd3",
+     "2b97c6d0ac1d27f1997a4a1a053b480d",
+     "4abefb4a9f68a67d7243a777bf575b9c",
+     "2db5fe74e14ab812a58b7b27b290b231",
+     "78f0487c63ed1e80f0f7adc9d9f09162",
+     "c3ca00a60f93dcb0a55ebad1bea4c4f3",
+     "29e40f590f1fd103b91eee06bfbc84b8",
+     "371da7ce0874ec1b12450ec1323f7dff",
+     "ef8adfe96743f3f4bc86cfddd697731a",
+     "100b7f1a6ed69cad9bd90fc780452fb1",
+     "8788e0432ae5ef5d1a5a2ae5c39c5567",
+     "40bf216f56fbef09e595185249fa7610",
+     "12a67b69528e415d069807fb2eeeceb6"
+    ],
+    [
+     "065844dbadc8e572f0fa3f5c4b58a477",
+     "eea6f13387bef94feca4ce2d0e632df5",
+     "0b5dd7ea408404d7f2f56bcbfc5f39ec",
+     "dca4bd87297e1d3fde18c73bb85205fd",
+     "19ab7a2e0a897cd5411f4e9c6ffd38e9",
+     "9b7476e4c3a3807b2bb0c81962d306be",
+     "b55cf415dcbb046331ef38bb4862195f",
+     "2907c4eeaf84ace822e8abc95b020cd3",
+     "2b97c6d0ac1d27f1997a4a1a053b480d",
+     "4abefb4a9f68a67d7243a777bf575b9c",
+     "2db5fe74e14ab812a58b7b27b290b231",
+     "78f0487c63ed1e80f0f7adc9d9f09162",
+     "c3ca00a60f93dcb0a55ebad1bea4c4f3",
+     "29e40f590f1fd103b91eee06bfbc84b8",
+     "371da7ce0874ec1b12450ec1323f7dff",
+     "ef8adfe96743f3f4bc86cfddd697731a",
+     "100b7f1a6ed69cad9bd90fc780452fb1",
+     "8788e0432ae5ef5d1a5a2ae5c39c5567",
+     "40bf216f56fbef09e595185249fa7610",
+     "12a67b69528e415d069807fb2eeeceb6"
+    ]
+   ],
+   "fresh": [
+    [
+     "ee78fe261cba6eda00dfd672aa07344e",
+     "fb82d3c5d6daf56efe453467a7cf562d",
+     "4f78a91410cf8f6149f7cfb18495c70b",
+     "d73c5c1cd48dcf40a0e2b030dd4223c1",
+     "df00cce17f7882fc525e589bd803a7e8",
+     "36e631758eb72f8655e8130dd8ea3207",
+     "aaafe337f4b4efc061e8f1004718fb47",
+     "e25dc0494192224f2b4d3c51894c7124",
+     "db0b3bf8118d5e6df8ec017582327dbe",
+     "3a5a673d8e9766489a304208e2726acc",
+     "b4f3d8519d3561f07dd2ed76ba85379b",
+     "8d0f925c59a881ffccccd091884c9263",
+     "8f88b56976e99d2198d0e7d0cbab57f6",
+     "ccbd4f54f9b57a8f65857a0f36e4b162",
+     "2d4b838d217826ef397b3d166f116843",
+     "5746cb56d7b4b98baf0b657d6582ef1d",
+     "c6783c4be1d4e977544edd416c3f4805",
+     "f2a4ae294f79c7ad7b5154c4bc5ef92b",
+     "82a10d84314a79127840447f49d9193f",
+     "3fea217d45ab4bc45beeaf834190d71a"
+    ],
+    [
+     "c112a0a41dc7ed4e1f01c0c4a23ce03d",
+     "28b319598ff3f3d128e811b4ecf58b4b",
+     "d7abed096713bab3cfbcf2532acc809d",
+     "bb20d9d837fbb36f860b401bc810009f",
+     "fed0b0259c4e99c34e28124b6ac36d4a",
+     "db2e77b0175e0a7ff6759e8d842ac09a",
+     "08831c16df089d908b7133ea6dfce891",
+     "c3f290b86ffe84c50a78f8191f87ba50",
+     "8d991caeaca189c6739db37d950a6f19",
+     "786c5af9e9ca22dae0b0220ee203c74e",
+     "bc225c47da15bc5b36c33b52ba3e0d23",
+     "0bd6bdcac11922cc7dc51281bff82c30",
+     "c60eff111cfb696ed2e654ee9e0db047",
+     "0366bc02bdc0fb4d266a2af824de2395",
+     "52d5fc9732812c52be5b6f99abb5adef",
+     "80d2492c1fbb7b69c2bba914683e90a6",
+     "aa11273b2a19419856369e548fc18ad4",
+     "aa093df28b1fb06c28ca33918f9d0e9d",
+     "0a911cf33d3795dccfaa43b3f6518952",
+     "216b955cf5f0296fbc6e754a34ec20f2"
+    ]
+   ]
+  },
+  "code": 1,
+  "seconds": 17.526591777801514,
+  "lowest_free_gb": 2.421
+ },
+ {
+  "app": "redis",
+  "what": "Redis ACL GENPASS, the command that generates passwords",
+  "image": "docker.io/library/redis:7.2.5-alpine",
+  "timings": {
+   "capture": 0.2932755947113037,
+   "two forks at once": 0.22103142738342285
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "d8b7fddd4803ae7d00c1e9ec06d5113e1a176acfb08d2e7b05ada3647e729492",
+     "9d47632db76d90b7301ff020864d1ca357c8174a8e16495ebacfb101f1763765",
+     "4c2f72a1d18ae4f5956069f1fc5e381f7006e572ce0d63a6f9473f2d25efc772",
+     "969d3d85a0bc7e147440f65c10735cadb461464bddcad71e967de727893a00ba",
+     "3b465740fc6300108b4226c4de9afcdb7ad54004da46815054afaad5a27acd41",
+     "6ff10ea4e371df4f63b5aa8804bde3b61470e1870bf1be21a8b98b4475f6435c",
+     "4889c3067b56be9d2713e6c35edd507c5688c2242026e84a4840a23307ff9e3f",
+     "29028d88b5202bbdd17c78010cc380180f1694510952ed1596b77ab5bc0b4ea2",
+     "fe0e5e2e8807dc53678031fc8b296038aaaa852f424816708043b2ac8e1d0668",
+     "21c680a418e7ff28f89fece12245ae2247a395b3cb0fa205003c253c586910c9",
+     "5c7d11759c6ac3e086a40829189a9973fbda697ec808865f597ab1fc2aaa433f",
+     "f1fded5efe484461ac8197b4c07d6d34ac2ca75981246bc769136f5698874c06",
+     "bd1ae0cc1fb9213202acb8ac9ff1b9caa3a901b4cf5054cb075a8686dee48595",
+     "9e29737ad602ccfbb70196492464da037c7dd962efa4b6e0545af18ace45bbf6",
+     "2d192768f3e78e150ef4d6f095907f4d8aa27b4479acd30502d65ef57cae99f6",
+     "d4ebc57d76ef3977453780b752ef284d99ea31178c2ca18ab5b99b421f6e1f48",
+     "62452c80d23ae84481f8366ba72b104163be6598f8a9320b9847360e4a7ba6be",
+     "0da5fd8b63be8a02ae16e51915de140512fec8208de464a95ec7f9976c6bf4e5",
+     "1e44c672d5f2769e09962bba516418022b32b3c386686f86e20a9c85116bf2dd",
+     "7f1bd8dac780063f8b8350a9c094ff56196922498809ac0931712d39889d00eb"
+    ],
+    [
+     "d8b7fddd4803ae7d00c1e9ec06d5113e1a176acfb08d2e7b05ada3647e729492",
+     "9d47632db76d90b7301ff020864d1ca357c8174a8e16495ebacfb101f1763765",
+     "4c2f72a1d18ae4f5956069f1fc5e381f7006e572ce0d63a6f9473f2d25efc772",
+     "969d3d85a0bc7e147440f65c10735cadb461464bddcad71e967de727893a00ba",
+     "3b465740fc6300108b4226c4de9afcdb7ad54004da46815054afaad5a27acd41",
+     "6ff10ea4e371df4f63b5aa8804bde3b61470e1870bf1be21a8b98b4475f6435c",
+     "4889c3067b56be9d2713e6c35edd507c5688c2242026e84a4840a23307ff9e3f",
+     "29028d88b5202bbdd17c78010cc380180f1694510952ed1596b77ab5bc0b4ea2",
+     "fe0e5e2e8807dc53678031fc8b296038aaaa852f424816708043b2ac8e1d0668",
+     "21c680a418e7ff28f89fece12245ae2247a395b3cb0fa205003c253c586910c9",
+     "5c7d11759c6ac3e086a40829189a9973fbda697ec808865f597ab1fc2aaa433f",
+     "f1fded5efe484461ac8197b4c07d6d34ac2ca75981246bc769136f5698874c06",
+     "bd1ae0cc1fb9213202acb8ac9ff1b9caa3a901b4cf5054cb075a8686dee48595",
+     "9e29737ad602ccfbb70196492464da037c7dd962efa4b6e0545af18ace45bbf6",
+     "2d192768f3e78e150ef4d6f095907f4d8aa27b4479acd30502d65ef57cae99f6",
+     "d4ebc57d76ef3977453780b752ef284d99ea31178c2ca18ab5b99b421f6e1f48",
+     "62452c80d23ae84481f8366ba72b104163be6598f8a9320b9847360e4a7ba6be",
+     "0da5fd8b63be8a02ae16e51915de140512fec8208de464a95ec7f9976c6bf4e5",
+     "1e44c672d5f2769e09962bba516418022b32b3c386686f86e20a9c85116bf2dd",
+     "7f1bd8dac780063f8b8350a9c094ff56196922498809ac0931712d39889d00eb"
+    ]
+   ],
+   "fresh": [
+    [
+     "dcaa7bf4b57344d30fb7e7510de340ae6ccd5056682be8a1009d66e5e1c9b878",
+     "74acee9a110867f10b1619fbcf188a8eb3532e859b7bd94f4886bf2a21cc7133",
+     "b519d0ebb4d1b2ef05f28e757018ac79d463cf2facde01ecdba7a78737890118",
+     "db0d9563f56cdce8397343f9e8cf7f01340706dcb17390ad952244e669165ed8",
+     "9c810582afadf7d2aa8d3efc03d255bde128b26e87fa1b9b1ca1ec1a725a2b39",
+     "0f7c47cd24f5296a11f088cddb62553239e0ac9511825e4f74307c6000093364",
+     "759ec818492b4f55e33b1e48a524b2edd3c86631927940fc09140afd99678270",
+     "d21b05825a8b8c7617ecbb7d31df207b5e05484b13d946911a091a551d056439",
+     "0c8ab2dfa33e10c9840a71d7d0d1ac4ad111699e13cc60d20e9a36b3263c7c60",
+     "8c4d490c81cb9f3b9b44d3db0bdee4f3f9de480b6d912be225b4e640b3f0dcea",
+     "75aef3d3b548df8bf5458421b7b08b3c0e01682899cd42079083b988287317fb",
+     "0018047745208c85eccff1781533a8a33b3a5c4d3dadbb6528d550dfcecc46d4",
+     "70bdd813d22d493f42e2acd7c19c7a5fc3e3269ec9f66a500bced6f83d8b6c4f",
+     "a5e060321ef29a65c369fed25a9ef99265c5106f4a86442d3e0d17824d2e12cb",
+     "80d1d73b836d6d4b33ac94d8af13ad191fdd0afcd67bc294dcfce9030145dc7e",
+     "e0ae206740049a0d831c423efd6352d1939c78fd7a17f15cda1fde06d9aa7189",
+     "9b704d1af55da9024bf426416a90036504da99699ef8e510d3ef6d5b2c0c11da",
+     "d8d8eb8cc7e0f924f763c94ae1e79e0f06075bbfc7011fb0c4ac78273cb0f21e",
+     "3c815a6b20e73f4389a696cf71d72b708c2c5ab623b324c8f9d8036cb3843535",
+     "39554bf319ed403700f75aeace447ed4d4c44995a7b250bb70ace9bef58f09af"
+    ],
+    [
+     "34ecac330d5db145bf8c5cc5c0678633454617b1338e97391d3d5f95bdd8af8e",
+     "69fa098a17d7e455a7dff76c3a27a8d9c04e4ef4b18f735615b92388ff3c161f",
+     "505dd4d83cc812abed0b965a71199fd00ee590b58ff3450b63fe0acca552e5c8",
+     "979290c345e48f345ce69c74436184410a22531216211836444f235e7b3d1383",
+     "7639647f170b34693ffc069533f3c48517b88d96289ead6776c644418001383b",
+     "a870f75a7e83c0cd079f3b4c3d3d7da0e98ad54eaf4894f60307a3a6ab12e3e7",
+     "8d210399d77d0c200fd63af5b5e9474653a689380dae5fbf73565b25617fafb8",
+     "3f23475b57dfbd2c49a53d954bbdf6273824cf612e4067bbf3142d6ffb4d2dec",
+     "5979ec79cc5926d0ffd647ff343d7aefeabe8db88ea6e35e7ff7f5e021c653f5",
+     "8fcb30dc4149fe6574d015331809adddf538e1d15a37dd64ee635b8d77ce3b2a",
+     "9e73b658e6829165f3bcbe6833856b1749e65f83049e5db8600855a368b5d18a",
+     "d570aa5111369e2f134e4b36b4c48a4ac3298f968de66b9efaaa0b3d28879ac1",
+     "fcd07314e4187216f41f4370a196a6e86efaaac50760e4b2fc08619703382923",
+     "6237735d0601ace313dde1884c47293e544ecd10c9bdd5c4aa49c2a715da1c5a",
+     "caa70f0d6b1922f968f1fe122537f8ef099496d0cddfcdeb4fb0e5cfa20942ca",
+     "3f568193f2ff12fea42e13e929a07d3d77f27a629e1ebd15592c051aa0cd3b6b",
+     "4717765ddf8ed9b040d5d3d5afea5d49288dfa3d1d7349a2defb1a398ed7b922",
+     "9b43aea811eac6465728c0a46836532a14e682bae88e928498823ff7af1282ab",
+     "7fdeaa5c94b1e54cec52df53f45aa0bccfff830b76cf8eb58d3d98670ff0f62b",
+     "ecdbb43a01709dcf17413989170a935f3918aba926f0d4bf2ed8809d24158ba5"
+    ]
+   ]
+  },
+  "also_same": [
+   "run_id:3747b13bcef45d578d2d04920aa84a2b2b53bc7c"
+  ],
+  "trials": [
+   [
+    0,
+    "same",
+    0.43
+   ],
+   [
+    0,
+    "same",
+    0.65
+   ],
+   [
+    5,
+    "diverged",
+    0.54
+   ],
+   [
+    2,
+    "same",
+    0.59
+   ],
+   [
+    2,
+    "diverged",
+    0.5
+   ],
+   [
+    1,
+    "diverged",
+    0.54
+   ],
+   [
+    2,
+    "diverged",
+    0.48
+   ],
+   [
+    1,
+    "diverged",
+    0.5
+   ],
+   [
+    3,
+    "same",
+    0.53
+   ],
+   [
+    2,
+    "same",
+    0.53
+   ],
+   [
+    5,
+    "same",
+    1.0
+   ],
+   [
+    6,
+    "same",
+    1.01
+   ],
+   [
+    15,
+    "same",
+    0.59
+   ],
+   [
+    11,
+    "broke",
+    0.86
+   ],
+   [
+    5,
+    "broke",
+    0.78
+   ],
+   [
+    6,
+    "broke",
+    0.97
+   ],
+   [
+    3,
+    "same",
+    0.55
+   ],
+   [
+    2,
+    "broke",
+    0.73
+   ],
+   [
+    1,
+    "same",
+    0.72
+   ],
+   [
+    1,
+    "broke",
+    0.96
+   ],
+   [
+    4,
+    "same",
+    0.53
+   ],
+   [
+    2,
+    "broke",
+    0.95
+   ],
+   [
+    1,
+    "same",
+    0.93
+   ],
+   [
+    1,
+    "broke",
+    1.35
+   ],
+   [
+    2,
+    "same",
+    1.1
+   ],
+   [
+    2,
+    "same",
+    1.11
+   ],
+   [
+    4,
+    "same",
+    0.87
+   ],
+   [
+    4,
+    "same",
+    0.87
+   ],
+   [
+    8,
+    "same",
+    0.55
+   ],
+   [
+    8,
+    "broke",
+    2.37
+   ],
+   [
+    4,
+    "same",
+    0.55
+   ],
+   [
+    4,
+    "broke",
+    2.37
+   ],
+   [
+    2,
+    "same",
+    0.53
+   ],
+   [
+    2,
+    "broke",
+    2.37
+   ],
+   [
+    1,
+    "same",
+    0.52
+   ],
+   [
+    1,
+    "broke",
+    2.37
+   ],
+   [
+    2,
+    "same",
+    0.5
+   ],
+   [
+    2,
+    "same",
+    0.52
+   ],
+   [
+    4,
+    "same",
+    0.52
+   ],
+   [
+    4,
+    "same",
+    0.53
+   ],
+   [
+    8,
+    "same",
+    0.56
+   ],
+   [
+    8,
+    "same",
+    0.57
+   ],
+   [
+    16,
+    "same",
+    0.56
+   ],
+   [
+    16,
+    "same",
+    0.59
+   ],
+   [
+    32,
+    "same",
+    0.58
+   ],
+   [
+    32,
+    "same",
+    0.59
+   ],
+   [
+    55,
+    "same",
+    0.58
+   ],
+   [
+    273,
+    "broke",
+    0.58
+   ],
+   [
+    241,
+    "broke",
+    0.57
+   ],
+   [
+    32,
+    "same",
+    0.57
+   ],
+   [
+    220,
+    "broke",
+    0.52
+   ],
+   [
+    21,
+    "same",
+    0.56
+   ],
+   [
+    16,
+    "broke",
+    0.56
+   ],
+   [
+    204,
+    "broke",
+    0.6
+   ],
+   [
+    4,
+    "broke",
+    0.57
+   ],
+   [
+    12,
+    "same",
+    0.58
+   ],
+   [
+    2,
+    "same",
+    0.53
+   ],
+   [
+    2,
+    "broke",
+    0.55
+   ],
+   [
+    1,
+    "same",
+    0.6
+   ],
+   [
+    1,
+    "broke",
+    0.61
+   ],
+   [
+    43,
+    "same",
+    0.56
+   ],
+   [
+    161,
+    "broke",
+    0.56
+   ],
+   [
+    158,
+    "same",
+    0.54
+   ],
+   [
+    3,
+    "broke",
+    0.56
+   ],
+   [
+    1,
+    "same",
+    0.55
+   ],
+   [
+    2,
+    "broke",
+    0.56
+   ],
+   [
+    1,
+    "broke",
+    0.59
+   ],
+   [
+    1,
+    "same",
+    0.61
+   ],
+   [
+    5,
+    "diverged",
+    0.48
+   ]
+  ],
+  "progress": {
+   "app": "redis",
+   "candidates": 529,
+   "settled": 524,
+   "could_not_test": 5,
+   "trials": 69,
+   "seconds": 50.5,
+   "groups": [
+    [
+     "/usr/local/bin/redis-server + 0x3a1f40 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f60 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f70 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f80 (pid 2)",
+     "/usr/local/bin/redis-server + 0x3a1f90 (pid 2)"
+    ]
+   ]
+  },
+  "bisect": {
+   "memory_read": 24633344,
+   "memory_skipped": 0,
+   "candidates": 529,
+   "processes": {
+    "2": "redis-server *:6379"
+   },
+   "found": true,
+   "groups": [
+    {
+     "run_bytes": 96,
+     "pid": 2,
+     "process": "redis-server *:6379",
+     "where": "/usr/local/bin/redis-server",
+     "offset": "0x3a1f40",
+     "blocks": 5,
+     "bytes": 96,
+     "kinds": [
+      "counter-like",
+      "random-looking",
+      "random-looking",
+      "random-looking",
+      "random-looking"
+     ]
+    }
+   ],
+   "forks": 69,
+   "left_out": 5,
+   "could_not_test": [
+    "anonymous + 0x441930 (pid 2)",
+    "anonymous + 0x408320 (pid 2)",
+    "anonymous + 0x60f890 (pid 2)",
+    "/usr/local/bin/redis-server + 0x39dee0 (pid 2)",
+    "anonymous + 0x6d4a0 (pid 2)"
+   ],
+   "checked": 524,
+   "unchecked": 0,
+   "seconds": 34.885035276412964,
+   "result": "worked"
+  },
+  "fix": {
+   "code": 0,
+   "verdict": "PASS: no repeats found in the values tested",
+   "why": "0 of 20 values shared between clones",
+   "clones": [
+    [
+     "bd8133498937a924679f2dcf3614bdeaeade0e90096ef1633b879925837987ca",
+     "142a4a6b358a0e44d79282ca02acb2fe80daa1b84762f2748310d06380b4ddd9",
+     "d3f1b74f3b4a6eb04eaf4ecc82353dded957bb7a3e91480670eb249b28dbdd0d",
+     "cb51bb4b1679fd675138c461ac7bac495157fd7bd509718a112aeec99d813414",
+     "b4c19ae17d002b6f514bb7ba3db9b05ad0515d21c6ae8c506b463ce2b2e9649c",
+     "b0dcc8198d2230b411a72f05595748ddd2d18c7195cfc6ae8129c33b99eb828e",
+     "50e9b7ff6c03a3887dca59aed8abb074925e33c27aac70edacdb3e4a4a6036cf",
+     "9d5e0a26ec2e28e35769a9f08e97e338c87fa21e36c877d017a16f4480251139",
+     "31c8b14e86481e174a8edf8933c99b506e227de703bd885e2ba4b16dccb1f00e",
+     "2c59fb9d2a15493e988633e3a0f238887f71736a824f657b489841e090799e54",
+     "0345d0f6014c6d93b74a89a5be4eb7312a5f80ffd9d8615a55d8ef17a269bbb5",
+     "e1b16ceb63d0d48ab8e9c370832f0bbf917785ac74df84a95b7fd801ddef9f76",
+     "edc2e90aa653028e0d5ac7708c7776a83c37d96c2774afe3da9360b94b765933",
+     "97b98e282afa6c093bb02f29e57cb225f431200b5fddf668feef00cc062e7d28",
+     "964856af3441a5190cbd1a247b832d8d9b86b891364387f5eaa03547b3fad96a",
+     "5adb2db3a260ba4ac97678d402857d402434dce9b43068753723c24b6abc85aa",
+     "09548e6e215bfcb0395c8e456dacfb4f9e4e6c0f9fc7bf3f7dd118dae0e6bcad",
+     "1c3861c1121876e33eb53a5293c9f6c626c01216f2549861d9defe1962d58088",
+     "7f9004fa779d188b04e6155baa19d2c34ec4e6a0538f550135ca324bf282eb5f",
+     "20cf93e7e31762fe22f1abcb81b732de2a588ae61b39743da9587108eb9772fb"
+    ],
+    [
+     "a5ec568c1bc10cd6a3eef17d7936951cd4233cafe820906f60fd2366ee7ec4ed",
+     "ae31313a249302a9bbcf86c19703cb2f2230486c22e6de0cbf2174fdf4ac6c56",
+     "a18fc35e62e4aaf1ad03147a7ca9dac828c094f0af446f9723f768bdd500d4df",
+     "66d900f8b48de5260c696fa39576e4a5d9e6809edb7e9edc5357a857156c1d29",
+     "aefe2ed5de67a47cabc62d76b9345d2e1beef0c1e8f1f5d5edba709498dbe0b8",
+     "2ed9c2dc92f3ee4a60cd44652543359cfc689c6430032a05a545674b8ddfde27",
+     "af01a62595d2e069d3b12ffa374ca16b5ffcdb23c4e2629994704508a8fdf8e8",
+     "2973a5b7f01d4993ad486da119ff51936ba1b18e49b77751275febfddf2d8337",
+     "a674b2d03833b282f6555924c32ef823ecbfe3a800a7672172994e63995cf218",
+     "602c9b7447459032452a0b28e9163995ebafb807a63845cbf0b6dc8e2e5287eb",
+     "d6ae21274b87367e2a6afe7b036dbdeae5085316cfae5a420dc18c1ccafa9917",
+     "cf64d2ed6361e646606ae5e56dc35317f6c5887112c121610ebde41c54b77d0a",
+     "9ba02f5a6b53a8008b509a23b11ac344eafc67156965f2d9a428cc6afda8c735",
+     "8ed9e706343051c140205f5ef9dc51d3f6489105238d0b6391092ac725535de2",
+     "dc936bbe33387490fdeae13c298a0cb5e0d41801f6624585ceb890e8db3e5a9c",
+     "31c88aa659f023606e55fe8ceedccd22ab699ec0936f0571a93de60803263cfc",
+     "8bceaf4db14ae769816216b92d2522f612247c4cd6cabeab23dc8920f04a4b45",
+     "4516dcea61b4320b18e0813f85fd5cc1ba731cf6ebe3d6d7027007037e87e0e3",
+     "99e517df1f97431add315f9c8f29aa205e22eb783a7c8f2a2cc486105d049d18",
+     "170461ad1763abd6285ea47c9fac6a9f872d801005f250a9fa8e8aef5bd831af"
+    ]
+   ],
+   "values_before_the_write": 0,
+   "health": {
+    "keys and values unchanged": true,
+    "writes and reads work": true,
+    "saved file loads in a second Redis with the same data": true
+   },
+   "still_same": [
+    "run_id:3747b13bcef45d578d2d04920aa84a2b2b53bc7c"
+   ]
+  },
+  "code": 1,
+  "seconds": 57.01796889305115,
+  "lowest_free_gb": 2.453
+ },
+ {
+  "app": "node-uuid",
+  "what": "Node crypto.randomUUID() in a small test server of ours (detection only)",
+  "image": "docker.io/library/node:22.11-alpine",
+  "timings": {
+   "capture": 0.44661593437194824,
+   "two forks at once": 0.30460333824157715
+  },
+  "before": {
+   "code": 1,
+   "verdict": "FAIL: clones repeat values",
+   "why": "up to 20 of 20 values shared between clones, in the same order; none between fresh boots",
+   "clones": [
+    [
+     "eee1ea7a-9c5b-4f1f-a0fb-8f8656541f17",
+     "1e6df467-ac2d-49a9-b99f-214f24e721a7",
+     "24a62aab-7e60-4190-b01f-1cabdd6e0d60",
+     "a8a40505-f8bc-4f5b-8ee1-edfd879ab631",
+     "3969ad6e-987c-4bf8-8a53-9f545af1c0c1",
+     "f48a38c1-9909-4f98-86bb-9bb58a290c9e",
+     "1ded3be4-b16b-4f0c-990d-3ebb816eb975",
+     "7003b697-c64e-4118-8c4b-eae5ee913c7c",
+     "9bfaf71c-1538-47a6-9521-188f5db678ce",
+     "d1b7f329-bcd7-476b-a6cf-be88e35cc119",
+     "e9328266-1fde-44ad-9638-616d620ee200",
+     "803e9ce3-a2bb-42fe-bef4-9b19689c64bc",
+     "82c3110e-e01a-4ffd-b83f-63b6684cef5b",
+     "33064452-4e19-4134-83e1-7c5cb782ed0d",
+     "87457c67-4009-4855-b8be-34d70b339e7e",
+     "8bbb4033-c12d-4e9f-a19d-1a6ccc8f2af8",
+     "e5578d49-6eaf-40c4-8604-1c34c0cafb10",
+     "a82af6c4-aed6-4894-ae78-75f8395e3fb7",
+     "c606ad24-b740-461f-9e2e-55f9bd1342f6",
+     "f89ad2b1-dda2-452c-90ba-5bdac111c1dd"
+    ],
+    [
+     "eee1ea7a-9c5b-4f1f-a0fb-8f8656541f17",
+     "1e6df467-ac2d-49a9-b99f-214f24e721a7",
+     "24a62aab-7e60-4190-b01f-1cabdd6e0d60",
+     "a8a40505-f8bc-4f5b-8ee1-edfd879ab631",
+     "3969ad6e-987c-4bf8-8a53-9f545af1c0c1",
+     "f48a38c1-9909-4f98-86bb-9bb58a290c9e",
+     "1ded3be4-b16b-4f0c-990d-3ebb816eb975",
+     "7003b697-c64e-4118-8c4b-eae5ee913c7c",
+     "9bfaf71c-1538-47a6-9521-188f5db678ce",
+     "d1b7f329-bcd7-476b-a6cf-be88e35cc119",
+     "e9328266-1fde-44ad-9638-616d620ee200",
+     "803e9ce3-a2bb-42fe-bef4-9b19689c64bc",
+     "82c3110e-e01a-4ffd-b83f-63b6684cef5b",
+     "33064452-4e19-4134-83e1-7c5cb782ed0d",
+     "87457c67-4009-4855-b8be-34d70b339e7e",
+     "8bbb4033-c12d-4e9f-a19d-1a6ccc8f2af8",
+     "e5578d49-6eaf-40c4-8604-1c34c0cafb10",
+     "a82af6c4-aed6-4894-ae78-75f8395e3fb7",
+     "c606ad24-b740-461f-9e2e-55f9bd1342f6",
+     "f89ad2b1-dda2-452c-90ba-5bdac111c1dd"
+    ]
+   ],
+   "fresh": [
+    [
+     "ef784957-5945-481a-b8e9-11141434a231",
+     "80cd5892-3eb5-4cff-80f5-9ef0ec607f21",
+     "537bf6f1-0b17-4b48-a9f3-3637db891303",
+     "f026583c-51be-490d-95a6-eecb319de0cd",
+     "8001cbe0-c4e6-45f2-9e90-57c9aa906221",
+     "98190a99-2e20-4b3b-92c2-4505e96bb24c",
+     "3eb4b759-3485-4c50-8bbc-928a32faecde",
+     "300e4100-2cf2-4ba1-ac58-7b1614f7369b",
+     "7c42afd1-84a8-4740-aef6-a1aad29e16d8",
+     "e3a6dfd8-817b-4026-ad4d-ab2cf67b583d",
+     "71d98cfc-3c6b-4d20-b941-68886a98f2bf",
+     "56543415-3b50-48ec-b772-a82f6114f35f",
+     "9dec1a9c-458f-4e7d-b63c-b37e27a30a69",
+     "6978e4cc-7bf3-4843-9eff-8579cec6f400",
+     "511ae5c6-9acd-4aaa-9e27-6b2ae670c574",
+     "809590ac-e4b1-4bbe-8eb5-aaae0afbc7f3",
+     "311f678d-d71a-49ec-8b84-289534ddcfa8",
+     "30d314d7-d516-4193-86dd-02d8eb1a3b69",
+     "169dd1e3-dd4b-4480-8422-5cb2488b0ec9",
+     "ff4c2ab6-234e-421b-b161-da5513e26211"
+    ],
+    [
+     "aabf3631-95bb-44ee-8fa1-806f0a9ddbef",
+     "a7629ebc-17ad-4fdf-9c36-905b910fe2a9",
+     "3e2ad36d-b20a-4b3f-8a1a-1cc69edb6c0a",
+     "c35c707a-4fe6-4b7d-a225-db3295f15112",
+     "36c2f5da-b57b-402f-86f3-1d6f513ef8b8",
+     "078d9052-d24c-4078-87c0-a42e90ef5973",
+     "0e99b018-3afb-4609-91a8-f2b88214ea39",
+     "3e04e3fb-cd12-417c-87e5-d981a603cd48",
+     "4996c0b4-b80d-46ce-b0b7-4aa9087e196c",
+     "6ca6395e-ea6b-42ca-b3ee-f31194c39246",
+     "5c07ff6b-caf7-4c2e-b856-ecfcfec342bb",
+     "065fb26d-c5ef-44fd-af44-4ba965ae0299",
+     "a1c92c14-acb2-45ab-88b0-0d8960b99451",
+     "23ab9576-f703-45f0-bec8-796d38a570c9",
+     "43216801-7d40-43d5-bad4-6f4aad874cba",
+     "4334d5b7-a5a8-437d-aa43-eeb072db0521",
+     "16ac83d9-bb68-4c04-83e1-087056549aa6",
+     "2260c810-81ab-4810-b66f-87c4571eff90",
+     "576ea28a-bbe9-4756-a4f1-b208c06cbf8c",
+     "16516474-d563-4c88-808f-920005bf0291"
+    ]
+   ]
+  },
+  "code": 1,
+  "seconds": 16.276066303253174,
+  "lowest_free_gb": 2.2
+ }
+]

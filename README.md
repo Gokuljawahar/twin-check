@@ -9,7 +9,7 @@ test below did not fully work on either app.
 
 ## Results
 
-All from 28 Dec 2026, on virtax 0.1.25. The bisect is the search for the memory.
+All from 28 Dec 2026, on virtax 0.1.25. The sample report is from a clean clone, following only this README. The bisect is the search for the memory.
 
 | App | Do clones repeat values? | Did the bisect find the memory? | After the demonstration fix |
 |---|---|---|---|
@@ -28,7 +28,7 @@ before either app's clones were compared. Rules and full record: [NOTES.md](NOTE
 - **The fix is a demonstration, not a production patch.** It writes fresh bytes into a paused process. If you can, start
   the app after cloning, or make the app reseed itself.
 - **A pass means "no repeats found in the values tested".** It never means "safe".
-- **Some memory cannot be tested.** In each Redis run, 3 or 4 of about 540 blocks stopped Redis when changed. They are
+- **Some memory cannot be tested.** In each Redis run, 3 to 5 of about 540 blocks stopped Redis when changed. They are
   listed as "could not test", not ruled out. Memory regions that are too large are skipped, and the report says how much.
 - **Known miss:** a token that mixes repeated random state with the time looks different in every clone, so it passes.
 - **This is not a claim of a vulnerability.** These apps are unsafe *when a running machine is cloned*, which they do not
