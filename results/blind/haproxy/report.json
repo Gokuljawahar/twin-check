@@ -1,0 +1,111 @@
+[
+ {
+  "app": "haproxy",
+  "what": "HAProxy uuid(), the documented way to make request IDs (blind test)",
+  "image": "docker.io/library/haproxy:3.2-alpine",
+  "timings": {
+   "capture": 0.29599809646606445,
+   "two forks at once": 0.2354724407196045
+  },
+  "before": {
+   "code": 0,
+   "verdict": "PASS: no repeats found in the values tested",
+   "why": "0 of 20 values shared between clones",
+   "clones": [
+    [
+     "9734629b-ea77-4fec-97ad-fa86e759868f",
+     "f852c32c-32f1-4ddc-892d-fbd4e461ba4a",
+     "ec27f3a2-3961-49dc-8630-d9517ce06b85",
+     "6d97cb9b-fda8-4938-bef5-ebc848296a1b",
+     "b07fc51e-2b6f-4eaf-80a8-374f1125a0f5",
+     "96e38407-453f-4764-95c4-9ed16f8ff671",
+     "7138de3e-259e-4a80-b157-c224e45c9a70",
+     "89ef2225-608d-40f0-adf6-08ffe6586e7c",
+     "389e0746-471d-476e-a7c0-b06e2d0a38ad",
+     "dbcc175d-f408-4c31-ae55-ea0f62af3384",
+     "9ed4b5db-f4fd-4fa5-8651-6dbe52962bfc",
+     "67034723-38cf-4bec-b49f-89afaba8b736",
+     "b1885aac-ab3d-4050-af3a-528026b1fc9f",
+     "2b162f59-3079-41a6-8420-0819c8bd4397",
+     "65e418b0-b212-4ca4-8bfd-e450ad3a97bd",
+     "4d4906dd-8539-4863-92f3-b523c1c8a494",
+     "0d7a7ce5-d185-41ae-8f5e-936a745a503f",
+     "49b89328-df44-4096-94f7-7875b40ae8a3",
+     "8fff7f7e-f0c0-43fa-a3e5-fa21761b42f6",
+     "797c1b5b-e469-4f69-9507-335385e4eac2"
+    ],
+    [
+     "cbc01d91-7a6d-40cb-9946-7e10213d1997",
+     "40f3376b-7703-480e-ab0c-90c668400445",
+     "4e4b8631-fdc1-4620-b0cf-1fe6d2518ca5",
+     "4ed57fa3-0b47-4c71-bdea-0aa120968e44",
+     "a0f163e8-db2b-47c8-acf9-eba3d8d95faa",
+     "be727d33-e7e0-4b66-8f78-ecbc31d34ed2",
+     "c3d61104-f471-482e-b1ea-b95c7fc5c9ff",
+     "00d57931-9b01-4a84-aa71-0a91bab485a2",
+     "e0bd86da-8e78-4792-b859-8eb7957db6ba",
+     "426ce577-063f-485d-a659-7e2edb49045e",
+     "4cd68f9e-4cbe-4b57-97bd-e1dfdbbb9d47",
+     "bfb9b21d-f150-46fa-bcfc-e46990830938",
+     "e9ee1ec4-cb3e-415a-b612-7fefdaa53e51",
+     "2a1622b9-68af-4eef-8a0f-8ba6a43b1123",
+     "5294cd15-7494-4b0f-995e-2c29452f04b6",
+     "5c232a63-7b7b-4bbc-ac01-e5e59c31b3f0",
+     "8ab592c1-534d-4057-b97c-76942acb7c13",
+     "14ae9247-8f8f-461f-a8bb-56e3033c177f",
+     "74f8ec8b-414f-438f-a019-9cff87938d6d",
+     "fe1f13c9-33dd-472c-a248-1d44112d191f"
+    ]
+   ],
+   "fresh": [
+    [
+     "def959d2-b9df-4b5a-8fea-f079330558fd",
+     "40832273-1ef0-40f0-8a7c-8050592aa264",
+     "a119d4ca-5b4d-43cd-981b-2f5195cf86b0",
+     "2d96265b-08d6-4ee0-bfda-6d8378602b09",
+     "fb741f2b-77c2-47b7-8c30-885c079ba9a4",
+     "83a3b8a1-07c7-4eac-a607-e36d52f1526a",
+     "1623eeaa-b3f1-4ecc-8082-6fde927e9622",
+     "c0a61e6e-5336-40b9-a221-5a97103c8016",
+     "21734a12-7f87-4b8b-9dd5-8e2577e1c217",
+     "9d23b3ef-a747-4e3b-98e8-ba792a10d9b6",
+     "2695dd0e-da4e-4633-9897-6cf70b10c743",
+     "e823c554-0b74-4e74-a77f-15082a85f852",
+     "cb0a273b-b319-4ee9-b7cb-f28286682bf9",
+     "07088bce-3fbf-4b27-973e-eb6990cb9f65",
+     "33fa22af-c70a-43f9-8a7c-7cff79b9f2f5",
+     "b1501dde-f40d-4592-ae0d-0d6c1a0749fb",
+     "b96d4545-9023-45f1-adcf-d93ff14f6fcd",
+     "18477d98-dfc8-444a-a8ee-40091a6e145a",
+     "3bb0999e-affd-4ef5-aa4b-556267a0ec2c",
+     "78ed1312-3bb8-4b11-8cc1-259c1862bd23"
+    ],
+    [
+     "cffdca96-1df1-4bc1-b100-bcccdc0eca36",
+     "b4b1eba9-f5af-433b-a3e3-ba783705cf49",
+     "fc7debe6-59a8-4949-83f1-f29a571af38c",
+     "a2447f80-3c68-4eb5-9f6b-685ed65026ac",
+     "33453417-2a2f-4b0a-af28-922371238324",
+     "5f7fed8a-9ea7-4974-8637-7f9f5a42e7ce",
+     "23526951-a5af-424d-880c-94754477332b",
+     "5930ea60-4960-42e6-b720-463289875222",
+     "363ffa21-908a-45f8-92e3-48f299e8a75a",
+     "3f45a7a6-c4c3-47df-9d97-2181d86fb569",
+     "799dafc3-2363-42fa-a802-ff77cded1e86",
+     "cb19e7a1-cbf3-4099-b323-1003dcc7e89c",
+     "c67d7ec7-422f-4d53-a199-c2d9a22ba38d",
+     "36138acb-ba88-46ff-b088-f584e73dd282",
+     "e181affa-a035-4a30-a19b-476ddae64977",
+     "fd612404-d344-45ac-b240-c890d8e86c98",
+     "7b93f7b3-a7ef-4794-bd56-002d27ce1009",
+     "3e1269f8-19ba-43e9-8370-5c5d635330ba",
+     "b8259873-5994-47d1-a83e-e4991966fa32",
+     "20bb0f4d-1ab3-4944-8cde-40864f5b6236"
+    ]
+   ]
+  },
+  "code": 0,
+  "seconds": 65.26852560043335,
+  "lowest_free_gb": 3.416
+ }
+]

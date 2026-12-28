@@ -63,3 +63,20 @@ source had been read.
 
 An app that never repeats counts as "nothing to bisect", which is not a success for the bisect. If only the app
 description has a mistake, such as a wrong command, it may be corrected, and the correction is recorded here.
+
+### Blind results, 28 Dec 2026, one run each
+
+The reports are in [results/blind](results/blind). The three frozen files matched the tag after both runs.
+
+| App | Check | Bisect | Fix |
+|---|---|---|---|
+| HAProxy `uuid()` | Pass: 0 of 20 values shared | Nothing to bisect | Not tried |
+| CouchDB `/_uuids` | **Fail: 20 of 20 values shared** | **Partly worked** | **Failed:** CouchDB stopped giving values |
+
+- **The bisect fully worked on neither app**, so by the rule above the project is called a Redis demonstration.
+- CouchDB: 70,179 candidate blocks in 7 processes. One 16-byte block in the Erlang VM was found and confirmed. Only
+  22,082 blocks (31%) were settled before the 900 trials ran out, 123 could not be tested and 47,974 were not reached.
+  Another 42 MB of memory was skipped because its regions were too large.
+- It is not known what that block is. CouchDB's documentation says an ID is a random beginning plus random steps. The
+  run did not record which of those the block changes, so it may not be the source of the whole ID.
+- HAProxy passing means no repeats were found in the values tested.

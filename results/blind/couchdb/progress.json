@@ -1,0 +1,13 @@
+{
+ "app": "couchdb",
+ "candidates": 70179,
+ "settled": 22082,
+ "could_not_test": 123,
+ "trials": 901,
+ "seconds": 604.4,
+ "groups": [
+  [
+   "anonymous + 0x138090 (pid 2)"
+  ]
+ ]
+}
