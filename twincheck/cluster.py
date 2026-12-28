@@ -1,4 +1,5 @@
 """Everything Twin Check asks of virtax, through the vx command."""
+import hashlib
 import json
 import os
 import shutil
@@ -110,6 +111,37 @@ class Cluster:
         self.vx("disk", "wait", disk, timeout=300)
         return disk
 
+    def built(self, app):
+        """The disk to boot the app from. An app with source files is compiled once, in a machine of its own, and that
+        disk is kept like an image, so the app's machines hold nothing left over from the compiler."""
+        base = self.image(app["image"])
+        if "files" not in app:
+            return base
+        here = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "apps")
+        files = {to: open(os.path.join(here, path), encoding="utf-8").read() for to, path in app["files"].items()}
+        mark = hashlib.sha256(json.dumps([app["image"], files, app["build"]]).encode()).hexdigest()[:12]
+        name = f"twin-check-image {app['name']} {mark}"
+        for d in self.items("disk"):
+            if d.get("name") == name:
+                self.vx("disk", "wait", d["id"])
+                return d["id"]
+        work = self.json("disk", "copy", base, "--name", self.name("build"))["id"]
+        self.disks.append(work)
+        self.vx("disk", "wait", work)
+        m = self.json("machine", "create", work, "--name", self.name("build"), "--memory", "1G",
+                      "--net", "eth0=" + self.network(), "--command", "sh", "--command", "-c", "--command", "sleep 3600 & wait", "--wait")["id"]
+        self.machines.append(m)
+        for to, text in files.items():
+            self.sh(m, f"mkdir -p $(dirname {to}); cat >{to}", stdin=text)
+        self.sh(m, app["build"] + " && sync", timeout=400)
+        done = self.json("disk", "copy", work, "--name", self.name("built"))["id"]
+        self.disks.append(done)
+        self.vx("disk", "wait", done)
+        self.vx("disk", "update", done, "--name", name)
+        self.disks.remove(done)
+        self.remove(m)
+        return done
+
     def network(self):
         if not self.net:
             name = "twin-check"
@@ -120,7 +152,7 @@ class Cluster:
     def boot(self, app):
         """A fresh boot. A one-line shell is the parent: Linux ignores SIGSTOP sent to process 1."""
         name = self.name("boot")
-        disk = self.json("disk", "copy", self.image(app["image"]), "--name", name)["id"]
+        disk = self.json("disk", "copy", self.built(app), "--name", name)["id"]
         self.disks.append(disk)
         self.vx("disk", "wait", disk)
         m = self.json("machine", "create", disk, "--name", name, "--memory", app.get("memory", "256M"),

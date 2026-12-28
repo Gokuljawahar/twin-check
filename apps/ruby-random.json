@@ -1,0 +1,23 @@
+{
+  "name": "ruby-random",
+  "what": "Ruby Random.rand, in a tiny server of ours",
+  "image": "docker.io/library/ruby:3.4-alpine",
+  "files": {
+    "/srv/server.rb": "src/server.rb"
+  },
+  "build": "true",
+  "command": "ruby /srv/server.rb",
+  "ready": "wget -qO- http://127.0.0.1:3000/sum",
+  "emit": "i=0; while [ $i -lt {n} ]; do wget -qO- http://127.0.0.1:3000/; i=$((i+1)); done",
+  "health": [
+    {
+      "name": "data unchanged",
+      "same_as_source": "wget -qO- http://127.0.0.1:3000/sum"
+    },
+    {
+      "name": "takes new data",
+      "expect": "2001",
+      "run": "wget -qO- http://127.0.0.1:3000/add"
+    }
+  ]
+}

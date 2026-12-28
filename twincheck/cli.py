@@ -81,6 +81,8 @@ def start(args):
         m = cluster.boot(app)
         got = Run(cluster, app).emit(m, 3)
         print("values:", *got)
+        for h in app.get("health", []):
+            print(f"{h['name']}:", cluster.sh(m, h.get("run") or h["same_as_source"]).strip())
         print(cluster.sh(m, "grep -E 'MemTotal|MemAvailable' /proc/meminfo").strip())
         return PASS if len(got) == 3 else UNTESTED
     finally:
