@@ -1,0 +1,16 @@
+{
+  "name": "redis",
+  "what": "Redis ACL GENPASS, the command that generates passwords",
+  "image": "docker.io/library/redis:7.2.5-alpine",
+  "command": "docker-entrypoint.sh redis-server",
+  "ready": "redis-cli ping | grep -q PONG",
+  "setup": "redis-cli eval \"for i=1,2000 do redis.call('set','k'..i,'v'..i*7) end\" 0",
+  "emit": "i=0; while [ $i -lt {n} ]; do redis-cli acl genpass; i=$((i+1)); done",
+  "warm": 0,
+  "watch": "redis-cli info server | grep ^run_id | tr -d '\\r'",
+  "health": [
+    {"name": "keys and values unchanged", "same_as_source": "redis-cli eval \"local k=redis.call('keys','k*');table.sort(k);local s='';for _,x in ipairs(k) do s=redis.sha1hex(s..x..redis.call('get',x)) end;return #k..':'..s\" 0"},
+    {"name": "writes and reads work", "expect": "2", "run": "redis-cli set new 1 >/dev/null; redis-cli incr new >/dev/null; redis-cli get new; redis-cli del new >/dev/null"},
+    {"name": "saved file loads in a second Redis with the same data", "same_as_source": "redis-cli save >/dev/null; D=$(redis-cli config get dir | tail -1); (cd $D && redis-server --port 7001 --save '' >/dev/null 2>&1 &); i=0; until redis-cli -p 7001 ping 2>/dev/null | grep -q PONG || [ $i -gt 30 ]; do sleep 0.1; i=$((i+1)); done; redis-cli -p 7001 eval \"local k=redis.call('keys','k*');table.sort(k);local s='';for _,x in ipairs(k) do s=redis.sha1hex(s..x..redis.call('get',x)) end;return #k..':'..s\" 0; redis-cli -p 7001 shutdown nosave 2>/dev/null"}
+  ]
+}

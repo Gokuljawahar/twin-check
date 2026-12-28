@@ -1,0 +1,8 @@
+{
+  "name": "python-random",
+  "what": "Known fail: Python random, not meant for secrets",
+  "image": "docker.io/library/python:3.12-alpine",
+  "command": "python -c \"import socketserver as s,http.server as h,random,secrets\nclass H(h.BaseHTTPRequestHandler):\n def do_GET(q):\n  q.send_response(200);q.end_headers();q.wfile.write(('%032x'%random.getrandbits(128)+chr(10)).encode())\n def log_message(*a):0\ns.TCPServer(('',3000),H).serve_forever()\"",
+  "ready": "wget -qO- http://127.0.0.1:3000/",
+  "emit": "i=0; while [ $i -lt {n} ]; do wget -qO- http://127.0.0.1:3000/; i=$((i+1)); done"
+}

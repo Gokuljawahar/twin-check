@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.qcow2
+*.img
+*.raw
+*.bin
+*.iso
+*.pem
+*.key
+api-key
+.virtax-state/
+.env
+runs/

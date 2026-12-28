@@ -1,0 +1,8 @@
+{
+  "name": "node-uuid",
+  "what": "Node crypto.randomUUID() in a small test server of ours (detection only)",
+  "image": "docker.io/library/node:22.11-alpine",
+  "command": "node -e \"const c=require('crypto');require('http').createServer((q,r)=>r.end(c.randomUUID()+'\\n')).listen(3000)\"",
+  "ready": "wget -qO- http://127.0.0.1:3000/",
+  "emit": "i=0; while [ $i -lt {n} ]; do wget -qO- http://127.0.0.1:3000/; i=$((i+1)); done"
+}
