@@ -94,3 +94,44 @@ Each from a fresh boot and a new capture, with the frozen files and two forks at
 - The bisect took 31.6 to 36.7 s, median **32.8 s**, with 59 to 67 throwaway forks.
 - Three or four blocks per run stop Redis when changed. They could not be tested, and are not ruled out.
 - After the demonstration fix, 0 of 20 `ACL GENPASS` values were shared in all five. `run_id` still repeats.
+
+## CouchDB again, NOT blind, 28 Dec 2026
+
+Done after the blind result, with CouchDB's and Erlang's source open. The blind result above stands. Report:
+[results/couchdb-not-blind](results/couchdb-not-blind).
+
+**What the block holds.** The state of Erlang's random number generator (`rand`, the default `exsss`), kept by the
+process that makes the IDs. In CouchDB's source an ID is 26 characters made once at startup, then a number that grows by a
+random step. This state decides only the steps. Checked in new captures: running the generator's published formula on
+the 16 bytes predicted all 19 steps between 20 IDs. The machine of the blind run is gone, so that its block was the same
+thing is inferred, not checked.
+
+**Why the fix stopped CouchDB.** Erlang marks the type of a value in the lowest bits of each 8-byte word. The search flips
+a few middle bits, but the fix replaced all of them. With those marks kept, CouchDB gives all 20 values.
+
+**Why only 31% was settled.**
+
+- The scan looked only at every 16th address, but this state can lie 8 bytes off that. So finding it in the blind run was
+  partly luck. The same gap hurt the comparison with a fresh boot: known data that had moved by 8 bytes looked new.
+- Blocks that stop the app lie close together. Taking runs by length mixed them into most batches, so half the trials said
+  nothing.
+
+**General changes, nothing about CouchDB or Erlang in them:** look at every 8th address; once a group is found, take the
+rest in address order; if entirely fresh bytes stop the app, keep the first and last 4 bits of each word.
+
+| | Blind run | After the changes, not blind |
+|---|---|---|
+| Candidate blocks | 70,179 | 40,800 |
+| Settled | 22,082 (31%) | 40,707 (99.8%) |
+| Could not test | 123 | 93 |
+| Not reached | 47,974 | 0 |
+| Fix | CouchDB stopped giving values | **Still fails:** 1 of 20 IDs shared, the first one |
+
+The fix still fails because the start of the ID is stored elsewhere. After it, both clones go on using the same 26
+characters, so later IDs can still collide by chance. The bisect finds memory that changes the values. It does not prove
+that this memory is the only source of them. In both runs, 42 MB of large regions was skipped.
+
+**Merged, because Redis still passed 5 of 5** ([reports](results/redis-five-runs-final)): the same 5 blocks each time, 66 to
+68 forks, median 34.2 s (was 32.8 s), and 0 of 20 values shared after the fix. Python `random` still works
+([report](results/python-final)): 6,555 of 6,627 blocks settled, 72 could not be tested. The cost is time: Python has four
+times as many candidate blocks as before, and took 287 s instead of 145 s.
